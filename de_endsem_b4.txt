@@ -1,0 +1,1352 @@
+=== [85] [Day 11] Cafe sales pipeline | pgh=1fryvdj2qr28 ===
+A cafe chain stores each order in orders (line items embedded in items) and outlet details in outlets. Management wants a beverage report per outlet.
+Sample collection: orders
+{ _id: 1, order_no: "C-01", outlet_id: 1, status: "Completed", items: [{ name: "Cold Coffee", category: "Beverage", qty: 2, line_total: 240 }, { name: "Sandwich", category: "Food", qty: 1, line_total: 150 }] }
+{ _id: 2, order_no: "C-02", outlet_id: 1, status: "Completed", items: [{ name: "Latte", category: "Beverage", qty: 1, line_total: 160 }, { name: "Cold Coffee", category: "Beverage", qty: 1, line_total: 120 }] }
+{ _id: 3, order_no: "C-03", outlet_id: 1, status: "Cancelled", items: [{ name: "Latte", category: "Beverage", qty: 3, line_total: 480 }] }
+{ _id: 4, order_no: "C-04", outlet_id: 2, status: "Completed", items: [{ name: "Masala Chai", category: "Beverage", qty: 4, line_total: 200 }, { name: "Samosa", category: "Food", qty: 4, line_total: 160 }] }
+{ _id: 5, order_no: "C-05", outlet_id: 2, status: "Completed", items: [{ name: "Masala Chai", category: "Beverage", qty: 2, line_total: 100 }, { name: "Lemon Iced Tea", category: "Beverage", qty: 2, line_total: 180 }] }
+{ _id: 6, order_no: "C-06", outlet_id: 3, status: "Completed", items: [{ name: "Cappuccino", category: "Beverage", qty: 3, line_total: 450 }, { name: "Muffin", category: "Food", qty: 2, line_total: 220 }] }
+{ _id: 7, order_no: "C-07", outlet_id: 3, status: "Completed", items: [{ name: "Brownie", category: "Food", qty: 1, line_total: 120 }] }
+{ _id: 8, order_no: "C-08", outlet_id: 4, status: "Completed", items: [{ name: "Fries", category: "Food", qty: 2, line_total: 180 }, { name: "Cola", category: "Beverage", qty: 1, line_total: 60 }] }
+Sample collection: outlets
+{ _id: 1, name: "Brew Lab", city: "Sonipat" }
+{ _id: 2, name: "Chai Point Hub", city: "Delhi" }
+{ _id: 3, name: "Bean There", city: "Gurugram" }
+{ _id: 4, name: "Quick Bites", city: "Sonipat" }
+The code in the editor was written by an AI assistant. It runs, but its result is wrong. Fix it so that it does the following:
+Tasks
+	Consider only Completed orders, and only their Beverage line items.
+	For each outlet, find beverage_units (total qty), beverage_revenue (total line_total) and avg_line_value (average line_total, 2 decimal places).
+	Keep only outlets with beverage_revenue of 450 or more.
+	Bring in the outlet's name and city from outlets.
+	Output documents with exactly these fields in this order: outlet (the outlet's name), city, beverage_units, beverage_revenue, avg_line_value (no _id), sorted by beverage_revenue (highest first).
+OUTPUT:
+[
+  {
+    "outlet": "Brew Lab",
+    "city": "Sonipat",
+    "beverage_units": 4,
+    "beverage_revenue": 520,
+    "avg_line_value": 173.33
+  },
+  {
+    "outlet": "Chai Point Hub",
+    "city": "Delhi",
+    "beverage_units": 8,
+    "beverage_revenue": 480,
+    "avg_line_value": 160
+  },
+  {
+    "outlet": "Bean There",
+    "city": "Gurugram",
+    "beverage_units": 3,
+    "beverage_revenue": 450,
+    "avg_line_value": 450
+  }
+]
+
+=== [86] [Day 11] Two-genre dramas | pgh=a2y25emkqv1w ===
+CineVerse, a streaming catalogue, keeps its movies in the movies collection. The catalogue team is cleaning up genre tags.
+Sample collection: movies
+{ _id: 1, title: "Kalki Rising", year: 2024, genres: ["Sci-Fi", "Action"], languages: ["Telugu", "Hindi"], rating: 7.8, votes: 120000, runtime: 181, cast: [{ name: "Arun Varma", role: "Lead" }, { name: "Meena Rao", role: "Lead" }, { name: "Kiran Dev", role: "Villain" }], awards: { wins: 3, nominations: 9 }, box_office: 1100, status: "released", streaming: ["Prime"] }
+{ _id: 2, title: "Monsoon Letters", year: 2019, genres: ["Drama", "Romance"], languages: ["Hindi"], rating: 8.1, votes: 45000, runtime: 128, cast: [{ name: "Meena Rao", role: "Lead" }, { name: "Sahil Kapoor", role: "Lead" }], awards: { wins: 5, nominations: 12 }, box_office: 85, status: "released", streaming: ["Netflix"] }
+{ _id: 3, title: "Byte Club", year: 2022, genres: ["Thriller", "Drama"], languages: ["English", "Hindi"], rating: 7.2, votes: 30000, runtime: 112, cast: [{ name: "Sahil Kapoor", role: "Lead" }, { name: "Tara Sen", role: "Support" }], awards: { wins: 0, nominations: 2 }, box_office: 40, status: "released", streaming: ["Netflix", "Prime"] }
+{ _id: 4, title: "Laugh Track", year: 2021, genres: ["Comedy"], languages: ["Hindi"], rating: 6.4, votes: 22000, runtime: 98, cast: [{ name: "Ravi Shetty", role: "Lead" }, { name: "Tara Sen", role: "Lead" }], awards: { wins: 0, nominations: 0 }, box_office: 60, status: "released", streaming: ["Hotstar"] }
+{ _id: 5, title: "Deep Orbit", year: 2025, genres: ["Sci-Fi", "Thriller"], languages: ["English"], rating: 8.4, votes: 90000, runtime: 142, cast: [{ name: "Nia Thomas", role: "Lead" }, { name: "Arun Varma", role: "Support" }], awards: { wins: 2, nominations: 7 }, box_office: 300, status: "released", streaming: ["Netflix"] }
+{ _id: 6, title: "Village Cricket", year: 2018, genres: ["Sports", "Drama"], languages: ["Hindi", "Marathi"], rating: 7.9, votes: 60000, runtime: 150, cast: [{ name: "Ravi Shetty", role: "Lead" }, { name: "Kiran Dev", role: "Support" }], awards: { wins: 4, nominations: 6 }, box_office: 210, status: "released", streaming: ["Prime"] }
+{ _id: 7, title: "Ghost Signal", year: 2023, genres: ["Horror"], languages: ["Tamil"], rating: 5.9, votes: 15000, runtime: 105, cast: [{ name: "Nia Thomas", role: "Lead" }], awards: { wins: 0, nominations: 1 }, status: "released", streaming: ["Hotstar"] }
+{ _id: 8, title: "Code Red Kitchen", year: 2020, genres: ["Comedy", "Drama"], languages: ["Malayalam"], rating: 8.0, votes: 38000, runtime: 118, cast: [{ name: "Ravi Shetty", role: "Lead" }, { name: "Meena Rao", role: "Support" }], awards: { wins: 1, nominations: 3 }, box_office: 35, status: "released", streaming: [] }
+{ _id: 9, title: "Iron Monsoon", year: 2026, genres: ["Action"], languages: ["Telugu"], votes: 0, runtime: 165, cast: [{ name: "Arun Varma", role: "Lead" }, { name: "Kiran Dev", role: "Villain" }], awards: { wins: 0, nominations: 0 }, status: "upcoming", streaming: [] }
+{ _id: 10, title: "Paper Planes", year: 2017, genres: ["Drama", "Family"], languages: ["Hindi", "English"], rating: 8.6, votes: 70000, runtime: 128, cast: [{ name: "Tara Sen", role: "Lead" }, { name: "Sahil Kapoor", role: "Support" }], awards: { wins: 6, nominations: 10 }, box_office: 120, status: "released", streaming: ["Netflix", "Prime"] }
+{ _id: 11, title: "Night Shift", year: 2024, genres: ["Thriller"], languages: ["Hindi"], rating: 6.9, votes: 18000, runtime: 124, cast: [{ name: "Kiran Dev", role: "Lead" }, { name: "Nia Thomas", role: "Support" }], awards: { wins: 0, nominations: 1 }, box_office: 25, status: "released", streaming: ["Prime"] }
+{ _id: 12, title: "Star Kids", year: 2023, genres: ["Family", "Comedy"], languages: ["English"], rating: 7.5, votes: 26000, runtime: 101, cast: [{ name: "Ravi Shetty", role: "Lead" }, { name: "Tara Sen", role: "Support" }], awards: { wins: 1, nominations: 2 }, box_office: 55, status: "released", streaming: ["Netflix", "Hotstar"] }
+Tasks
+	Find the movies tagged with exactly 2 genres, one of which is Drama.
+	Show title and genres (no _id), sorted by title.
+OUTPUT:
+[
+  {
+    "title": "Byte Club",
+    "genres": [
+      "Thriller",
+      "Drama"
+    ]
+  },
+  {
+    "title": "Code Red Kitchen",
+    "genres": [
+      "Comedy",
+      "Drama"
+    ]
+  },
+  {
+    "title": "Monsoon Letters",
+    "genres": [
+      "Drama",
+      "Romance"
+    ]
+  },
+  {
+    "title": "Paper Planes",
+    "genres": [
+      "Drama",
+      "Family"
+    ]
+  },
+  {
+    "title": "Village Cricket",
+    "genres": [
+      "Sports",
+      "Drama"
+    ]
+  }
+]
+
+=== [87] [Day 11] Veg on a budget in Bengaluru | pgh=bv0yp1ihiaxe ===
+FoodTrail, a restaurant-discovery app, keeps its listings in the restaurants collection (with embedded grades and delivery). A food blogger is writing a Bengaluru guide.
+Sample collection: restaurants
+{ _id: 1, name: "Spice Route", cuisines: ["North Indian", "Mughlai"], city: "Delhi", area: "Connaught Place", rating: 4.4, cost_for_two: 1200, veg_only: false, open_late: true, grades: [{ year: 2024, score: 93, grade: "A" }, { year: 2025, score: 84, grade: "B" }], tags: ["family", "rooftop"], delivery: { available: true, min_order: 300 } }
+{ _id: 2, name: "Dosa Junction", cuisines: ["South Indian"], city: "Bengaluru", area: "Indiranagar", rating: 4.6, cost_for_two: 400, veg_only: true, open_late: false, grades: [{ year: 2024, score: 82, grade: "B" }, { year: 2025, score: 90, grade: "A" }], tags: ["breakfast", "budget"], delivery: { available: true, min_order: 150 } }
+{ _id: 3, name: "Wok Express", cuisines: ["Chinese"], city: "Delhi", area: "Saket", rating: 3.8, cost_for_two: 700, veg_only: false, open_late: true, grades: [{ year: 2024, score: 65, grade: "C" }, { year: 2025, score: 72, grade: "B" }], tags: ["budget", "late-night"], delivery: { available: true, min_order: 200 } }
+{ _id: 4, name: "Coastal Curry", cuisines: ["Seafood", "South Indian"], city: "Mumbai", area: "Bandra", rating: 4.5, cost_for_two: 1500, veg_only: false, open_late: false, grades: [{ year: 2023, score: 79, grade: "B" }, { year: 2025, score: 94, grade: "A" }], tags: ["family"], delivery: { available: false, min_order: 0 } }
+{ _id: 5, name: "Green Bowl", cuisines: ["Healthy", "Continental"], city: "Bengaluru", area: "Koramangala", rating: 4.2, cost_for_two: 900, veg_only: true, open_late: false, grades: [{ year: 2025, score: 85, grade: "A" }], tags: ["vegan", "budget"], delivery: { available: true, min_order: 250 } }
+{ _id: 6, name: "Biryani Bros", cuisines: ["Mughlai", "Biryani"], city: "Mumbai", area: "Andheri", rating: 4.1, cost_for_two: 600, veg_only: false, open_late: true, grades: [{ year: 2024, score: 58, grade: "C" }, { year: 2025, score: 61, grade: "C" }], tags: ["late-night", "budget"], delivery: { available: true, min_order: 100 } }
+{ _id: 7, name: "Pasta Piazza", cuisines: ["Italian", "Continental"], city: "Mumbai", area: "Bandra", rating: 4.7, cost_for_two: 2000, veg_only: false, open_late: false, grades: [{ year: 2024, score: 92, grade: "A" }, { year: 2025, score: 96, grade: "A" }], tags: ["romantic", "rooftop"], delivery: { available: false, min_order: 0 } }
+{ _id: 8, name: "Chaat Corner", cuisines: ["Street Food"], city: "Delhi", area: "Chandni Chowk", rating: 4.3, cost_for_two: 300, veg_only: true, grades: [{ year: 2024, score: 70, grade: "B" }, { year: 2025, score: 55, grade: "C" }], tags: ["budget"], delivery: { available: true, min_order: 100 } }
+{ _id: 9, name: "Tandoor Tales", cuisines: ["North Indian"], city: "Bengaluru", area: "Indiranagar", rating: "3.9", cost_for_two: 1100, veg_only: false, open_late: false, grades: [], tags: ["family"], delivery: { available: true, min_order: 400 } }
+{ _id: 10, name: "Sushi Sora", cuisines: ["Japanese"], city: "Mumbai", area: "Lower Parel", cost_for_two: 2500, veg_only: false, open_late: false, grades: [], tags: [], delivery: { available: false, min_order: 0 } }
+Tasks
+	Find the pure-veg restaurants in Bengaluru with cost_for_two below 1000.
+	Show name, area, rating and cost_for_two (no _id), sorted by rating, highest first, then name.
+OUTPUT:
+[
+  {
+    "name": "Dosa Junction",
+    "area": "Indiranagar",
+    "rating": 4.6,
+    "cost_for_two": 400
+  },
+  {
+    "name": "Green Bowl",
+    "area": "Koramangala",
+    "rating": 4.2,
+    "cost_for_two": 900
+  }
+]
+
+=== [88] [Day 12] Monthly revenue growth | pgh=bwhkcv4smos7 ===
+ShopKart, an online store, keeps customers, products, orders and order_items (one row per product in an order).
+Sample table: customers
+ customer_id |  name  |   city    | signup_date | referred_by 
+-------------+--------+-----------+-------------+-------------
+           1 | Aditi  | Delhi     | 2026-01-05  |        NULL
+           2 | Bharat | Mumbai    | 2026-01-20  |           1
+           3 | Chitra | Pune      | 2026-02-02  |           1
+           4 | Deepak | Delhi     | 2026-02-14  |        NULL
+           5 | Esha   | Bengaluru | 2026-03-01  |           2
+           6 | Farhan | Mumbai    | 2026-03-10  |        NULL
+           7 | Gita   | Pune      | 2026-04-22  |           4
+           8 | Hari   | Delhi     | 2026-05-05  |        NULL
+Sample table: products
+ product_id |   product_name    |  category   | price 
+------------+-------------------+-------------+-------
+        101 | Wireless Mouse    | Electronics |   799
+        102 | USB-C Hub         | Electronics |  2499
+        103 | Notebook Pack     | Stationery  |   299
+        104 | Gel Pens          | Stationery  |   149
+        105 | Water Bottle      | Home        |   599
+        106 | Desk Lamp         | Home        |  1299
+        107 | Bluetooth Speaker | Electronics |  3499
+Sample table: orders
+ order_id | customer_id | order_date |  status   
+----------+-------------+------------+-----------
+     1001 |           1 | 2026-01-10 | Delivered
+     1002 |           2 | 2026-01-25 | Delivered
+     1003 |           1 | 2026-02-03 | Delivered
+     1004 |           3 | 2026-02-10 | Cancelled
+     1005 |           4 | 2026-02-15 | Delivered
+     1006 |           2 | 2026-03-05 | Delivered
+     1007 |           5 | 2026-03-08 | Delivered
+     1008 |           1 | 2026-03-20 | Returned
+     1009 |           6 | 2026-03-22 | Delivered
+     1010 |           3 | 2026-04-02 | Delivered
+     1011 |           2 | 2026-04-18 | Delivered
+     1012 |           4 | 2026-05-09 | Delivered
+     1013 |           1 | 2026-05-30 | Delivered
+     1014 |           5 | 2026-06-11 | Shipped
+Sample table: order_items
+ order_id | product_id | qty | unit_price 
+----------+------------+-----+------------
+     1001 |        101 |   2 |        799
+     1001 |        103 |   5 |        299
+     1002 |        102 |   1 |       2499
+     1003 |        104 |  10 |        149
+     1003 |        105 |   1 |        599
+     1004 |        106 |   1 |       1299
+     1005 |        101 |   1 |        749
+     1005 |        102 |   1 |       2399
+     1006 |        105 |   2 |        599
+     1007 |        103 |   3 |        299
+     1007 |        104 |   4 |        149
+     1007 |        106 |   1 |       1299
+     1008 |        102 |   1 |       2499
+     1009 |        101 |   1 |        799
+     1010 |        106 |   2 |       1199
+     1011 |        101 |   3 |        799
+     1011 |        105 |   1 |        599
+     1012 |        102 |   2 |       2499
+     1013 |        103 |   2 |        299
+     1013 |        106 |   1 |       1299
+     1014 |        105 |   4 |        549
+The code in the editor was written by an AI assistant. It runs, but its result is wrong. Fix it so that it does the following:
+Tasks
+	For Delivered orders, return order_year and order_month (the year and the month number of order_date, e.g. 2026 and 3), revenue (the total of qty * unit_price for that month), prev_revenue (the revenue of the previous month in the result) and growth (revenue minus prev_revenue). prev_revenue and growth are NULL for the first month. Months with no Delivered orders are not shown.
+	Sort by order_year, then order_month.
+OUTPUT:
++------------+-------------+---------+--------------+--------+
+| order_year | order_month | revenue | prev_revenue | growth |
++------------+-------------+---------+--------------+--------+
+|       2026 |           1 |    5592 |              |        |
+|       2026 |           2 |    5237 |         5592 |   -355 |
+|       2026 |           3 |    4789 |         5237 |   -448 |
+|       2026 |           4 |    5394 |         4789 |    605 |
+|       2026 |           5 |    6895 |         5394 |   1501 |
++------------+-------------+---------+--------------+--------+
+
+=== [89] [Day 12] Net revenue after returns | pgh=6j6vaadcufzm ===
+ShopKart, an online store, keeps customers, products, orders and order_items (one row per product in an order). Finance books Delivered orders as revenue and Returned orders as negative revenue; other statuses count as 0. Line value = qty * unit_price.
+Sample table: customers
+ customer_id |  name  |   city    | signup_date | referred_by 
+-------------+--------+-----------+-------------+-------------
+           1 | Aditi  | Delhi     | 2026-01-05  |        NULL
+           2 | Bharat | Mumbai    | 2026-01-20  |           1
+           3 | Chitra | Pune      | 2026-02-02  |           1
+           4 | Deepak | Delhi     | 2026-02-14  |        NULL
+           5 | Esha   | Bengaluru | 2026-03-01  |           2
+           6 | Farhan | Mumbai    | 2026-03-10  |        NULL
+           7 | Gita   | Pune      | 2026-04-22  |           4
+           8 | Hari   | Delhi     | 2026-05-05  |        NULL
+Sample table: products
+ product_id |   product_name    |  category   | price 
+------------+-------------------+-------------+-------
+        101 | Wireless Mouse    | Electronics |   799
+        102 | USB-C Hub         | Electronics |  2499
+        103 | Notebook Pack     | Stationery  |   299
+        104 | Gel Pens          | Stationery  |   149
+        105 | Water Bottle      | Home        |   599
+        106 | Desk Lamp         | Home        |  1299
+        107 | Bluetooth Speaker | Electronics |  3499
+Sample table: orders
+ order_id | customer_id | order_date |  status   
+----------+-------------+------------+-----------
+     1001 |           1 | 2026-01-10 | Delivered
+     1002 |           2 | 2026-01-25 | Delivered
+     1003 |           1 | 2026-02-03 | Delivered
+     1004 |           3 | 2026-02-10 | Cancelled
+     1005 |           4 | 2026-02-15 | Delivered
+     1006 |           2 | 2026-03-05 | Delivered
+     1007 |           5 | 2026-03-08 | Delivered
+     1008 |           1 | 2026-03-20 | Returned
+     1009 |           6 | 2026-03-22 | Delivered
+     1010 |           3 | 2026-04-02 | Delivered
+     1011 |           2 | 2026-04-18 | Delivered
+     1012 |           4 | 2026-05-09 | Delivered
+     1013 |           1 | 2026-05-30 | Delivered
+     1014 |           5 | 2026-06-11 | Shipped
+Sample table: order_items
+ order_id | product_id | qty | unit_price 
+----------+------------+-----+------------
+     1001 |        101 |   2 |        799
+     1001 |        103 |   5 |        299
+     1002 |        102 |   1 |       2499
+     1003 |        104 |  10 |        149
+     1003 |        105 |   1 |        599
+     1004 |        106 |   1 |       1299
+     1005 |        101 |   1 |        749
+     1005 |        102 |   1 |       2399
+     1006 |        105 |   2 |        599
+     1007 |        103 |   3 |        299
+     1007 |        104 |   4 |        149
+     1007 |        106 |   1 |       1299
+     1008 |        102 |   1 |       2499
+     1009 |        101 |   1 |        799
+     1010 |        106 |   2 |       1199
+     1011 |        101 |   3 |        799
+     1011 |        105 |   1 |        599
+     1012 |        102 |   2 |       2499
+     1013 |        103 |   2 |        299
+     1013 |        106 |   1 |       1299
+     1014 |        105 |   4 |        549
+Tasks
+	For each month that has any order, show order_year and order_month (the year and the month number of order_date, e.g. 2026 and 3), net_revenue, change (net_revenue minus the previous month's net_revenue; NULL for the first month) and running_net (net revenue of all months up to and including this one).
+	Sort by order_year, then order_month.
+OUTPUT:
++------------+-------------+-------------+--------+-------------+
+| order_year | order_month | net_revenue | change | running_net |
++------------+-------------+-------------+--------+-------------+
+|       2026 |           1 |        5592 |        |        5592 |
+|       2026 |           2 |        5237 |   -355 |       10829 |
+|       2026 |           3 |        2290 |  -2947 |       13119 |
+|       2026 |           4 |        5394 |   3104 |       18513 |
+|       2026 |           5 |        6895 |   1501 |       25408 |
+|       2026 |           6 |           0 |  -6895 |       25408 |
++------------+-------------+-------------+--------+-------------+
+
+=== [90] [Day 12] People you may know | pgh=ea6titx3hatq ===
+Linkup, a social app, stores its users in members and their connections in friendships. A friendship works both ways but is stored only once: one row with the smaller member_id in member_a and the larger in member_b. The growth team wants to suggest "People you may know".
+Sample table: members
+ member_id |  name  |  city  
+-----------+--------+--------
+         1 | Aarav  | Pune
+         2 | Bela   | Delhi
+         3 | Chetan | Mumbai
+         4 | Diya   | Pune
+         5 | Eshan  | Delhi
+         6 | Farah  | Mumbai
+         7 | Gopal  | Pune
+         8 | Hina   | Delhi
+         9 | Ishaan | Mumbai
+        10 | Jaya   | Pune
+        11 | Kunal  | Delhi
+Sample table: friendships
+ member_a | member_b |   since    
+----------+----------+------------
+        1 |        2 | 2025-01-10
+        1 |        3 | 2025-02-14
+        1 |        4 | 2025-03-01
+        2 |        3 | 2025-03-20
+        2 |        5 | 2025-04-02
+        3 |        5 | 2025-09-25
+        3 |        6 | 2025-04-18
+        4 |        5 | 2025-05-05
+        4 |        6 | 2025-05-22
+        5 |        7 | 2025-06-09
+        6 |        7 | 2025-06-30
+        6 |        8 | 2025-07-12
+        7 |        8 | 2025-08-01
+        7 |        9 | 2025-10-11
+        8 |        9 | 2025-08-19
+        9 |       10 | 2025-09-03
+Tasks
+	A mutual friend of two members is someone who is friends with both of them.
+	For every pair of members who are not already friends, count their mutual friends. Keep the pairs with 2 or more mutual friends.
+	Show member_1, member_2 (the two names; member_1 is the member with the smaller member_id) and mutual_friends.
+	Sort by mutual_friends, highest first, then member_1, then member_2.
+OUTPUT:
++----------+----------+----------------+
+| member_1 | member_2 | mutual_friends |
++----------+----------+----------------+
+| Aarav    | Eshan    |              3 |
+| Chetan   | Diya     |              3 |
+| Eshan    | Farah    |              3 |
+| Aarav    | Farah    |              2 |
+| Bela     | Diya     |              2 |
+| Chetan   | Gopal    |              2 |
+| Diya     | Gopal    |              2 |
+| Farah    | Ishaan   |              2 |
++----------+----------+----------------+
+
+=== [91] [Day 12] Top earner in each department | pgh=er2ru5wdrybw ===
+Nimbus Tech keeps its staff data in employees (each row has the person's manager_id) and departments. Leadership wants to know who the top earners are.
+Sample table: departments
+ dept_id |  dept_name  | location  
+---------+-------------+-----------
+       1 | Engineering | Bengaluru
+       2 | Data        | Gurugram
+       3 | Sales       | Mumbai
+       4 | HR          | Delhi
+       5 | Legal       | Delhi
+Sample table: employees
+ emp_id |     name     | dept_id | manager_id | salary | hire_date  |       email       |   city    
+--------+--------------+---------+------------+--------+------------+-------------------+-----------
+      1 | Asha Rao     |       1 |       NULL | 250000 | 2018-03-12 | asha@nimbus.in    | Bengaluru
+      2 | Vikram Shah  |       1 |          1 | 180000 | 2019-07-01 | vikram@nimbus.in  | Bengaluru
+      3 | Neha Joshi   |       1 |          2 | 120000 | 2021-01-15 | neha@nimbus.in    | Pune
+      4 | Rohan Das    |       1 |          2 | 120000 | 2022-06-20 | rohan@nimbus.in   | Bengaluru
+      5 | Priya Nair   |       2 |          1 | 200000 | 2019-02-11 | priya@nimbus.in   | Gurugram
+      6 | Arjun Mehta  |       2 |          5 | 150000 | 2020-09-01 | arjun@nimbus.in   | Delhi
+      7 | Kavya Menon  |       2 |          5 |  95000 | 2023-12-15 | KAVYA@nimbus.in   | Gurugram
+      8 | Sameer Khan  |       3 |          1 | 140000 | 2018-11-19 | sameer@nimbus.in  | Mumbai
+      9 | Isha Verma   |       3 |          8 |  70000 | 2021-08-23 | isha@nimbus.in    | Mumbai
+     10 | Rahul Iyer   |       3 |          8 |  70000 | 2024-01-08 | NULL              | Pune
+     11 | Meera Pillai |       4 |          1 |  90000 | 2020-05-14 | meera@nimbus.in   | Delhi
+     12 | Tanvi Kapoor |    NULL |         11 |  60000 | 2025-02-01 | tanvi@nimbus.in   | Delhi
+     13 | Karan Gill   |       2 |          6 | 160000 | 2025-06-16 |   Kavya@Nimbus.in | Gurugram
+     14 | Divya Sinha  |       1 |          2 | 185000 | 2023-10-02 | divya@nimbus.in   | Bengaluru
+Tasks
+	Find the highest-paid employee in each department, including everyone tied for the top and ignoring employees with no department.
+	Show dept_name, name, salary and pct_of_dept_payroll (their salary as a % of their department's total salary, rounded down to a whole number).
+	Sort by pct_of_dept_payroll, highest first, then dept_name, then name.
+OUTPUT:
++-------------+--------------+--------+---------------------+
+| dept_name   | name         | salary | pct_of_dept_payroll |
++-------------+--------------+--------+---------------------+
+| HR          | Meera Pillai |  90000 |                 100 |
+| Sales       | Sameer Khan  | 140000 |                  50 |
+| Data        | Priya Nair   | 200000 |                  33 |
+| Engineering | Asha Rao     | 250000 |                  29 |
++-------------+--------------+--------+---------------------+
+
+=== [92] [Day 12] Payout reconciliation | pgh=nozpjz7jei4h ===
+ZipRide, a cab app, stores drivers, every ride in rides and the weekly payouts made to drivers in payouts (one row per driver per week, keyed by the week's Monday in week_start). Finance has paid drivers for the week of Monday 2026-10-05 to Sunday 2026-10-11, both days included, and wants to check the payouts against what drivers earned that week.
+Sample table: drivers
+ driver_id |  name  |  city  | joined_on  
+-----------+--------+--------+------------
+         1 | Manoj  | Delhi  | 2025-06-01
+         2 | Sunita | Delhi  | 2025-09-15
+         3 | Kabir  | Mumbai | 2025-03-10
+         4 | Lata   | Mumbai | 2026-01-05
+         5 | Yusuf  | Pune   | 2026-08-20
+         6 | Rekha  | Pune   | 2026-02-11
+Sample table: rides
+ ride_id | driver_id | rider_id | ride_date  |  city  | distance_km | fare |  status   | rating 
+---------+-----------+----------+------------+--------+-------------+------+-----------+--------
+       1 |         1 |       11 | 2026-10-01 | Delhi  |        12.5 |  310 | Completed |      5
+       2 |         1 |       12 | 2026-10-04 | Delhi  |         5.0 |  140 | Completed |      4
+       3 |         2 |       11 | 2026-10-05 | Delhi  |         8.0 |  220 | Cancelled |   NULL
+       4 |         2 |       13 | 2026-10-05 | Delhi  |        20.0 |  520 | Completed |      5
+       5 |         3 |       14 | 2026-10-06 | Mumbai |        15.0 |  450 | Completed |      3
+       6 |         3 |       15 | 2026-10-07 | Mumbai |         3.5 |  110 | Completed |      4
+       7 |         4 |       14 | 2026-10-07 | Mumbai |         9.0 |  260 | Completed |   NULL
+       8 |         1 |       11 | 2026-10-08 | Delhi  |         7.0 |  200 | Completed |      5
+       9 |         2 |       12 | 2026-10-09 | Delhi  |        11.0 |  300 | Cancelled |   NULL
+      10 |         4 |       16 | 2026-10-10 | Mumbai |        25.0 |  700 | Completed |      4
+      11 |         1 |       13 | 2026-10-11 | Delhi  |        14.0 |  380 | Completed |      4
+      12 |         5 |       17 | 2026-10-12 | Pune   |         6.0 |  180 | Completed |      5
+      13 |         6 |       18 | 2026-10-09 | Pune   |         4.0 |  120 | Cancelled |   NULL
+Sample table: payouts
+ driver_id | week_start | amount 
+-----------+------------+--------
+         1 | 2026-10-05 |    580
+         2 | 2026-10-05 |    500
+         3 | 2026-09-28 |    300
+         4 | 2026-10-05 |    960
+         5 | 2026-10-05 |    180
+Tasks
+	A driver's earned amount is the total fare of their Completed rides with a ride_date in that week (0 if none). Their paid amount is the payout with week_start 2026-10-05 (0 if there is no such row).
+	Show every driver who has a Completed ride that week or a payout for that week: name, earned, paid, difference (paid minus earned) and issue.
+	issue is 'Not paid' when the driver earned money but has no payout row for the week, 'Paid without rides' when there is a payout row but no Completed rides that week, 'Mismatch' when both exist and the amounts differ, and 'OK' when they are equal.
+	Sort by issue, then name.
+OUTPUT:
++--------+--------+------+------------+--------------------+
+| name   | earned | paid | difference | issue              |
++--------+--------+------+------------+--------------------+
+| Sunita |    520 |  500 |        -20 | Mismatch           |
+| Kabir  |    560 |    0 |       -560 | Not paid           |
+| Lata   |    960 |  960 |          0 | OK                 |
+| Manoj  |    580 |  580 |          0 | OK                 |
+| Yusuf  |      0 |  180 |        180 | Paid without rides |
++--------+--------+------+------------+--------------------+
+
+=== [93] [Day 12] Busiest lead actors | pgh=uvtyhmv5y856 ===
+CineVerse stores its catalogue in the movies collection.
+Sample collection: movies
+{ _id: 1, title: "Kalki Rising", year: 2024, genres: ["Sci-Fi", "Action"], languages: ["Telugu", "Hindi"], rating: 7.8, votes: 120000, runtime: 181, cast: [{ name: "Arun Varma", role: "Lead" }, { name: "Meena Rao", role: "Lead" }, { name: "Kiran Dev", role: "Villain" }], awards: { wins: 3, nominations: 9 }, box_office: 1100, status: "released", streaming: ["Prime"] }
+{ _id: 2, title: "Monsoon Letters", year: 2019, genres: ["Drama", "Romance"], languages: ["Hindi"], rating: 8.1, votes: 45000, runtime: 128, cast: [{ name: "Meena Rao", role: "Lead" }, { name: "Sahil Kapoor", role: "Lead" }], awards: { wins: 5, nominations: 12 }, box_office: 85, status: "released", streaming: ["Netflix"] }
+{ _id: 3, title: "Byte Club", year: 2022, genres: ["Thriller", "Drama"], languages: ["English", "Hindi"], rating: 7.2, votes: 30000, runtime: 112, cast: [{ name: "Sahil Kapoor", role: "Lead" }, { name: "Tara Sen", role: "Support" }], awards: { wins: 0, nominations: 2 }, box_office: 40, status: "released", streaming: ["Netflix", "Prime"] }
+{ _id: 4, title: "Laugh Track", year: 2021, genres: ["Comedy"], languages: ["Hindi"], rating: 6.4, votes: 22000, runtime: 98, cast: [{ name: "Ravi Shetty", role: "Lead" }, { name: "Tara Sen", role: "Lead" }], awards: { wins: 0, nominations: 0 }, box_office: 60, status: "released", streaming: ["Hotstar"] }
+{ _id: 5, title: "Deep Orbit", year: 2025, genres: ["Sci-Fi", "Thriller"], languages: ["English"], rating: 8.4, votes: 90000, runtime: 142, cast: [{ name: "Nia Thomas", role: "Lead" }, { name: "Arun Varma", role: "Support" }], awards: { wins: 2, nominations: 7 }, box_office: 300, status: "released", streaming: ["Netflix"] }
+{ _id: 6, title: "Village Cricket", year: 2018, genres: ["Sports", "Drama"], languages: ["Hindi", "Marathi"], rating: 7.9, votes: 60000, runtime: 150, cast: [{ name: "Ravi Shetty", role: "Lead" }, { name: "Kiran Dev", role: "Support" }], awards: { wins: 4, nominations: 6 }, box_office: 210, status: "released", streaming: ["Prime"] }
+{ _id: 7, title: "Ghost Signal", year: 2023, genres: ["Horror"], languages: ["Tamil"], rating: 5.9, votes: 15000, runtime: 105, cast: [{ name: "Nia Thomas", role: "Lead" }], awards: { wins: 0, nominations: 1 }, status: "released", streaming: ["Hotstar"] }
+{ _id: 8, title: "Code Red Kitchen", year: 2020, genres: ["Comedy", "Drama"], languages: ["Malayalam"], rating: 8.0, votes: 38000, runtime: 118, cast: [{ name: "Ravi Shetty", role: "Lead" }, { name: "Meena Rao", role: "Support" }], awards: { wins: 1, nominations: 3 }, box_office: 35, status: "released", streaming: [] }
+{ _id: 9, title: "Iron Monsoon", year: 2026, genres: ["Action"], languages: ["Telugu"], votes: 0, runtime: 165, cast: [{ name: "Arun Varma", role: "Lead" }, { name: "Kiran Dev", role: "Villain" }], awards: { wins: 0, nominations: 0 }, status: "upcoming", streaming: [] }
+{ _id: 10, title: "Paper Planes", year: 2017, genres: ["Drama", "Family"], languages: ["Hindi", "English"], rating: 8.6, votes: 70000, runtime: 128, cast: [{ name: "Tara Sen", role: "Lead" }, { name: "Sahil Kapoor", role: "Support" }], awards: { wins: 6, nominations: 10 }, box_office: 120, status: "released", streaming: ["Netflix", "Prime"] }
+{ _id: 11, title: "Night Shift", year: 2024, genres: ["Thriller"], languages: ["Hindi"], rating: 6.9, votes: 18000, runtime: 124, cast: [{ name: "Kiran Dev", role: "Lead" }, { name: "Nia Thomas", role: "Support" }], awards: { wins: 0, nominations: 1 }, box_office: 25, status: "released", streaming: ["Prime"] }
+{ _id: 12, title: "Star Kids", year: 2023, genres: ["Family", "Comedy"], languages: ["English"], rating: 7.5, votes: 26000, runtime: 101, cast: [{ name: "Ravi Shetty", role: "Lead" }, { name: "Tara Sen", role: "Support" }], awards: { wins: 1, nominations: 2 }, box_office: 55, status: "released", streaming: ["Netflix", "Hotstar"] }
+Tasks
+	Find the 2 actors with the most Lead roles across released movies.
+	Output _id (actor name), lead_roles and avg_rating (average rating of the released movies in which they play a Lead role, 2 decimals).
+	Sort by lead_roles (highest first), then _id.
+	Show 2 actors.
+OUTPUT:
+[
+  {
+    "_id": "Ravi Shetty",
+    "lead_roles": 4,
+    "avg_rating": 7.45
+  },
+  {
+    "_id": "Meena Rao",
+    "lead_roles": 2,
+    "avg_rating": 7.95
+  }
+]
+
+=== [94] [Day 12] Customers with no orders | pgh=vnksi9ndh5fw ===
+ShopNest keeps orders in orders (with embedded items, payment and tags) and customer details in customers.
+Sample collection: orders
+{ _id: 1, order_no: "ORD-301", customer_id: "C1", month: 1, status: "Delivered", payment: { mode: "UPI", paid: true }, items: [{ sku: "E-1", category: "Electronics", qty: 1, price: 15000, amount: 15000 }, { sku: "B-1", category: "Books", qty: 2, price: 300, amount: 600 }], tags: ["express"] }
+{ _id: 2, order_no: "ORD-302", customer_id: "C2", month: 1, status: "Delivered", payment: { mode: "Card", paid: true }, items: [{ sku: "H-1", category: "Home", qty: 3, price: 800, amount: 2400 }], tags: [], coupon: "SAVE10" }
+{ _id: 3, order_no: "ORD-303", customer_id: "C3", month: 2, status: "Cancelled", payment: { mode: "UPI", paid: false }, items: [{ sku: "E-2", category: "Electronics", qty: 2, price: 2500, amount: 5000 }], tags: ["express", "gift"] }
+{ _id: 4, order_no: "ORD-304", customer_id: "C1", month: 2, status: "Delivered", payment: { mode: "COD", paid: true }, items: [{ sku: "B-2", category: "Books", qty: 4, price: 250, amount: 1000 }, { sku: "H-2", category: "Home", qty: 1, price: 1200, amount: 1200 }], tags: ["gift"] }
+{ _id: 5, order_no: "ORD-305", customer_id: "C4", month: 3, status: "Shipped", payment: { mode: "Card", paid: true }, items: [{ sku: "E-1", category: "Electronics", qty: 1, price: 15000, amount: 15000 }], tags: ["express", "priority"] }
+{ _id: 6, order_no: "ORD-306", customer_id: "C5", month: 3, status: "Delivered", payment: { mode: "UPI", paid: true }, items: [{ sku: "E-3", category: "Electronics", qty: 1, price: 45000, amount: 45000 }, { sku: "B-1", category: "Books", qty: 1, price: 300, amount: 300 }], tags: ["priority", "express"], coupon: "NEW50" }
+{ _id: 7, order_no: "ORD-307", customer_id: "C3", month: 4, status: "Delivered", payment: { mode: "COD", paid: true }, items: [{ sku: "H-1", category: "Home", qty: 2, price: 800, amount: 1600 }, { sku: "H-3", category: "Home", qty: 1, price: 2200, amount: 2200 }], tags: [] }
+{ _id: 8, order_no: "ORD-308", customer_id: "C2", month: 4, status: "Returned", payment: { mode: "Card", paid: true }, items: [{ sku: "E-2", category: "Electronics", qty: 1, price: 2500, amount: 2500 }], tags: ["express"], coupon: "FEST20" }
+{ _id: 9, order_no: "ORD-309", customer_id: "C5", month: 5, status: "Delivered", payment: { mode: "UPI", paid: true }, items: [{ sku: "B-3", category: "Books", qty: 6, price: 450, amount: 2700 }], tags: ["gift"] }
+{ _id: 10, order_no: "ORD-310", customer_id: "C4", month: 5, status: "Delivered", payment: { mode: "UPI", paid: true }, items: [{ sku: "E-2", category: "Electronics", qty: 3, price: 2500, amount: 7500 }, { sku: "H-2", category: "Home", qty: 1, price: 1200, amount: 1200 }], tags: ["express"] }
+{ _id: 11, order_no: "ORD-311", customer_id: "C1", month: 6, status: "Placed", payment: { mode: "COD", paid: false }, items: [{ sku: "B-1", category: "Books", qty: 1, price: 300, amount: 300 }], tags: [] }
+{ _id: 12, order_no: "ORD-312", customer_id: "C3", month: 6, status: "Delivered", payment: { mode: "Card", paid: true }, items: [{ sku: "E-1", category: "Electronics", qty: 2, price: 15000, amount: 30000 }], tags: ["priority"], coupon: "SAVE10" }
+Sample collection: customers
+{ _id: "C1", name: "Riya Sharma", city: "Pune", tier: "Gold" }
+{ _id: "C2", name: "Aman Verma", city: "Mumbai", tier: "Silver" }
+{ _id: "C3", name: "Neha Joshi", city: "Delhi", tier: "Gold" }
+{ _id: "C4", name: "Karan Mehta", city: "Pune", tier: "Silver" }
+{ _id: "C5", name: "Sneha Patil", city: "Bengaluru", tier: "Platinum" }
+{ _id: "C6", name: "Vikas Rao", city: "Delhi", tier: "Silver" }
+Tasks
+	Find the customers who have never placed an order by bringing each customer's orders in from the orders collection.
+	Output name and city (no _id), sorted by name.
+OUTPUT:
+[
+  {
+    "name": "Vikas Rao",
+    "city": "Delhi"
+  }
+]
+
+=== [95] [Day 12] Category sales | pgh=7v2r66fvkkyh ===
+At ShopNest, an online store, orders live in orders (with embedded items, payment and tags; each item's amount is qty x price) and customer details in customers. The category managers review Delivered sales every month.
+Sample collection: orders
+{ _id: 1, order_no: "ORD-301", customer_id: "C1", month: 1, status: "Delivered", payment: { mode: "UPI", paid: true }, items: [{ sku: "E-1", category: "Electronics", qty: 1, price: 15000, amount: 15000 }, { sku: "B-1", category: "Books", qty: 2, price: 300, amount: 600 }], tags: ["express"] }
+{ _id: 2, order_no: "ORD-302", customer_id: "C2", month: 1, status: "Delivered", payment: { mode: "Card", paid: true }, items: [{ sku: "H-1", category: "Home", qty: 3, price: 800, amount: 2400 }], tags: [], coupon: "SAVE10" }
+{ _id: 3, order_no: "ORD-303", customer_id: "C3", month: 2, status: "Cancelled", payment: { mode: "UPI", paid: false }, items: [{ sku: "E-2", category: "Electronics", qty: 2, price: 2500, amount: 5000 }], tags: ["express", "gift"] }
+{ _id: 4, order_no: "ORD-304", customer_id: "C1", month: 2, status: "Delivered", payment: { mode: "COD", paid: true }, items: [{ sku: "B-2", category: "Books", qty: 4, price: 250, amount: 1000 }, { sku: "H-2", category: "Home", qty: 1, price: 1200, amount: 1200 }], tags: ["gift"] }
+{ _id: 5, order_no: "ORD-305", customer_id: "C4", month: 3, status: "Shipped", payment: { mode: "Card", paid: true }, items: [{ sku: "E-1", category: "Electronics", qty: 1, price: 15000, amount: 15000 }], tags: ["express", "priority"] }
+{ _id: 6, order_no: "ORD-306", customer_id: "C5", month: 3, status: "Delivered", payment: { mode: "UPI", paid: true }, items: [{ sku: "E-3", category: "Electronics", qty: 1, price: 45000, amount: 45000 }, { sku: "B-1", category: "Books", qty: 1, price: 300, amount: 300 }], tags: ["priority", "express"], coupon: "NEW50" }
+{ _id: 7, order_no: "ORD-307", customer_id: "C3", month: 4, status: "Delivered", payment: { mode: "COD", paid: true }, items: [{ sku: "H-1", category: "Home", qty: 2, price: 800, amount: 1600 }, { sku: "H-3", category: "Home", qty: 1, price: 2200, amount: 2200 }], tags: [] }
+{ _id: 8, order_no: "ORD-308", customer_id: "C2", month: 4, status: "Returned", payment: { mode: "Card", paid: true }, items: [{ sku: "E-2", category: "Electronics", qty: 1, price: 2500, amount: 2500 }], tags: ["express"], coupon: "FEST20" }
+{ _id: 9, order_no: "ORD-309", customer_id: "C5", month: 5, status: "Delivered", payment: { mode: "UPI", paid: true }, items: [{ sku: "B-3", category: "Books", qty: 6, price: 450, amount: 2700 }], tags: ["gift"] }
+{ _id: 10, order_no: "ORD-310", customer_id: "C4", month: 5, status: "Delivered", payment: { mode: "UPI", paid: true }, items: [{ sku: "E-2", category: "Electronics", qty: 3, price: 2500, amount: 7500 }, { sku: "H-2", category: "Home", qty: 1, price: 1200, amount: 1200 }], tags: ["express"] }
+{ _id: 11, order_no: "ORD-311", customer_id: "C1", month: 6, status: "Placed", payment: { mode: "COD", paid: false }, items: [{ sku: "B-1", category: "Books", qty: 1, price: 300, amount: 300 }], tags: [] }
+{ _id: 12, order_no: "ORD-312", customer_id: "C3", month: 6, status: "Delivered", payment: { mode: "Card", paid: true }, items: [{ sku: "E-1", category: "Electronics", qty: 2, price: 15000, amount: 30000 }], tags: ["priority"], coupon: "SAVE10" }
+Tasks
+	Count Delivered orders only. For each item category, find units (sum of qty), revenue (sum of amount) and orders (how many different orders contain that category).
+	Keep categories with revenue of at least 5000.
+	Output _id (category), units, revenue and orders, sorted by revenue, highest first, then _id.
+OUTPUT:
+[
+  {
+    "_id": "Electronics",
+    "units": 7,
+    "revenue": 97500,
+    "orders": 4
+  },
+  {
+    "_id": "Home",
+    "units": 8,
+    "revenue": 8600,
+    "orders": 4
+  }
+]
+
+=== [96] [Day 13] Payroll share by department | pgh=ts9i6qdoskg5 ===
+Nimbus Tech keeps its staff data in employees (each row has the person's manager_id) and departments.
+Sample table: departments
+ dept_id |  dept_name  | location  
+---------+-------------+-----------
+       1 | Engineering | Bengaluru
+       2 | Data        | Gurugram
+       3 | Sales       | Mumbai
+       4 | HR          | Delhi
+       5 | Legal       | Delhi
+Sample table: employees
+ emp_id |     name     | dept_id | manager_id | salary | hire_date  |       email       |   city    
+--------+--------------+---------+------------+--------+------------+-------------------+-----------
+      1 | Asha Rao     |       1 |       NULL | 250000 | 2018-03-12 | asha@nimbus.in    | Bengaluru
+      2 | Vikram Shah  |       1 |          1 | 180000 | 2019-07-01 | vikram@nimbus.in  | Bengaluru
+      3 | Neha Joshi   |       1 |          2 | 120000 | 2021-01-15 | neha@nimbus.in    | Pune
+      4 | Rohan Das    |       1 |          2 | 120000 | 2022-06-20 | rohan@nimbus.in   | Bengaluru
+      5 | Priya Nair   |       2 |          1 | 200000 | 2019-02-11 | priya@nimbus.in   | Gurugram
+      6 | Arjun Mehta  |       2 |          5 | 150000 | 2020-09-01 | arjun@nimbus.in   | Delhi
+      7 | Kavya Menon  |       2 |          5 |  95000 | 2023-12-15 | KAVYA@nimbus.in   | Gurugram
+      8 | Sameer Khan  |       3 |          1 | 140000 | 2018-11-19 | sameer@nimbus.in  | Mumbai
+      9 | Isha Verma   |       3 |          8 |  70000 | 2021-08-23 | isha@nimbus.in    | Mumbai
+     10 | Rahul Iyer   |       3 |          8 |  70000 | 2024-01-08 | NULL              | Pune
+     11 | Meera Pillai |       4 |          1 |  90000 | 2020-05-14 | meera@nimbus.in   | Delhi
+     12 | Tanvi Kapoor |    NULL |         11 |  60000 | 2025-02-01 | tanvi@nimbus.in   | Delhi
+     13 | Karan Gill   |       2 |          6 | 160000 | 2025-06-16 |   Kavya@Nimbus.in | Gurugram
+     14 | Divya Sinha  |       1 |          2 | 185000 | 2023-10-02 | divya@nimbus.in   | Bengaluru
+Tasks
+	Build a payroll report with one row per department, plus a row 'Unassigned' for employees with no department.
+	Show department (name or 'Unassigned'), headcount, total_salary (0 when empty) and pct_of_payroll (share of the company's total salary as a %, rounded down to a whole number).
+	Departments with no employees must appear with 0.
+	Sort by total_salary (highest first), then department.
+OUTPUT:
++-------------+-----------+--------------+----------------+
+| department  | headcount | total_salary | pct_of_payroll |
++-------------+-----------+--------------+----------------+
+| Engineering |         5 |       855000 |             45 |
+| Data        |         4 |       605000 |             32 |
+| Sales       |         3 |       280000 |             14 |
+| HR          |         1 |        90000 |              4 |
+| Unassigned  |         1 |        60000 |              3 |
+| Legal       |         0 |            0 |              0 |
++-------------+-----------+--------------+----------------+
+
+=== [97] [Day 13] Section toppers | pgh=0cyhalrdgd37 ===
+A university keeps students, courses and enrollments (one row per student per course; marks is NULL when the student was absent). Total = sum of a student's marks (NULL counts as 0).
+Sample table: students
+ student_id |  name  | section |  city  
+------------+--------+---------+--------
+          1 | Aarav  | A       | Delhi
+          2 | Bhavya | A       | Pune
+          3 | Chirag | B       | Delhi
+          4 | Diya   | B       | Mumbai
+          5 | Eshan  | C       | Pune
+          6 | Farah  | C       | Delhi
+          7 | Gaurav | A       | Mumbai
+Sample table: courses
+ course_id | course_name | credits 
+-----------+-------------+---------
+ C1        | DBMS        |       4
+ C2        | DSA         |       4
+ C3        | Web Dev     |       3
+ C4        | Maths       |       3
+Sample table: enrollments
+ student_id | course_id | marks 
+------------+-----------+-------
+          1 | C1        |    88
+          1 | C2        |    92
+          1 | C3        |    75
+          1 | C4        |    64
+          2 | C1        |    76
+          2 | C2        |    81
+          2 | C3        |    90
+          3 | C1        |    88
+          3 | C2        |    58
+          3 | C4        |    35
+          4 | C1        |    95
+          4 | C2        |    92
+          4 | C3        |  NULL
+          4 | C4        |    72
+          5 | C1        |    40
+          5 | C2        |    33
+          5 | C3        |    68
+          6 | C1        |    67
+          6 | C2        |    92
+          6 | C3        |    81
+          6 | C4        |    79
+The code in the editor was written by an AI assistant. It runs, but its result is wrong. Fix it so that it does the following:
+Tasks
+	Rank students inside each section by total (highest first; ties share a rank, no gaps).
+	Return section, name, total and section_rank for rank 1 only.
+	Students with no enrollments have total 0 and still take part.
+	Sort by section, then name.
+OUTPUT:
++---------+-------+-------+--------------+
+| section | name  | total | section_rank |
++---------+-------+-------+--------------+
+| A       | Aarav |   319 |            1 |
+| B       | Diya  |   259 |            1 |
+| C       | Farah |   319 |            1 |
++---------+-------+-------+--------------+
+
+=== [98] [Day 13] When do people log in? | pgh=5tdhvfwju7qj ===
+StreakUp, a habit-tracking app, stores users and every login in logins (login_date, login_time); a user can log in several times a day. The product team wants to time push notifications. Slots by login hour: 'Morning' 5 to 11, 'Afternoon' 12 to 16, 'Evening' 17 to 20, 'Night' otherwise.
+Sample table: users
+ user_id | username | country | joined_on  
+---------+----------+---------+------------
+       1 | riya     | IN      | 2026-11-01
+       2 | sam      | US      | 2026-11-01
+       3 | lee      | SG      | 2026-11-02
+       4 | omar     | AE      | 2026-11-03
+       5 | nina     | IN      | 2026-11-05
+Sample table: logins
+ user_id | login_date | login_time 
+---------+------------+------------
+       1 | 2026-11-01 | 09:00:00
+       1 | 2026-11-01 | 21:00:00
+       1 | 2026-11-02 | 08:00:00
+       1 | 2026-11-03 | 10:00:00
+       1 | 2026-11-05 | 09:30:00
+       1 | 2026-11-06 | 11:00:00
+       1 | 2026-11-07 | 07:45:00
+       1 | 2026-11-08 | 22:10:00
+       2 | 2026-11-01 | 12:00:00
+       2 | 2026-11-03 | 13:00:00
+       2 | 2026-11-04 | 13:30:00
+       2 | 2026-11-05 | 14:00:00
+       2 | 2026-11-06 | 09:00:00
+       3 | 2026-11-02 | 18:00:00
+       3 | 2026-11-09 | 18:30:00
+       4 | 2026-11-03 | 08:00:00
+       4 | 2026-11-04 | 08:05:00
+       4 | 2026-11-04 | 20:00:00
+       4 | 2026-11-10 | 08:00:00
+Tasks
+	Show each user's busiest slot: username, time_slot and logins, including every slot in a tie.
+	Sort by username, then time_slot.
+OUTPUT:
++----------+-----------+--------+
+| username | time_slot | logins |
++----------+-----------+--------+
+| lee      | Evening   |      2 |
+| omar     | Morning   |      3 |
+| riya     | Morning   |      6 |
+| sam      | Afternoon |      4 |
++----------+-----------+--------+
+
+=== [99] [Day 13] The race for the top marks | pgh=un3zgzmi07t4 ===
+An edtech company that manages a university's records keeps students, courses and enrollments (one row per student per course; marks is NULL when the student was absent). The exam team wants to see how close the race at the top is.
+Sample table: students
+ student_id |  name  | section |  city  
+------------+--------+---------+--------
+          1 | Aarav  | A       | Delhi
+          2 | Bhavya | A       | Pune
+          3 | Chirag | B       | Delhi
+          4 | Diya   | B       | Mumbai
+          5 | Eshan  | C       | Pune
+          6 | Farah  | C       | Delhi
+          7 | Gaurav | A       | Mumbai
+Sample table: courses
+ course_id | course_name | credits 
+-----------+-------------+---------
+ C1        | DBMS        |       4
+ C2        | DSA         |       4
+ C3        | Web Dev     |       3
+ C4        | Maths       |       3
+Sample table: enrollments
+ student_id | course_id | marks 
+------------+-----------+-------
+          1 | C1        |    88
+          1 | C2        |    92
+          1 | C3        |    75
+          1 | C4        |    64
+          2 | C1        |    76
+          2 | C2        |    81
+          2 | C3        |    90
+          3 | C1        |    88
+          3 | C2        |    58
+          3 | C4        |    35
+          4 | C1        |    95
+          4 | C2        |    92
+          4 | C3        |  NULL
+          4 | C4        |    72
+          5 | C1        |    40
+          5 | C2        |    33
+          5 | C3        |    68
+          6 | C1        |    67
+          6 | C2        |    92
+          6 | C3        |    81
+          6 | C4        |    79
+Tasks
+	Consider only students who appeared (NULL marks are skipped).
+	For each course, show course_name, top_marks, runner_up_marks (the second highest distinct marks; NULL if there is none) and close_contenders (students within 10 marks of the course's highest marks, toppers included).
+	Sort by course_name.
+OUTPUT:
++-------------+-----------+-----------------+------------------+
+| course_name | top_marks | runner_up_marks | close_contenders |
++-------------+-----------+-----------------+------------------+
+| DBMS        |        95 |              88 |                3 |
+| DSA         |        92 |              81 |                3 |
+| Maths       |        79 |              72 |                2 |
+| Web Dev     |        90 |              81 |                2 |
++-------------+-----------+-----------------+------------------+
+
+=== [100] [Day 13] Who reports to whom | pgh=m8dfew9r52v2 ===
+Nimbus Tech keeps its staff data in employees (each row has the person's manager_id) and departments. HR is drawing the reporting chart. The CEO has no manager.
+Sample table: departments
+ dept_id |  dept_name  | location  
+---------+-------------+-----------
+       1 | Engineering | Bengaluru
+       2 | Data        | Gurugram
+       3 | Sales       | Mumbai
+       4 | HR          | Delhi
+       5 | Legal       | Delhi
+Sample table: employees
+ emp_id |     name     | dept_id | manager_id | salary | hire_date  |       email       |   city    
+--------+--------------+---------+------------+--------+------------+-------------------+-----------
+      1 | Asha Rao     |       1 |       NULL | 250000 | 2018-03-12 | asha@nimbus.in    | Bengaluru
+      2 | Vikram Shah  |       1 |          1 | 180000 | 2019-07-01 | vikram@nimbus.in  | Bengaluru
+      3 | Neha Joshi   |       1 |          2 | 120000 | 2021-01-15 | neha@nimbus.in    | Pune
+      4 | Rohan Das    |       1 |          2 | 120000 | 2022-06-20 | rohan@nimbus.in   | Bengaluru
+      5 | Priya Nair   |       2 |          1 | 200000 | 2019-02-11 | priya@nimbus.in   | Gurugram
+      6 | Arjun Mehta  |       2 |          5 | 150000 | 2020-09-01 | arjun@nimbus.in   | Delhi
+      7 | Kavya Menon  |       2 |          5 |  95000 | 2023-12-15 | KAVYA@nimbus.in   | Gurugram
+      8 | Sameer Khan  |       3 |          1 | 140000 | 2018-11-19 | sameer@nimbus.in  | Mumbai
+      9 | Isha Verma   |       3 |          8 |  70000 | 2021-08-23 | isha@nimbus.in    | Mumbai
+     10 | Rahul Iyer   |       3 |          8 |  70000 | 2024-01-08 | NULL              | Pune
+     11 | Meera Pillai |       4 |          1 |  90000 | 2020-05-14 | meera@nimbus.in   | Delhi
+     12 | Tanvi Kapoor |    NULL |         11 |  60000 | 2025-02-01 | tanvi@nimbus.in   | Delhi
+     13 | Karan Gill   |       2 |          6 | 160000 | 2025-06-16 |   Kavya@Nimbus.in | Gurugram
+     14 | Divya Sinha  |       1 |          2 | 185000 | 2023-10-02 | divya@nimbus.in   | Bengaluru
+Tasks
+	For every employee, show employee, manager (their manager's name; 'No manager' if they have none), skip_manager (their manager's manager; 'No manager' if there is none) and direct_reports (how many employees report directly to them; 0 if none).
+	Sort by employee.
+OUTPUT:
++--------------+--------------+--------------+----------------+
+| employee     | manager      | skip_manager | direct_reports |
++--------------+--------------+--------------+----------------+
+| Arjun Mehta  | Priya Nair   | Asha Rao     |              1 |
+| Asha Rao     | No manager   | No manager   |              4 |
+| Divya Sinha  | Vikram Shah  | Asha Rao     |              0 |
+| Isha Verma   | Sameer Khan  | Asha Rao     |              0 |
+| Karan Gill   | Arjun Mehta  | Priya Nair   |              0 |
+| Kavya Menon  | Priya Nair   | Asha Rao     |              0 |
+| Meera Pillai | Asha Rao     | No manager   |              1 |
+| Neha Joshi   | Vikram Shah  | Asha Rao     |              0 |
+| Priya Nair   | Asha Rao     | No manager   |              2 |
+| Rahul Iyer   | Sameer Khan  | Asha Rao     |              0 |
+| Rohan Das    | Vikram Shah  | Asha Rao     |              0 |
+| Sameer Khan  | Asha Rao     | No manager   |              2 |
+| Tanvi Kapoor | Meera Pillai | Asha Rao     |              0 |
+| Vikram Shah  | Asha Rao     | No manager   |              3 |
++--------------+--------------+--------------+----------------+
+
+=== [101] [Day 13] Late-night dinner plans | pgh=crzkybspm0dn ===
+FoodTrail stores restaurant listings in the restaurants collection (with embedded grades and delivery).
+Sample collection: restaurants
+{ _id: 1, name: "Spice Route", cuisines: ["North Indian", "Mughlai"], city: "Delhi", area: "Connaught Place", rating: 4.4, cost_for_two: 1200, veg_only: false, open_late: true, grades: [{ year: 2024, score: 93, grade: "A" }, { year: 2025, score: 84, grade: "B" }], tags: ["family", "rooftop"], delivery: { available: true, min_order: 300 } }
+{ _id: 2, name: "Dosa Junction", cuisines: ["South Indian"], city: "Bengaluru", area: "Indiranagar", rating: 4.6, cost_for_two: 400, veg_only: true, open_late: false, grades: [{ year: 2024, score: 82, grade: "B" }, { year: 2025, score: 90, grade: "A" }], tags: ["breakfast", "budget"], delivery: { available: true, min_order: 150 } }
+{ _id: 3, name: "Wok Express", cuisines: ["Chinese"], city: "Delhi", area: "Saket", rating: 3.8, cost_for_two: 700, veg_only: false, open_late: true, grades: [{ year: 2024, score: 65, grade: "C" }, { year: 2025, score: 72, grade: "B" }], tags: ["budget", "late-night"], delivery: { available: true, min_order: 200 } }
+{ _id: 4, name: "Coastal Curry", cuisines: ["Seafood", "South Indian"], city: "Mumbai", area: "Bandra", rating: 4.5, cost_for_two: 1500, veg_only: false, open_late: false, grades: [{ year: 2023, score: 79, grade: "B" }, { year: 2025, score: 94, grade: "A" }], tags: ["family"], delivery: { available: false, min_order: 0 } }
+{ _id: 5, name: "Green Bowl", cuisines: ["Healthy", "Continental"], city: "Bengaluru", area: "Koramangala", rating: 4.2, cost_for_two: 900, veg_only: true, open_late: false, grades: [{ year: 2025, score: 85, grade: "A" }], tags: ["vegan", "budget"], delivery: { available: true, min_order: 250 } }
+{ _id: 6, name: "Biryani Bros", cuisines: ["Mughlai", "Biryani"], city: "Mumbai", area: "Andheri", rating: 4.1, cost_for_two: 600, veg_only: false, open_late: true, grades: [{ year: 2024, score: 58, grade: "C" }, { year: 2025, score: 61, grade: "C" }], tags: ["late-night", "budget"], delivery: { available: true, min_order: 100 } }
+{ _id: 7, name: "Pasta Piazza", cuisines: ["Italian", "Continental"], city: "Mumbai", area: "Bandra", rating: 4.7, cost_for_two: 2000, veg_only: false, open_late: false, grades: [{ year: 2024, score: 92, grade: "A" }, { year: 2025, score: 96, grade: "A" }], tags: ["romantic", "rooftop"], delivery: { available: false, min_order: 0 } }
+{ _id: 8, name: "Chaat Corner", cuisines: ["Street Food"], city: "Delhi", area: "Chandni Chowk", rating: 4.3, cost_for_two: 300, veg_only: true, grades: [{ year: 2024, score: 70, grade: "B" }, { year: 2025, score: 55, grade: "C" }], tags: ["budget"], delivery: { available: true, min_order: 100 } }
+{ _id: 9, name: "Tandoor Tales", cuisines: ["North Indian"], city: "Bengaluru", area: "Indiranagar", rating: "3.9", cost_for_two: 1100, veg_only: false, open_late: false, grades: [], tags: ["family"], delivery: { available: true, min_order: 400 } }
+{ _id: 10, name: "Sushi Sora", cuisines: ["Japanese"], city: "Mumbai", area: "Lower Parel", cost_for_two: 2500, veg_only: false, open_late: false, grades: [], tags: [], delivery: { available: false, min_order: 0 } }
+Tasks
+	Find restaurants in Delhi or Mumbai, rated 4 or more, not pure-veg (veg_only is not true; a restaurant without the field counts as not pure-veg), that are either open late (open_late is true) or tagged "late-night".
+	Show name, city, rating and open_late (no _id).
+	Sort by rating (highest first), then name.
+OUTPUT:
+[
+  {
+    "name": "Spice Route",
+    "city": "Delhi",
+    "rating": 4.4,
+    "open_late": true
+  },
+  {
+    "name": "Biryani Bros",
+    "city": "Mumbai",
+    "rating": 4.1,
+    "open_late": true
+  }
+]
+
+=== [102] [Day 13] Revenue by customer tier | pgh=7yhfcwq909k3 ===
+ShopNest keeps orders in orders (with embedded items, payment and tags) and customer details in customers.
+Sample collection: orders
+{ _id: 1, order_no: "ORD-301", customer_id: "C1", month: 1, status: "Delivered", payment: { mode: "UPI", paid: true }, items: [{ sku: "E-1", category: "Electronics", qty: 1, price: 15000, amount: 15000 }, { sku: "B-1", category: "Books", qty: 2, price: 300, amount: 600 }], tags: ["express"] }
+{ _id: 2, order_no: "ORD-302", customer_id: "C2", month: 1, status: "Delivered", payment: { mode: "Card", paid: true }, items: [{ sku: "H-1", category: "Home", qty: 3, price: 800, amount: 2400 }], tags: [], coupon: "SAVE10" }
+{ _id: 3, order_no: "ORD-303", customer_id: "C3", month: 2, status: "Cancelled", payment: { mode: "UPI", paid: false }, items: [{ sku: "E-2", category: "Electronics", qty: 2, price: 2500, amount: 5000 }], tags: ["express", "gift"] }
+{ _id: 4, order_no: "ORD-304", customer_id: "C1", month: 2, status: "Delivered", payment: { mode: "COD", paid: true }, items: [{ sku: "B-2", category: "Books", qty: 4, price: 250, amount: 1000 }, { sku: "H-2", category: "Home", qty: 1, price: 1200, amount: 1200 }], tags: ["gift"] }
+{ _id: 5, order_no: "ORD-305", customer_id: "C4", month: 3, status: "Shipped", payment: { mode: "Card", paid: true }, items: [{ sku: "E-1", category: "Electronics", qty: 1, price: 15000, amount: 15000 }], tags: ["express", "priority"] }
+{ _id: 6, order_no: "ORD-306", customer_id: "C5", month: 3, status: "Delivered", payment: { mode: "UPI", paid: true }, items: [{ sku: "E-3", category: "Electronics", qty: 1, price: 45000, amount: 45000 }, { sku: "B-1", category: "Books", qty: 1, price: 300, amount: 300 }], tags: ["priority", "express"], coupon: "NEW50" }
+{ _id: 7, order_no: "ORD-307", customer_id: "C3", month: 4, status: "Delivered", payment: { mode: "COD", paid: true }, items: [{ sku: "H-1", category: "Home", qty: 2, price: 800, amount: 1600 }, { sku: "H-3", category: "Home", qty: 1, price: 2200, amount: 2200 }], tags: [] }
+{ _id: 8, order_no: "ORD-308", customer_id: "C2", month: 4, status: "Returned", payment: { mode: "Card", paid: true }, items: [{ sku: "E-2", category: "Electronics", qty: 1, price: 2500, amount: 2500 }], tags: ["express"], coupon: "FEST20" }
+{ _id: 9, order_no: "ORD-309", customer_id: "C5", month: 5, status: "Delivered", payment: { mode: "UPI", paid: true }, items: [{ sku: "B-3", category: "Books", qty: 6, price: 450, amount: 2700 }], tags: ["gift"] }
+{ _id: 10, order_no: "ORD-310", customer_id: "C4", month: 5, status: "Delivered", payment: { mode: "UPI", paid: true }, items: [{ sku: "E-2", category: "Electronics", qty: 3, price: 2500, amount: 7500 }, { sku: "H-2", category: "Home", qty: 1, price: 1200, amount: 1200 }], tags: ["express"] }
+{ _id: 11, order_no: "ORD-311", customer_id: "C1", month: 6, status: "Placed", payment: { mode: "COD", paid: false }, items: [{ sku: "B-1", category: "Books", qty: 1, price: 300, amount: 300 }], tags: [] }
+{ _id: 12, order_no: "ORD-312", customer_id: "C3", month: 6, status: "Delivered", payment: { mode: "Card", paid: true }, items: [{ sku: "E-1", category: "Electronics", qty: 2, price: 15000, amount: 30000 }], tags: ["priority"], coupon: "SAVE10" }
+Sample collection: customers
+{ _id: "C1", name: "Riya Sharma", city: "Pune", tier: "Gold" }
+{ _id: "C2", name: "Aman Verma", city: "Mumbai", tier: "Silver" }
+{ _id: "C3", name: "Neha Joshi", city: "Delhi", tier: "Gold" }
+{ _id: "C4", name: "Karan Mehta", city: "Pune", tier: "Silver" }
+{ _id: "C5", name: "Sneha Patil", city: "Bengaluru", tier: "Platinum" }
+{ _id: "C6", name: "Vikas Rao", city: "Delhi", tier: "Silver" }
+The code in the editor was written by an AI assistant. It runs, but its result is wrong. Fix it so that it does the following:
+Tasks
+	For Delivered orders, find orders (number of orders) and revenue (sum of items.amount over all their items) per customer tier.
+	The tier is in the customers collection.
+	Output _id (tier), orders and revenue.
+	Sort by revenue (highest first).
+OUTPUT:
+[
+  {
+    "_id": "Gold",
+    "orders": 4,
+    "revenue": 51600
+  },
+  {
+    "_id": "Platinum",
+    "orders": 2,
+    "revenue": 48000
+  },
+  {
+    "_id": "Silver",
+    "orders": 2,
+    "revenue": 11100
+  }
+]
+
+=== [103] [Day 13] City scorecard | pgh=crefo7hn7bjj ===
+FoodTrail, a restaurant-discovery app, keeps its listings in the restaurants collection (with embedded grades and delivery). The expansion team compares cities.
+Sample collection: restaurants
+{ _id: 1, name: "Spice Route", cuisines: ["North Indian", "Mughlai"], city: "Delhi", area: "Connaught Place", rating: 4.4, cost_for_two: 1200, veg_only: false, open_late: true, grades: [{ year: 2024, score: 93, grade: "A" }, { year: 2025, score: 84, grade: "B" }], tags: ["family", "rooftop"], delivery: { available: true, min_order: 300 } }
+{ _id: 2, name: "Dosa Junction", cuisines: ["South Indian"], city: "Bengaluru", area: "Indiranagar", rating: 4.6, cost_for_two: 400, veg_only: true, open_late: false, grades: [{ year: 2024, score: 82, grade: "B" }, { year: 2025, score: 90, grade: "A" }], tags: ["breakfast", "budget"], delivery: { available: true, min_order: 150 } }
+{ _id: 3, name: "Wok Express", cuisines: ["Chinese"], city: "Delhi", area: "Saket", rating: 3.8, cost_for_two: 700, veg_only: false, open_late: true, grades: [{ year: 2024, score: 65, grade: "C" }, { year: 2025, score: 72, grade: "B" }], tags: ["budget", "late-night"], delivery: { available: true, min_order: 200 } }
+{ _id: 4, name: "Coastal Curry", cuisines: ["Seafood", "South Indian"], city: "Mumbai", area: "Bandra", rating: 4.5, cost_for_two: 1500, veg_only: false, open_late: false, grades: [{ year: 2023, score: 79, grade: "B" }, { year: 2025, score: 94, grade: "A" }], tags: ["family"], delivery: { available: false, min_order: 0 } }
+{ _id: 5, name: "Green Bowl", cuisines: ["Healthy", "Continental"], city: "Bengaluru", area: "Koramangala", rating: 4.2, cost_for_two: 900, veg_only: true, open_late: false, grades: [{ year: 2025, score: 85, grade: "A" }], tags: ["vegan", "budget"], delivery: { available: true, min_order: 250 } }
+{ _id: 6, name: "Biryani Bros", cuisines: ["Mughlai", "Biryani"], city: "Mumbai", area: "Andheri", rating: 4.1, cost_for_two: 600, veg_only: false, open_late: true, grades: [{ year: 2024, score: 58, grade: "C" }, { year: 2025, score: 61, grade: "C" }], tags: ["late-night", "budget"], delivery: { available: true, min_order: 100 } }
+{ _id: 7, name: "Pasta Piazza", cuisines: ["Italian", "Continental"], city: "Mumbai", area: "Bandra", rating: 4.7, cost_for_two: 2000, veg_only: false, open_late: false, grades: [{ year: 2024, score: 92, grade: "A" }, { year: 2025, score: 96, grade: "A" }], tags: ["romantic", "rooftop"], delivery: { available: false, min_order: 0 } }
+{ _id: 8, name: "Chaat Corner", cuisines: ["Street Food"], city: "Delhi", area: "Chandni Chowk", rating: 4.3, cost_for_two: 300, veg_only: true, grades: [{ year: 2024, score: 70, grade: "B" }, { year: 2025, score: 55, grade: "C" }], tags: ["budget"], delivery: { available: true, min_order: 100 } }
+{ _id: 9, name: "Tandoor Tales", cuisines: ["North Indian"], city: "Bengaluru", area: "Indiranagar", rating: "3.9", cost_for_two: 1100, veg_only: false, open_late: false, grades: [], tags: ["family"], delivery: { available: true, min_order: 400 } }
+{ _id: 10, name: "Sushi Sora", cuisines: ["Japanese"], city: "Mumbai", area: "Lower Parel", cost_for_two: 2500, veg_only: false, open_late: false, grades: [], tags: [], delivery: { available: false, min_order: 0 } }
+Tasks
+	For each city, find restaurants (count), avg_cost (average cost_for_two, 0 decimals), cheapest and priciest (min and max cost_for_two). Keep cities with at least 3 restaurants.
+	Output documents with exactly these fields in this order: _id (city), restaurants, avg_cost, cheapest, priciest, sorted by avg_cost, highest first, then _id.
+OUTPUT:
+[
+  {
+    "_id": "Mumbai",
+    "restaurants": 4,
+    "avg_cost": 1650,
+    "cheapest": 600,
+    "priciest": 2500
+  },
+  {
+    "_id": "Bengaluru",
+    "restaurants": 3,
+    "avg_cost": 800,
+    "cheapest": 400,
+    "priciest": 1100
+  },
+  {
+    "_id": "Delhi",
+    "restaurants": 3,
+    "avg_cost": 733,
+    "cheapest": 300,
+    "priciest": 1200
+  }
+]
+
+=== [104] [Day 14] Referral leaderboard | pgh=ad9jfeb724tg ===
+ShopKart, an online store, keeps customers, products, orders and order_items (one row per product in an order). customers.referred_by holds the id of the customer who referred them.
+Sample table: customers
+ customer_id |  name  |   city    | signup_date | referred_by 
+-------------+--------+-----------+-------------+-------------
+           1 | Aditi  | Delhi     | 2026-01-05  |        NULL
+           2 | Bharat | Mumbai    | 2026-01-20  |           1
+           3 | Chitra | Pune      | 2026-02-02  |           1
+           4 | Deepak | Delhi     | 2026-02-14  |        NULL
+           5 | Esha   | Bengaluru | 2026-03-01  |           2
+           6 | Farhan | Mumbai    | 2026-03-10  |        NULL
+           7 | Gita   | Pune      | 2026-04-22  |           4
+           8 | Hari   | Delhi     | 2026-05-05  |        NULL
+Sample table: products
+ product_id |   product_name    |  category   | price 
+------------+-------------------+-------------+-------
+        101 | Wireless Mouse    | Electronics |   799
+        102 | USB-C Hub         | Electronics |  2499
+        103 | Notebook Pack     | Stationery  |   299
+        104 | Gel Pens          | Stationery  |   149
+        105 | Water Bottle      | Home        |   599
+        106 | Desk Lamp         | Home        |  1299
+        107 | Bluetooth Speaker | Electronics |  3499
+Sample table: orders
+ order_id | customer_id | order_date |  status   
+----------+-------------+------------+-----------
+     1001 |           1 | 2026-01-10 | Delivered
+     1002 |           2 | 2026-01-25 | Delivered
+     1003 |           1 | 2026-02-03 | Delivered
+     1004 |           3 | 2026-02-10 | Cancelled
+     1005 |           4 | 2026-02-15 | Delivered
+     1006 |           2 | 2026-03-05 | Delivered
+     1007 |           5 | 2026-03-08 | Delivered
+     1008 |           1 | 2026-03-20 | Returned
+     1009 |           6 | 2026-03-22 | Delivered
+     1010 |           3 | 2026-04-02 | Delivered
+     1011 |           2 | 2026-04-18 | Delivered
+     1012 |           4 | 2026-05-09 | Delivered
+     1013 |           1 | 2026-05-30 | Delivered
+     1014 |           5 | 2026-06-11 | Shipped
+Sample table: order_items
+ order_id | product_id | qty | unit_price 
+----------+------------+-----+------------
+     1001 |        101 |   2 |        799
+     1001 |        103 |   5 |        299
+     1002 |        102 |   1 |       2499
+     1003 |        104 |  10 |        149
+     1003 |        105 |   1 |        599
+     1004 |        106 |   1 |       1299
+     1005 |        101 |   1 |        749
+     1005 |        102 |   1 |       2399
+     1006 |        105 |   2 |        599
+     1007 |        103 |   3 |        299
+     1007 |        104 |   4 |        149
+     1007 |        106 |   1 |       1299
+     1008 |        102 |   1 |       2499
+     1009 |        101 |   1 |        799
+     1010 |        106 |   2 |       1199
+     1011 |        101 |   3 |        799
+     1011 |        105 |   1 |        599
+     1012 |        102 |   2 |       2499
+     1013 |        103 |   2 |        299
+     1013 |        106 |   1 |       1299
+     1014 |        105 |   4 |        549
+Tasks
+	For each customer who referred at least one other customer, return referrer (the referrer's name), referred_count (how many customers they referred) and referred_revenue (the total of qty * unit_price over the Delivered orders placed by the customers they referred; 0 if none).
+	Sort by referred_revenue (highest first), then referrer.
+OUTPUT:
++----------+----------------+------------------+
+| referrer | referred_count | referred_revenue |
++----------+----------------+------------------+
+| Aditi    |              2 |             9091 |
+| Bharat   |              1 |             2792 |
+| Deepak   |              1 |                0 |
++----------+----------------+------------------+
+
+=== [105] [Day 14] Advertiser status update | pgh=rw9zhijaz12f ===
+AdPulse, an ads platform, keeps its advertisers in advertisers with a status of 'NEW', 'EXISTING', 'CHURN' or 'RESURRECT'. Every night it updates the statuses from payments_today, which has one row per advertiser who paid today. Some of those payments come from brand-new advertisers who are not in advertisers yet.
+Sample table: advertisers
+ advertiser_id |   name   |  status   
+---------------+----------+-----------
+             1 | Brightly | NEW
+             2 | CartNow  | EXISTING
+             3 | Dazzle   | CHURN
+             4 | EcoNest  | RESURRECT
+             5 | FitFuel  | EXISTING
+             6 | GlowUp   | CHURN
+             7 | HomeHub  | NEW
+             8 | InkWell  | RESURRECT
+Sample table: payments_today
+ advertiser_id | amount 
+---------------+--------
+             1 |    500
+             3 |   1200
+             4 |    300
+             5 |    950
+             9 |    700
+            12 |    250
+The code in the editor was written by an AI assistant. It runs, but its result is wrong. Fix it so that it does the following:
+Tasks (use one SQL statement for each step, in this order)
+	Update the status of every advertiser already in advertisers:
+		paid today and was 'NEW', 'EXISTING' or 'RESURRECT': becomes 'EXISTING'
+		paid today and was 'CHURN': becomes 'RESURRECT'
+		did not pay today, whatever the status: becomes 'CHURN'
+	Add every advertiser who paid today but is not in advertisers, with name 'Unknown' and status 'NEW'.
+	Show advertiser_id, name and status of all advertisers, sorted by advertiser_id.
+OUTPUT:
+UPDATE 8
+INSERT 0 2
++---------------+----------+-----------+
+| advertiser_id | name     | status    |
++---------------+----------+-----------+
+|             1 | Brightly | EXISTING  |
+|             2 | CartNow  | CHURN     |
+|             3 | Dazzle   | RESURRECT |
+|             4 | EcoNest  | EXISTING  |
+|             5 | FitFuel  | EXISTING  |
+|             6 | GlowUp   | CHURN     |
+|             7 | HomeHub  | CHURN     |
+|             8 | InkWell  | CHURN     |
+|             9 | Unknown  | NEW       |
+|            12 | Unknown  | NEW       |
++---------------+----------+-----------+
+
+=== [106] [Day 14] Reaching 5000 in lifetime spend | pgh=7w30att5jdkf ===
+ShopKart, an online store, keeps customers, products, orders and order_items (one row per product in an order). The loyalty team wants to know when customers become high-value. Only Delivered orders count; an order's value is qty * unit_price over its items.
+Sample table: customers
+ customer_id |  name  |   city    | signup_date | referred_by 
+-------------+--------+-----------+-------------+-------------
+           1 | Aditi  | Delhi     | 2026-01-05  |        NULL
+           2 | Bharat | Mumbai    | 2026-01-20  |           1
+           3 | Chitra | Pune      | 2026-02-02  |           1
+           4 | Deepak | Delhi     | 2026-02-14  |        NULL
+           5 | Esha   | Bengaluru | 2026-03-01  |           2
+           6 | Farhan | Mumbai    | 2026-03-10  |        NULL
+           7 | Gita   | Pune      | 2026-04-22  |           4
+           8 | Hari   | Delhi     | 2026-05-05  |        NULL
+Sample table: products
+ product_id |   product_name    |  category   | price 
+------------+-------------------+-------------+-------
+        101 | Wireless Mouse    | Electronics |   799
+        102 | USB-C Hub         | Electronics |  2499
+        103 | Notebook Pack     | Stationery  |   299
+        104 | Gel Pens          | Stationery  |   149
+        105 | Water Bottle      | Home        |   599
+        106 | Desk Lamp         | Home        |  1299
+        107 | Bluetooth Speaker | Electronics |  3499
+Sample table: orders
+ order_id | customer_id | order_date |  status   
+----------+-------------+------------+-----------
+     1001 |           1 | 2026-01-10 | Delivered
+     1002 |           2 | 2026-01-25 | Delivered
+     1003 |           1 | 2026-02-03 | Delivered
+     1004 |           3 | 2026-02-10 | Cancelled
+     1005 |           4 | 2026-02-15 | Delivered
+     1006 |           2 | 2026-03-05 | Delivered
+     1007 |           5 | 2026-03-08 | Delivered
+     1008 |           1 | 2026-03-20 | Returned
+     1009 |           6 | 2026-03-22 | Delivered
+     1010 |           3 | 2026-04-02 | Delivered
+     1011 |           2 | 2026-04-18 | Delivered
+     1012 |           4 | 2026-05-09 | Delivered
+     1013 |           1 | 2026-05-30 | Delivered
+     1014 |           5 | 2026-06-11 | Shipped
+Sample table: order_items
+ order_id | product_id | qty | unit_price 
+----------+------------+-----+------------
+     1001 |        101 |   2 |        799
+     1001 |        103 |   5 |        299
+     1002 |        102 |   1 |       2499
+     1003 |        104 |  10 |        149
+     1003 |        105 |   1 |        599
+     1004 |        106 |   1 |       1299
+     1005 |        101 |   1 |        749
+     1005 |        102 |   1 |       2399
+     1006 |        105 |   2 |        599
+     1007 |        103 |   3 |        299
+     1007 |        104 |   4 |        149
+     1007 |        106 |   1 |       1299
+     1008 |        102 |   1 |       2499
+     1009 |        101 |   1 |        799
+     1010 |        106 |   2 |       1199
+     1011 |        101 |   3 |        799
+     1011 |        105 |   1 |        599
+     1012 |        102 |   2 |       2499
+     1013 |        103 |   2 |        299
+     1013 |        106 |   1 |       1299
+     1014 |        105 |   4 |        549
+Tasks
+(use one SQL statement for each step, in this order)
+	First create a view named delivered_orders with one row per Delivered order and the columns order_id, customer_id, order_date and order_value.
+	Using the view, find the order on which each customer's lifetime value (total delivered spend up to and including that order) first reached 5000 or more. Show name, order_id, order_date, prev_order_date (the date of that customer's previous delivered order; NULL if it was their first) and lifetime_value, leaving out customers who never reached 5000.
+	Sort by order_date, then name.
+OUTPUT:
+CREATE VIEW
++--------+----------+------------+-----------------+----------------+
+| name   | order_id | order_date | prev_order_date | lifetime_value |
++--------+----------+------------+-----------------+----------------+
+| Aditi  |     1003 | 2026-02-03 | 2026-01-10      |           5182 |
+| Bharat |     1011 | 2026-04-18 | 2026-03-05      |           6693 |
+| Deepak |     1012 | 2026-05-09 | 2026-02-15      |           8146 |
++--------+----------+------------+-----------------+----------------+
+
+=== [107] [Day 14] Three days in a row | pgh=es4qy7diemhb ===
+StreakUp, a habit-tracking app, stores users and every login in logins (login_date, login_time); a user can log in several times a day. The habit team celebrates users who build streaks.
+Sample table: users
+ user_id | username | country | joined_on  
+---------+----------+---------+------------
+       1 | riya     | IN      | 2026-11-01
+       2 | sam      | US      | 2026-11-01
+       3 | lee      | SG      | 2026-11-02
+       4 | omar     | AE      | 2026-11-03
+       5 | nina     | IN      | 2026-11-05
+Sample table: logins
+ user_id | login_date | login_time 
+---------+------------+------------
+       1 | 2026-11-01 | 09:00:00
+       1 | 2026-11-01 | 21:00:00
+       1 | 2026-11-02 | 08:00:00
+       1 | 2026-11-03 | 10:00:00
+       1 | 2026-11-05 | 09:30:00
+       1 | 2026-11-06 | 11:00:00
+       1 | 2026-11-07 | 07:45:00
+       1 | 2026-11-08 | 22:10:00
+       2 | 2026-11-01 | 12:00:00
+       2 | 2026-11-03 | 13:00:00
+       2 | 2026-11-04 | 13:30:00
+       2 | 2026-11-05 | 14:00:00
+       2 | 2026-11-06 | 09:00:00
+       3 | 2026-11-02 | 18:00:00
+       3 | 2026-11-09 | 18:30:00
+       4 | 2026-11-03 | 08:00:00
+       4 | 2026-11-04 | 08:05:00
+       4 | 2026-11-04 | 20:00:00
+       4 | 2026-11-10 | 08:00:00
+Tasks
+	Count each calendar day with a login once per user. Find the users who logged in on at least 3 consecutive calendar days.
+	Show username and third_day, the date on which they first completed 3 days in a row.
+	Sort by username.
+OUTPUT:
++----------+------------+
+| username | third_day  |
++----------+------------+
+| riya     | 2026-11-03 |
+| sam      | 2026-11-05 |
++----------+------------+
+
+=== [108] [Day 14] Gaps in course enrolment | pgh=vm41m83g86pl ===
+An edtech company that manages a university's records keeps students, courses and enrollments (one row per student per course; marks is NULL when the student was absent). The academic office checks who has taken the full course load.
+Sample table: students
+ student_id |  name  | section |  city  
+------------+--------+---------+--------
+          1 | Aarav  | A       | Delhi
+          2 | Bhavya | A       | Pune
+          3 | Chirag | B       | Delhi
+          4 | Diya   | B       | Mumbai
+          5 | Eshan  | C       | Pune
+          6 | Farah  | C       | Delhi
+          7 | Gaurav | A       | Mumbai
+Sample table: courses
+ course_id | course_name | credits 
+-----------+-------------+---------
+ C1        | DBMS        |       4
+ C2        | DSA         |       4
+ C3        | Web Dev     |       3
+ C4        | Maths       |       3
+Sample table: enrollments
+ student_id | course_id | marks 
+------------+-----------+-------
+          1 | C1        |    88
+          1 | C2        |    92
+          1 | C3        |    75
+          1 | C4        |    64
+          2 | C1        |    76
+          2 | C2        |    81
+          2 | C3        |    90
+          3 | C1        |    88
+          3 | C2        |    58
+          3 | C4        |    35
+          4 | C1        |    95
+          4 | C2        |    92
+          4 | C3        |  NULL
+          4 | C4        |    72
+          5 | C1        |    40
+          5 | C2        |    33
+          5 | C3        |    68
+          6 | C1        |    67
+          6 | C2        |    92
+          6 | C3        |    81
+          6 | C4        |    79
+Tasks
+	The academic office wants every gap in course enrolment. For every student, list each course they are not enrolled in.
+	A student who is enrolled in every course in the courses table gets one row with 'All courses' as the course.
+	Show name and missing_course, sorted by name, then missing_course.
+OUTPUT:
++--------+----------------+
+| name   | missing_course |
++--------+----------------+
+| Aarav  | All courses    |
+| Bhavya | Maths          |
+| Chirag | Web Dev        |
+| Diya   | All courses    |
+| Eshan  | Maths          |
+| Farah  | All courses    |
+| Gaurav | DBMS           |
+| Gaurav | DSA            |
+| Gaurav | Maths          |
+| Gaurav | Web Dev        |
++--------+----------------+
+
+=== [109] [Day 14] Review unpaid orders | pgh=sl4iuqkvrie1 ===
+ShopNest keeps orders in orders (with embedded items, payment and tags) and customer details in customers.
+Sample collection: orders
+{ _id: 1, order_no: "ORD-301", customer_id: "C1", month: 1, status: "Delivered", payment: { mode: "UPI", paid: true }, items: [{ sku: "E-1", category: "Electronics", qty: 1, price: 15000, amount: 15000 }, { sku: "B-1", category: "Books", qty: 2, price: 300, amount: 600 }], tags: ["express"] }
+{ _id: 2, order_no: "ORD-302", customer_id: "C2", month: 1, status: "Delivered", payment: { mode: "Card", paid: true }, items: [{ sku: "H-1", category: "Home", qty: 3, price: 800, amount: 2400 }], tags: [], coupon: "SAVE10" }
+{ _id: 3, order_no: "ORD-303", customer_id: "C3", month: 2, status: "Cancelled", payment: { mode: "UPI", paid: false }, items: [{ sku: "E-2", category: "Electronics", qty: 2, price: 2500, amount: 5000 }], tags: ["express", "gift"] }
+{ _id: 4, order_no: "ORD-304", customer_id: "C1", month: 2, status: "Delivered", payment: { mode: "COD", paid: true }, items: [{ sku: "B-2", category: "Books", qty: 4, price: 250, amount: 1000 }, { sku: "H-2", category: "Home", qty: 1, price: 1200, amount: 1200 }], tags: ["gift"] }
+{ _id: 5, order_no: "ORD-305", customer_id: "C4", month: 3, status: "Shipped", payment: { mode: "Card", paid: true }, items: [{ sku: "E-1", category: "Electronics", qty: 1, price: 15000, amount: 15000 }], tags: ["express", "priority"] }
+{ _id: 6, order_no: "ORD-306", customer_id: "C5", month: 3, status: "Delivered", payment: { mode: "UPI", paid: true }, items: [{ sku: "E-3", category: "Electronics", qty: 1, price: 45000, amount: 45000 }, { sku: "B-1", category: "Books", qty: 1, price: 300, amount: 300 }], tags: ["priority", "express"], coupon: "NEW50" }
+{ _id: 7, order_no: "ORD-307", customer_id: "C3", month: 4, status: "Delivered", payment: { mode: "COD", paid: true }, items: [{ sku: "H-1", category: "Home", qty: 2, price: 800, amount: 1600 }, { sku: "H-3", category: "Home", qty: 1, price: 2200, amount: 2200 }], tags: [] }
+{ _id: 8, order_no: "ORD-308", customer_id: "C2", month: 4, status: "Returned", payment: { mode: "Card", paid: true }, items: [{ sku: "E-2", category: "Electronics", qty: 1, price: 2500, amount: 2500 }], tags: ["express"], coupon: "FEST20" }
+{ _id: 9, order_no: "ORD-309", customer_id: "C5", month: 5, status: "Delivered", payment: { mode: "UPI", paid: true }, items: [{ sku: "B-3", category: "Books", qty: 6, price: 450, amount: 2700 }], tags: ["gift"] }
+{ _id: 10, order_no: "ORD-310", customer_id: "C4", month: 5, status: "Delivered", payment: { mode: "UPI", paid: true }, items: [{ sku: "E-2", category: "Electronics", qty: 3, price: 2500, amount: 7500 }, { sku: "H-2", category: "Home", qty: 1, price: 1200, amount: 1200 }], tags: ["express"] }
+{ _id: 11, order_no: "ORD-311", customer_id: "C1", month: 6, status: "Placed", payment: { mode: "COD", paid: false }, items: [{ sku: "B-1", category: "Books", qty: 1, price: 300, amount: 300 }], tags: [] }
+{ _id: 12, order_no: "ORD-312", customer_id: "C3", month: 6, status: "Delivered", payment: { mode: "Card", paid: true }, items: [{ sku: "E-1", category: "Electronics", qty: 2, price: 15000, amount: 30000 }], tags: ["priority"], coupon: "SAVE10" }
+Tasks (run in order)
+	Remove the coupon field from every order that is not Delivered.
+	Add needs_review: true to every order whose payment.paid is false.
+	Show order_no, status, coupon and needs_review of orders that have a coupon or need review (no _id), sorted by order_no.
+OUTPUT:
+[
+  {
+    "order_no": "ORD-302",
+    "status": "Delivered",
+    "coupon": "SAVE10"
+  },
+  {
+    "order_no": "ORD-303",
+    "status": "Cancelled",
+    "needs_review": true
+  },
+  {
+    "order_no": "ORD-306",
+    "status": "Delivered",
+    "coupon": "NEW50"
+  },
+  {
+    "order_no": "ORD-311",
+    "status": "Placed",
+    "needs_review": true
+  },
+  {
+    "order_no": "ORD-312",
+    "status": "Delivered",
+    "coupon": "SAVE10"
+  }
+]
+
+=== [110] [Day 14] Onboarding a new outlet | pgh=3wansmbsfdtn ===
+FoodTrail stores restaurant listings in the restaurants collection (with embedded grades and delivery).
+Sample collection: restaurants
+{ _id: 1, name: "Spice Route", cuisines: ["North Indian", "Mughlai"], city: "Delhi", area: "Connaught Place", rating: 4.4, cost_for_two: 1200, veg_only: false, open_late: true, grades: [{ year: 2024, score: 93, grade: "A" }, { year: 2025, score: 84, grade: "B" }], tags: ["family", "rooftop"], delivery: { available: true, min_order: 300 } }
+{ _id: 2, name: "Dosa Junction", cuisines: ["South Indian"], city: "Bengaluru", area: "Indiranagar", rating: 4.6, cost_for_two: 400, veg_only: true, open_late: false, grades: [{ year: 2024, score: 82, grade: "B" }, { year: 2025, score: 90, grade: "A" }], tags: ["breakfast", "budget"], delivery: { available: true, min_order: 150 } }
+{ _id: 3, name: "Wok Express", cuisines: ["Chinese"], city: "Delhi", area: "Saket", rating: 3.8, cost_for_two: 700, veg_only: false, open_late: true, grades: [{ year: 2024, score: 65, grade: "C" }, { year: 2025, score: 72, grade: "B" }], tags: ["budget", "late-night"], delivery: { available: true, min_order: 200 } }
+{ _id: 4, name: "Coastal Curry", cuisines: ["Seafood", "South Indian"], city: "Mumbai", area: "Bandra", rating: 4.5, cost_for_two: 1500, veg_only: false, open_late: false, grades: [{ year: 2023, score: 79, grade: "B" }, { year: 2025, score: 94, grade: "A" }], tags: ["family"], delivery: { available: false, min_order: 0 } }
+{ _id: 5, name: "Green Bowl", cuisines: ["Healthy", "Continental"], city: "Bengaluru", area: "Koramangala", rating: 4.2, cost_for_two: 900, veg_only: true, open_late: false, grades: [{ year: 2025, score: 85, grade: "A" }], tags: ["vegan", "budget"], delivery: { available: true, min_order: 250 } }
+{ _id: 6, name: "Biryani Bros", cuisines: ["Mughlai", "Biryani"], city: "Mumbai", area: "Andheri", rating: 4.1, cost_for_two: 600, veg_only: false, open_late: true, grades: [{ year: 2024, score: 58, grade: "C" }, { year: 2025, score: 61, grade: "C" }], tags: ["late-night", "budget"], delivery: { available: true, min_order: 100 } }
+{ _id: 7, name: "Pasta Piazza", cuisines: ["Italian", "Continental"], city: "Mumbai", area: "Bandra", rating: 4.7, cost_for_two: 2000, veg_only: false, open_late: false, grades: [{ year: 2024, score: 92, grade: "A" }, { year: 2025, score: 96, grade: "A" }], tags: ["romantic", "rooftop"], delivery: { available: false, min_order: 0 } }
+{ _id: 8, name: "Chaat Corner", cuisines: ["Street Food"], city: "Delhi", area: "Chandni Chowk", rating: 4.3, cost_for_two: 300, veg_only: true, grades: [{ year: 2024, score: 70, grade: "B" }, { year: 2025, score: 55, grade: "C" }], tags: ["budget"], delivery: { available: true, min_order: 100 } }
+{ _id: 9, name: "Tandoor Tales", cuisines: ["North Indian"], city: "Bengaluru", area: "Indiranagar", rating: "3.9", cost_for_two: 1100, veg_only: false, open_late: false, grades: [], tags: ["family"], delivery: { available: true, min_order: 400 } }
+{ _id: 10, name: "Sushi Sora", cuisines: ["Japanese"], city: "Mumbai", area: "Lower Parel", cost_for_two: 2500, veg_only: false, open_late: false, grades: [], tags: [], delivery: { available: false, min_order: 0 } }
+Tasks
+(run these steps in order)
+	Set rating 4.0 and tags ["new"] for "Sushi Sora".
+	Add the new outlet "Idli Hub" with city "Bengaluru", cuisines ["South Indian"], cost_for_two 250 and veg_only true.
+	Idli Hub's cost_for_two was entered wrongly: it is 280. Correct it.
+	Show name, city, rating and cost_for_two of restaurants with cost_for_two below 500 or with the tag "new" (no _id), sorted by name.
+OUTPUT:
+[
+  {
+    "name": "Chaat Corner",
+    "city": "Delhi",
+    "rating": 4.3,
+    "cost_for_two": 300
+  },
+  {
+    "name": "Dosa Junction",
+    "city": "Bengaluru",
+    "rating": 4.6,
+    "cost_for_two": 400
+  },
+  {
+    "name": "Idli Hub",
+    "city": "Bengaluru",
+    "cost_for_two": 280
+  },
+  {
+    "name": "Sushi Sora",
+    "city": "Mumbai",
+    "cost_for_two": 2500,
+    "rating": 4
+  }
+]
+
+=== [111] [Day 14] Consistently clean kitchens | pgh=9tmdq9pgwcqs ===
+FoodTrail, a restaurant-discovery app, keeps its listings in the restaurants collection (with embedded grades and delivery). The food-safety team is launching a hygiene badge.
+Sample collection: restaurants
+{ _id: 1, name: "Spice Route", cuisines: ["North Indian", "Mughlai"], city: "Delhi", area: "Connaught Place", rating: 4.4, cost_for_two: 1200, veg_only: false, open_late: true, grades: [{ year: 2024, score: 93, grade: "A" }, { year: 2025, score: 84, grade: "B" }], tags: ["family", "rooftop"], delivery: { available: true, min_order: 300 } }
+{ _id: 2, name: "Dosa Junction", cuisines: ["South Indian"], city: "Bengaluru", area: "Indiranagar", rating: 4.6, cost_for_two: 400, veg_only: true, open_late: false, grades: [{ year: 2024, score: 82, grade: "B" }, { year: 2025, score: 90, grade: "A" }], tags: ["breakfast", "budget"], delivery: { available: true, min_order: 150 } }
+{ _id: 3, name: "Wok Express", cuisines: ["Chinese"], city: "Delhi", area: "Saket", rating: 3.8, cost_for_two: 700, veg_only: false, open_late: true, grades: [{ year: 2024, score: 65, grade: "C" }, { year: 2025, score: 72, grade: "B" }], tags: ["budget", "late-night"], delivery: { available: true, min_order: 200 } }
+{ _id: 4, name: "Coastal Curry", cuisines: ["Seafood", "South Indian"], city: "Mumbai", area: "Bandra", rating: 4.5, cost_for_two: 1500, veg_only: false, open_late: false, grades: [{ year: 2023, score: 79, grade: "B" }, { year: 2025, score: 94, grade: "A" }], tags: ["family"], delivery: { available: false, min_order: 0 } }
+{ _id: 5, name: "Green Bowl", cuisines: ["Healthy", "Continental"], city: "Bengaluru", area: "Koramangala", rating: 4.2, cost_for_two: 900, veg_only: true, open_late: false, grades: [{ year: 2025, score: 85, grade: "A" }], tags: ["vegan", "budget"], delivery: { available: true, min_order: 250 } }
+{ _id: 6, name: "Biryani Bros", cuisines: ["Mughlai", "Biryani"], city: "Mumbai", area: "Andheri", rating: 4.1, cost_for_two: 600, veg_only: false, open_late: true, grades: [{ year: 2024, score: 58, grade: "C" }, { year: 2025, score: 61, grade: "C" }], tags: ["late-night", "budget"], delivery: { available: true, min_order: 100 } }
+{ _id: 7, name: "Pasta Piazza", cuisines: ["Italian", "Continental"], city: "Mumbai", area: "Bandra", rating: 4.7, cost_for_two: 2000, veg_only: false, open_late: false, grades: [{ year: 2024, score: 92, grade: "A" }, { year: 2025, score: 96, grade: "A" }], tags: ["romantic", "rooftop"], delivery: { available: false, min_order: 0 } }
+{ _id: 8, name: "Chaat Corner", cuisines: ["Street Food"], city: "Delhi", area: "Chandni Chowk", rating: 4.3, cost_for_two: 300, veg_only: true, grades: [{ year: 2024, score: 70, grade: "B" }, { year: 2025, score: 55, grade: "C" }], tags: ["budget"], delivery: { available: true, min_order: 100 } }
+{ _id: 9, name: "Tandoor Tales", cuisines: ["North Indian"], city: "Bengaluru", area: "Indiranagar", rating: "3.9", cost_for_two: 1100, veg_only: false, open_late: false, grades: [], tags: ["family"], delivery: { available: true, min_order: 400 } }
+{ _id: 10, name: "Sushi Sora", cuisines: ["Japanese"], city: "Mumbai", area: "Lower Parel", cost_for_two: 2500, veg_only: false, open_late: false, grades: [], tags: [], delivery: { available: false, min_order: 0 } }
+Tasks
+	Add the tag "hygiene-star", only once, to every restaurant that has at least one grade and whose grades are all "A".
+	Then, for the restaurants with that tag, show _id (restaurant name), inspections (number of grades) and avg_score (average inspection score, 1 decimal), sorted by avg_score, highest first, then _id.
+OUTPUT:
+[
+  {
+    "_id": "Pasta Piazza",
+    "inspections": 2,
+    "avg_score": 94
+  },
+  {
+    "_id": "Green Bowl",
+    "inspections": 1,
+    "avg_score": 85
+  }
+]
+

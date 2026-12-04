@@ -1,0 +1,156 @@
+[
+  {
+    "asg_hash": "4551bfjones6",
+    "asg_title": "Array Field Query, MongoDB Data Modeling, Embedded Documents, Referencing Docume ... - Post Class",
+    "q_hash": "jjs3av8lnkev",
+    "q_title": "Mongo Optional",
+    "mapping_hash": "k30enph98dc6"
+  },
+  {
+    "asg_hash": "uk82gbsc1tqa",
+    "asg_title": "SQL Subqueries, Non-Correlated Subqueries, Correlated Subqueries - Post Class",
+    "q_hash": "c1tm7az6xqzv",
+    "q_title": "ACCOUNTS 4",
+    "mapping_hash": "s816q9eofahd"
+  },
+  {
+    "asg_hash": "uk82gbsc1tqa",
+    "asg_title": "SQL Subqueries, Non-Correlated Subqueries, Correlated Subqueries - Post Class",
+    "q_hash": "32f05k97m88v",
+    "q_title": "ACCOUNTS 5",
+    "mapping_hash": "2rqdkhpmrqp4"
+  },
+  {
+    "asg_hash": "uk82gbsc1tqa",
+    "asg_title": "SQL Subqueries, Non-Correlated Subqueries, Correlated Subqueries - Post Class",
+    "q_hash": "1fo8pyyvy62b",
+    "q_title": "BANK_ACCOUNTS 1",
+    "mapping_hash": "69tzueww8lzc"
+  },
+  {
+    "asg_hash": "uk82gbsc1tqa",
+    "asg_title": "SQL Subqueries, Non-Correlated Subqueries, Correlated Subqueries - Post Class",
+    "q_hash": "rvc9por5v68x",
+    "q_title": "Average balance",
+    "mapping_hash": "ly42n0kxnap5"
+  },
+  {
+    "asg_hash": "uk82gbsc1tqa",
+    "asg_title": "SQL Subqueries, Non-Correlated Subqueries, Correlated Subqueries - Post Class",
+    "q_hash": "p6v3x51do6jj",
+    "q_title": "BANK_ACCOUNTS 2",
+    "mapping_hash": "n3bl6y9cz008"
+  },
+  {
+    "asg_hash": "nwyh3k1cm0tx",
+    "asg_title": "SQL Window Functions, Introduction of Window Function, Window Functions and Appl ... - Post Class",
+    "q_hash": "0rh737wal55u",
+    "q_title": "Top-3 Accounts per Branch",
+    "mapping_hash": "n1mze8fcbd2d"
+  },
+  {
+    "asg_hash": "nwyh3k1cm0tx",
+    "asg_title": "SQL Window Functions, Introduction of Window Function, Window Functions and Appl ... - Post Class",
+    "q_hash": "6g42v2n620wz",
+    "q_title": "Month-on-Month Balance Trend",
+    "mapping_hash": "yc4fyif1al6s"
+  },
+  {
+    "asg_hash": "nwyh3k1cm0tx",
+    "asg_title": "SQL Window Functions, Introduction of Window Function, Window Functions and Appl ... - Post Class",
+    "q_hash": "270kaexscx0a",
+    "q_title": "Newton Bank Duplicate Account Cleanup",
+    "mapping_hash": "fxexk3sap64y"
+  },
+  {
+    "asg_hash": "nwyh3k1cm0tx",
+    "asg_title": "SQL Window Functions, Introduction of Window Function, Window Functions and Appl ... - Post Class",
+    "q_hash": "4wyv8u73s4lm",
+    "q_title": "Cumulative Balance Running Total",
+    "mapping_hash": "pwiftqb41lfd"
+  },
+  {
+    "asg_hash": "litr7firhnwp",
+    "asg_title": "SQL Window Functions, Introduction of Window Function, Window Functions and Appl ... - In Class",
+    "q_hash": "2fxewrprmdci",
+    "q_title": "Account Balance Ranking System",
+    "mapping_hash": "wqauaolkgxbk"
+  },
+  {
+    "asg_hash": "litr7firhnwp",
+    "asg_title": "SQL Window Functions, Introduction of Window Function, Window Functions and Appl ... - In Class",
+    "q_hash": "p25nku71il4g",
+    "q_title": "Newton Bank: Window vs GROUP BY Contrast",
+    "mapping_hash": "08apwa7w44hi"
+  },
+  {
+    "asg_hash": "litr7firhnwp",
+    "asg_title": "SQL Window Functions, Introduction of Window Function, Window Functions and Appl ... - In Class",
+    "q_hash": "r3gst06oqrlq",
+    "q_title": "Balance Quartile Assignment",
+    "mapping_hash": "mp8op4vk9zgk"
+  },
+  {
+    "asg_hash": "litr7firhnwp",
+    "asg_title": "SQL Window Functions, Introduction of Window Function, Window Functions and Appl ... - In Class",
+    "q_hash": "jm47i894peng",
+    "q_title": "Branch-Level Balance Ranking",
+    "mapping_hash": "dxb22rjtz497"
+  },
+  {
+    "asg_hash": "x5sgytio5mfv",
+    "asg_title": "SQL Grouping, SQL Conditional Logic, Aggregate Functions, GROUP BY Clause, HAVIN ... - Post Class",
+    "q_hash": "llz2x7setqx6",
+    "q_title": "Region Activity Breakdown",
+    "mapping_hash": "2jpmayqmmyu9"
+  },
+  {
+    "asg_hash": "x5sgytio5mfv",
+    "asg_title": "SQL Grouping, SQL Conditional Logic, Aggregate Functions, GROUP BY Clause, HAVIN ... - Post Class",
+    "q_hash": "bp80idps2bvv",
+    "q_title": "Account Tier Revenue Analysis",
+    "mapping_hash": "63zzbsmo6a1v"
+  },
+  {
+    "asg_hash": "x5sgytio5mfv",
+    "asg_title": "SQL Grouping, SQL Conditional Logic, Aggregate Functions, GROUP BY Clause, HAVIN ... - Post Class",
+    "q_hash": "5ms4ein4m93n",
+    "q_title": "Multi-Dimension Player Grid",
+    "mapping_hash": "5dkeuj3mgcs3"
+  },
+  {
+    "asg_hash": "x5sgytio5mfv",
+    "asg_title": "SQL Grouping, SQL Conditional Logic, Aggregate Functions, GROUP BY Clause, HAVIN ... - Post Class",
+    "q_hash": "wk57zavjnuf7",
+    "q_title": "GridStrike Cashback Eligibility Engine",
+    "mapping_hash": "s278qvwum470"
+  },
+  {
+    "asg_hash": "k9tvroyil0ew",
+    "asg_title": "String Functions, Numeric Functions, Date Functions, NULL Handling - Post Class",
+    "q_hash": "pk1c7i2yw3x0",
+    "q_title": "Loyalty Points Growth Calculator",
+    "mapping_hash": "qracgy6sjhsm"
+  },
+  {
+    "asg_hash": "k9tvroyil0ew",
+    "asg_title": "String Functions, Numeric Functions, Date Functions, NULL Handling - Post Class",
+    "q_hash": "yq162wcelars",
+    "q_title": "Employee Directory Generator",
+    "mapping_hash": "zl8o86xtjp3u"
+  },
+  {
+    "asg_hash": "k9tvroyil0ew",
+    "asg_title": "String Functions, Numeric Functions, Date Functions, NULL Handling - Post Class",
+    "q_hash": "u20ypitehuhr",
+    "q_title": "Subscription Expiry Management",
+    "mapping_hash": "vql5m7474mdy"
+  },
+  {
+    "asg_hash": "f5i3digpp4o5",
+    "asg_title": "String Functions, Numeric Functions, Date Functions, NULL Handling - In Class",
+    "q_hash": "8hyh6gfenk0i",
+    "q_title": "Employee Data Analysis Q",
+    "mapping_hash": "ngcucyxwf37v"
+  }
+]

@@ -1,0 +1,272 @@
+Total unsolved in DE - D: 25
+[1] Mongo Lookup (pgh: nl982nq6u5zv, lang: None)
+  Asg: MongoDB Aggregation, MongoDB Aggregation Methods, $match, $group, $sort, $lookup ... - Post Class
+  Text:
+ Akash runs a small company and stores data in two collections:<br />
+employees:<br />
+[<br />
+&nbsp; { &quot;_id&quot;: 1, &quot;name&quot;: &quot;Alice&quot;, &quot;department_id&quot;: 101 },<br />
+&nbsp; { &quot;_id&quot;: 2, &quot;name&quot;:
+  Output:
+ [
+  { name: 'Alice', department_name: 'Sales' },
+  { name: 'Bob', department_name: 'Engineering' },
+  { name: 'Charlie', department_name: 'Sales' }
+--------------------------------------------------
+[2] Grouping Mongodb (pgh: wh74ijfqlgo3, lang: None)
+  Asg: MongoDB Aggregation, MongoDB Aggregation Methods, $match, $group, $sort, $lookup ... - Post Class
+  Text:
+ <p data-end="327" data-start="104">Akash maintains an employee database where each document stores an employee&#39;s name, department, and salary. He wants to analyze the total and average salaries per department.</p>
+
+<p data-end="383" data-start=
+  Output:
+ [
+  { "department": "Finance", "total_salary": 70000, "average_salary": 70000 },
+  { "department": "HR", "total_salary": 95000, "average_salary": 47
+--------------------------------------------------
+[3] Department-Wise Salary Insights with Employee Count & Filtering (pgh: w9hxgjcti46a, lang: None)
+  Asg: MongoDB Aggregation, MongoDB Aggregation Methods, $match, $group, $sort, $lookup ... - Post Class
+  Text:
+ <p data-end="228" data-start="80">Akash now wants <strong data-end="192" data-start="166">more detailed insights</strong> into salaries across departments.</p>
+
+<p data-end="269" data-start="230">Write a MongoDB aggregation query to:</p>
+
+<ol dat
+  Output:
+ [
+  { "department": "IT", "total_salary": 487000, "average_salary": 69571.43, "employee_count": 7 },
+  { "department": "Finance", "total_salary": 44
+--------------------------------------------------
+[4] Mongo Lookup with 3 Tables (pgh: 41bzn2jckxfp, lang: None)
+  Asg: MongoDB Aggregation, MongoDB Aggregation Methods, $match, $group, $sort, $lookup ... - Post Class
+  Text:
+ Akash has expanded his company and now tracks not only employees and departments but also projects assigned to employees.<br />
+employees:<br />
+[<br />
+&nbsp; { &quot;_id&quot;: 1, &quot;name&quot;: &quot;Alice&quot;, &quot;department_id&quot;: 1
+  Output:
+ [
+  { "name": "Alice", "department_name": "Sales", "projects": ["Website Redesign"] },
+  { "name": "Bob", "department_name": "Engineering", "project
+--------------------------------------------------
+[5] Orders embedding (pgh: 3cvtm5vl5x2m, lang: None)
+  Asg: Array Field Query, MongoDB Data Modeling, Embedded Documents, Referencing Docume ... - Post Class
+  Text:
+ You maintain a customers collection. Each customer can have multiple orders, and you decide to embed the orders directly within the customer document.<br />
+Insert a new customer:<br />
+&nbsp; name: &quot;Anjali Verma&quot;,<br />
+&nbsp; customer_
+  Output:
+ 
+--------------------------------------------------
+[6] Mongo Optional (pgh: bn6micizukcj, lang: None)
+  Asg: Array Field Query, MongoDB Data Modeling, Embedded Documents, Referencing Docume ... - Post Class
+  Text:
+ You are working with a university database that tracks students, courses, and their scores. There are three collections:<br />
+students<br />
+{<br />
+&nbsp; &quot;_id&quot;: ObjectId,<br />
+&nbsp; &quot;student_id&quot;: Number,<br />
+&nbsp; &qu
+  Output:
+ [ { _id: 'Alice' }, { _id: 'David' }, { _id: 'Bob' } ]
+--------------------------------------------------
+[7] Mongo Aggr (pgh: cyzme2v5b8sb, lang: None)
+  Asg: Array Field Query, MongoDB Data Modeling, Embedded Documents, Referencing Docume ... - Post Class
+  Text:
+ &nbsp;<br />
+You are working with a university database that tracks students, courses, and their scores. There are three collections:<br />
+students<br />
+{<br />
+&nbsp; &quot;_id&quot;: ObjectId,<br />
+&nbsp; &quot;student_id&quot;: Number,<br 
+  Output:
+ 
+--------------------------------------------------
+[8] HealthPlus – Patient Records (pgh: 947orwa5j0fo, lang: None)
+  Asg: Array Field Query, MongoDB Data Modeling, Embedded Documents, Referencing Docume ... - Post Class
+  Text:
+ A clinic HealthPlus keeps each patient&rsquo;s medical history inside their document.<br />
+<br />
+Enter the patient records with the following structure:<br />
+{<br />
+&nbsp; &quot;_id&quot;: 1,<br />
+&nbsp; &quot;name&quot;: &quot;Ravi&quot;,<
+  Output:
+ 
+--------------------------------------------------
+[9] RentEasy – Property Listings (pgh: 3avt6eozi65r, lang: None)
+  Asg: Array Field Query, MongoDB Data Modeling, Embedded Documents, Referencing Docume ... - Post Class
+  Text:
+ You&rsquo;re designing the schema for RentEasy, a house rental platform.<br />
+Each property has multiple features and a landlord&rsquo;s basic info.<br />
+<br />
+Follow the following structure to insert the records:<br />
+{<br />
+&nbsp; &quot;_
+  Output:
+ 
+--------------------------------------------------
+[10] Adventure Game Database (pgh: 0ki7wdhs3trt, lang: None)
+  Asg: Array Field Query, MongoDB Data Modeling, Embedded Documents, Referencing Docume ... - Post Class
+  Text:
+ <p style="line-height:1.38"><span style="font-size:11pt; font-variant:normal; white-space:pre-wrap"><span style="font-family:Arial,sans-serif"><span style="color:#000000"><span style="font-weight:400"><span style="font-style:normal"><span style="text
+  Output:
+ 
+--------------------------------------------------
+[11] GPA and department (pgh: h4jg9zrdhfih, lang: None)
+  Asg: Update Method, Delete Method, MongoDB Query Operators, Update Operators, Compari ... - Post Class
+  Text:
+ <p data-end="280" data-start="122">You are managing a MongoDB collection named students that stores information about university students. Each student document contains the following fields:</p>
+
+<ul>
+	<li data-end="280" data-start="122">name (st
+  Output:
+ ObjectId will vary
+
+test> ... ... ... [
+  {
+    _id: ObjectId('687f5d41918f5e458f32a04a'),
+    name: 'Victor',
+    age: 22,
+    department: 'Bi
+--------------------------------------------------
+[12] Increase the age of all students by 1 (pgh: 40ra6r0klgo9, lang: None)
+  Asg: Update Method, Delete Method, MongoDB Query Operators, Update Operators, Compari ... - Post Class
+  Text:
+ You are managing a MongoDB collection named students that stores university student records. Each document in the students collection includes:
+<ul>
+	<li>name (string)</li>
+	<li>age (number)</li>
+	<li>department (string)</li>
+	<li>gpa (number)</
+  Output:
+ 
+--------------------------------------------------
+[13] Delete an Employee Record (pgh: lasc1t9rvsi0, lang: None)
+  Asg: Update Method, Delete Method, MongoDB Query Operators, Update Operators, Compari ... - Post Class
+  Text:
+ You are working with a MongoDB collection named employees which stores employee details in the following format:
+<pre>
+<code class="language-sql">{
+  "name": "Apsara",
+  "age": 28,
+  "department": "HR"
+}
+</code></pre>
+
+<p>Write a MongoDB com
+  Output:
+ 
+--------------------------------------------------
+[14] Delete many Products (pgh: 9djl86fy2ey9, lang: None)
+  Asg: Update Method, Delete Method, MongoDB Query Operators, Update Operators, Compari ... - Post Class
+  Text:
+ You are managing a products collection in MongoDB with documents like the following:
+<pre>
+<code class="language-sql">{
+  "name": "Laptop",
+  "price": 60000,
+  "category": "Electronics",
+  "inStock": false
+}
+</code></pre>
+Write a MongoDB que
+  Output:
+ 
+--------------------------------------------------
+[15] Delete and Update Employees Based on Salary (pgh: u2q1x0hu0js6, lang: None)
+  Asg: Update Method, Delete Method, MongoDB Query Operators, Update Operators, Compari ... - Post Class
+  Text:
+ You are given a MongoDB collection named employees. Each document in the collection has the following structure:
+<pre>
+<code class="language-json">{
+  "_id": ObjectId,
+  "name": String,
+  "age": Number,
+  "department": String,
+  "salary": Numb
+  Output:
+ 
+--------------------------------------------------
+[16] Fix Mistaken Student Record (pgh: vp9rxk5jmmop, lang: None)
+  Asg: Update Method, Delete Method, MongoDB Query Operators, Update Operators, Compari ... - Post Class
+  Text:
+ <p style="line-height:1.38; margin-top:16px; margin-bottom:16px"><span style="font-size:10.5pt; font-variant:normal; white-space:pre-wrap"><span style="font-family:Arial,sans-serif"><span style="color:#16191d"><span style="background-color:#ffffff"><
+  Output:
+ 
+--------------------------------------------------
+[17] Add Availability Field to All Books (pgh: 7sviz0wmo6ag, lang: None)
+  Asg: Update Method, Delete Method, MongoDB Query Operators, Update Operators, Compari ... - Post Class
+  Text:
+ <p style="line-height:1.38; margin-top:16px; margin-bottom:16px"><span style="font-size:10.5pt; font-variant:normal; white-space:pre-wrap"><span style="font-family:Arial,sans-serif"><span style="color:#16191d"><span style="background-color:#ffffff"><
+  Output:
+ 
+--------------------------------------------------
+[18] New Student in SchoolDB (pgh: pk65te28aona, lang: None)
+  Asg: MongoDB Introduction, SQL vs NoSQL, Introduction to MongoDB, MongoDB Tools, Mong ... - Post Class
+  Text:
+ <p style="line-height:1.38; margin-top:16px; margin-bottom:16px"><span style="font-size:10.5pt; font-variant:normal; white-space:pre-wrap"><span style="font-family:Arial,sans-serif"><span style="color:#16191d"><span style="background-color:#ffffff"><
+  Output:
+ 
+--------------------------------------------------
+[19] Find the first book (pgh: shh6uuz27iq1, lang: None)
+  Asg: MongoDB Introduction, SQL vs NoSQL, Introduction to MongoDB, MongoDB Tools, Mong ... - Post Class
+  Text:
+ <p style="line-height:1.38; margin-top:16px; margin-bottom:16px"><span style="font-size:10.5pt; font-variant:normal; white-space:pre-wrap"><span style="font-family:Arial,sans-serif"><span style="color:#16191d"><span style="background-color:#ffffff"><
+  Output:
+ 
+--------------------------------------------------
+[20] Add Today’s Dinner Menu to the Dining Hall Collection (pgh: jn14iaqbph1i, lang: None)
+  Asg: MongoDB Introduction, SQL vs NoSQL, Introduction to MongoDB, MongoDB Tools, Mong ... - Post Class
+  Text:
+ <p style="line-height:1.38; margin-top:16px; margin-bottom:16px"><span style="font-size:11pt; font-variant:normal; white-space:pre-wrap"><span style="font-family:Arial,sans-serif"><span style="color:#000000"><span style="font-weight:400"><span style=
+  Output:
+ 
+--------------------------------------------------
+[21] Saturday’s Movie Night to Your Weekend Plans (pgh: ulidwmjxrzdb, lang: None)
+  Asg: MongoDB Introduction, SQL vs NoSQL, Introduction to MongoDB, MongoDB Tools, Mong ... - Post Class
+  Text:
+ <p data-end="2442" data-start="2346">You maintain a <strong data-end="2378" data-start="2361">weekend_plans</strong> collection to log your weekend fun.<br data-end="2417" data-start="2414" />
+Each document includes:</p>
+
+<ul data-end="2544" data-
+  Output:
+ 
+--------------------------------------------------
+[22] Home Routine (pgh: 5gq1pv62pq9g, lang: None)
+  Asg: MongoDB Introduction, SQL vs NoSQL, Introduction to MongoDB, MongoDB Tools, Mong ... - Post Class
+  Text:
+ <p data-end="3030" data-start="2936">You&rsquo;re organizing a <strong data-end="2972" data-start="2956">home_routine</strong> collection to track weekly chores.<br data-end="3010" data-start="3007" />
+Each document has:</p>
+
+<ul data-end="3136" d
+  Output:
+ 
+--------------------------------------------------
+[23] Find Books in MongoDB (pgh: cbr938xkh4cz, lang: None)
+  Asg: MongoDB Introduction, SQL vs NoSQL, Introduction to MongoDB, MongoDB Tools, Mong ... - In Class
+  Text:
+ <p>An online bookstore tracks its inventory in MongoDB. The store wants to find specific books that meet both language and rating criteria to promote in a special campaign.</p>
+<strong>Setup:</strong>
+
+<p>You are working in a MongoDB database name
+  Output:
+ The output should display all the filtered <code>books</code> as per given conditions. Each result should include all book details provided in the giv
+--------------------------------------------------
+[24] Learned a New Topic: MongoDB (pgh: y4spvqhvb4mk, lang: None)
+  Asg: MongoDB Introduction, SQL vs NoSQL, Introduction to MongoDB, MongoDB Tools, Mong ... - In Class
+  Text:
+ <p style="line-height:1.38; margin-top:16px; margin-bottom:16px"><span style="font-size:11pt; font-variant:normal; white-space:pre-wrap"><span style="font-family:Arial,sans-serif"><span style="color:#000000"><span style="font-weight:400"><span style=
+  Output:
+ 
+--------------------------------------------------
+[25] MongoDB Insert 103 (pgh: wssw8ww58vwr, lang: None)
+  Asg: MongoDB Introduction, SQL vs NoSQL, Introduction to MongoDB, MongoDB Tools, Mong ... - In Class
+  Text:
+ <p data-end="266" data-start="104">A new startup is building a platform to manage their team&rsquo;s projects. The MongoDB database is already populated with multiple databases for different departments.</p>
+
+<p data-end="401" data-start="268">You 
+  Output:
+ 
+--------------------------------------------------

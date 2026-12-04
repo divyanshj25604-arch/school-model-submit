@@ -1,0 +1,65 @@
+[
+  {
+    "asg_hash": "m325jtpoqj35",
+    "asg_title": "Express JS, Express.js Request, Express.js Response, Static Routes, Route Parame ... - In Class",
+    "q_hash": "gfp7ow32sge0",
+    "q_title": "Paginated Search API using GET",
+    "mapping_hash": "ixbdp1imqj73"
+  },
+  {
+    "asg_hash": "1pc28ht09sbx",
+    "asg_title": "NodeJS Event Loop, V8 Engine, Libuv / async programming, Non-blocking I/O, Proce ... - In Class",
+    "q_hash": "27j5g994pd1j",
+    "q_title": "The I/O Callback Challenge",
+    "mapping_hash": "x6ybvmikxa5m"
+  },
+  {
+    "asg_hash": "1pc28ht09sbx",
+    "asg_title": "NodeJS Event Loop, V8 Engine, Libuv / async programming, Non-blocking I/O, Proce ... - In Class",
+    "q_hash": "4rfvx0077hix",
+    "q_title": "Sorting the Async Tasks",
+    "mapping_hash": "4e0jcwlvee14"
+  },
+  {
+    "asg_hash": "1pc28ht09sbx",
+    "asg_title": "NodeJS Event Loop, V8 Engine, Libuv / async programming, Non-blocking I/O, Proce ... - In Class",
+    "q_hash": "r0nk1lswkw9d",
+    "q_title": "Fix the Execution Order",
+    "mapping_hash": "13wdqd363yux"
+  },
+  {
+    "asg_hash": "1pc28ht09sbx",
+    "asg_title": "NodeJS Event Loop, V8 Engine, Libuv / async programming, Non-blocking I/O, Proce ... - In Class",
+    "q_hash": "ia2ndfrz7u8p",
+    "q_title": "The Engine Behind Node.js",
+    "mapping_hash": "4dvddjuwg5l3"
+  },
+  {
+    "asg_hash": "1pc28ht09sbx",
+    "asg_title": "NodeJS Event Loop, V8 Engine, Libuv / async programming, Non-blocking I/O, Proce ... - In Class",
+    "q_hash": "lrgsytqltdj1",
+    "q_title": "The Hidden Workers of Node.js",
+    "mapping_hash": "j1jlmeknyrz9"
+  },
+  {
+    "asg_hash": "1pc28ht09sbx",
+    "asg_title": "NodeJS Event Loop, V8 Engine, Libuv / async programming, Non-blocking I/O, Proce ... - In Class",
+    "q_hash": "x2vk7yia0bzw",
+    "q_title": "The Classic Async Order Test",
+    "mapping_hash": "1m0d4es2aucy"
+  },
+  {
+    "asg_hash": "1pc28ht09sbx",
+    "asg_title": "NodeJS Event Loop, V8 Engine, Libuv / async programming, Non-blocking I/O, Proce ... - In Class",
+    "q_hash": "nvnc9mix9vhh",
+    "q_title": "The Event Loop Components",
+    "mapping_hash": "37fp180vpcdq"
+  },
+  {
+    "asg_hash": "1pc28ht09sbx",
+    "asg_title": "NodeJS Event Loop, V8 Engine, Libuv / async programming, Non-blocking I/O, Proce ... - In Class",
+    "q_hash": "2erxp2phodp0",
+    "q_title": "The Single-Threaded Paradox",
+    "mapping_hash": "v2dyurm1wddh"
+  }
+]

@@ -1,0 +1,330 @@
+************************************************************
+=== Top-3 Accounts per Branch (PGH: j8vxqmn6isk4) ===
+Question Text:
+ Scenario: Newton Bank wants a &quot;Branch Champion&quot; leaderboard ranking accounts by balance within each branch.<br />
+<br />
+Table: accounts
+<pre>
++------------+----------------+-----------+--------------+----------------+---------+-------------+
+| account_id | account_holder | branch    | account_type | account_status | balance | opened_date |
++------------+----------------+-----------+--------------+----------------+---------+-------------+
+| 101        | Amit Sharma    | Mumbai    | Savings      | Active         | 45200   | 2023-01-10  |
+| 102        | Priya Mehta    | Bangalore | Current      | Active         | 128000  | 2022-11-05  |
+| 103        | Ravi Kumar     | Mumbai    | Premium      | Active         | 310000  | 2022-05-18  |
+| 104        | Sneha Iyer     | Delhi     | Savings      | Inactive       | 8900    | 2024-02-14  |
+| 105        | Karan Patel    | Bangalore | Savings      | Active         | 62000   | 2022-09-21  |
+| 106        | Divya Nair     | Mumbai    | Current      | Active         | 95000   | 2023-07-30  |
++------------+----------------+-----------+--------------+----------------+---------+-------------+
+</pre>
+
+<p data-end="215" data-start="20"><strong data-end="29" data-start="20">Task:</strong><br data-end="32" data-start="29" />
+Write a SQL query to rank bank accounts <strong data-end="117" data-start="72">within each branch based on their balance</strong>, with the account having the highest balance receiving rank <strong data-end="183" data-start="178">1</strong>. Display the following columns:</p>
+
+<ul data-end="309" data-start="217">
+	<li data-end="235" data-section-id="mc6qdq" data-start="217"><code data-end="235" data-start="219">account_holder</code></li>
+	<li data-end="246" data-section-id="7ewbp8" data-start="236"><code data-end="246" data-start="238">branch</code></li>
+	<li data-end="258" data-section-id="1cuae7i" data-start="247"><code data-end="258" data-start="249">balance</code></li>
+	<li data-end="309" data-section-id="b8qvlt" data-start="259"><code data-end="265" data-start="261">rn</code> &mdash; the rank of the account within its branch</li>
+</ul>
+
+<p data-end="389" data-start="311">Order the final results by <strong data-end="348" data-start="338">branch</strong> and then by <strong data-end="369" data-start="361">rank</strong> in ascending order.</p>
+
+<p data-end="482" data-is-last-node="" data-is-only-node="" data-start="391"><strong data-end="400" data-start="391">Hint:</strong> Use a window function to assign a sequential rank to accounts within each branch.</p>
+Expected Output:
+  account_holder |  branch   |  balance  | rn 
+----------------+-----------+-----------+----
+ Priya Mehta    | Bangalore | 128000.00 |  1
+ Karan Patel    | Bangalore |  62000.00 |  2
+ Sneha Iyer     | Delhi     |   8900.00 |  1
+ Ravi Kumar     | Mumbai    | 310000.00 |  1
+ Divya Nair     | Mumbai    |  95000.00 |  2
+ Amit Sharma    | Mumbai    |  45200.00 |  3
+(6 rows)
+
+
+
+************************************************************
+************************************************************
+=== Month-on-Month Balance Trend (PGH: pp8i7r036j2b) ===
+Question Text:
+ Scenario: Newton Bank&#39;s finance team wants to track how each account&#39;s balance compares to the account opened immediately before and after it (by open date). You will use LAG() and LEAD() to build a balance trend report.<br />
+<br />
+Table: accounts
+<pre>
++------------+----------------+-----------+--------------+----------------+---------+-------------+
+| account_id | account_holder | branch    | account_type | account_status | balance | opened_date |
++------------+----------------+-----------+--------------+----------------+---------+-------------+
+| 101        | Amit Sharma    | Mumbai    | Savings      | Active         | 45200   | 2023-01-10  |
+| 102        | Priya Mehta    | Bangalore | Current      | Active         | 128000  | 2022-11-05  |
+| 103        | Ravi Kumar     | Mumbai    | Premium      | Active         | 310000  | 2022-05-18  |
+| 104        | Sneha Iyer     | Delhi     | Savings      | Inactive       | 8900    | 2024-02-14  |
+| 105        | Karan Patel    | Bangalore | Savings      | Active         | 62000   | 2022-09-21  |
+| 106        | Divya Nair     | Mumbai    | Current      | Active         | 95000   | 2023-07-30  |
++------------+----------------+-----------+--------------+----------------+---------+-------------+
+</pre>
+
+<h3 data-end="8" data-section-id="ynqrpn" data-start="0">Task</h3>
+
+<p data-end="81" data-start="10">Write a query to return the following details from the account records:</p>
+
+<ul data-end="326" data-start="83">
+	<li data-end="101" data-section-id="mc6qdq" data-start="83"><code data-end="101" data-start="85">account_holder</code></li>
+	<li data-end="117" data-section-id="tao6u" data-start="102"><code data-end="117" data-start="104">opened_date</code></li>
+	<li data-end="129" data-section-id="1cuae7i" data-start="118"><code data-end="129" data-start="120">balance</code></li>
+	<li data-end="185" data-section-id="1if7y2g" data-start="130"><code data-end="146" data-start="132">prev_balance</code> &mdash; the balance from the previous record,&nbsp;ordered by <code data-end="211" data-start="198">opened_date</code></li>
+	<li data-end="237" data-section-id="n1l9a0" data-start="186"><code data-end="202" data-start="188">next_balance</code> &mdash; the balance from the next record,&nbsp;ordered by <code data-end="211" data-start="198">opened_date</code></li>
+	<li data-end="326" data-section-id="1lekn78" data-start="238"><code data-end="256" data-start="240">balance_change</code> &mdash; the difference between the current balance and the previous balance</li>
+</ul>
+
+<p data-end="384" data-is-last-node="" data-is-only-node="" data-start="328">&nbsp;</p>
+Expected Output:
+  account_holder | opened_date |  balance  | prev_balance | next_balance | balance_change 
+----------------+-------------+-----------+--------------+--------------+----------------
+ Ravi Kumar     | 2022-05-18  | 310000.00 |            0 |     62000.00 |      310000.00
+ Karan Patel    | 2022-09-21  |  62000.00 |    310000.00 |    128000.00 |     -248000.00
+ Priya Mehta    | 2022-11-05  | 128000.00 |     62000.00 |     45200.00 |       66000.00
+ Amit Sharma    | 2023-01-10  |  45200.00 |    128000.00 |     95000.00 |      -82800.00
+ Divya Nair     | 2023-07-30  |  95000.00 |     45200.00 |      8900.00 |       49800.00
+ Sneha Iyer     | 2024-02-14  |   8900.00 |     95000.00 |              |      -86100.00
+(6 rows)
+
+
+
+************************************************************
+************************************************************
+=== Newton Bank Duplicate Account Cleanup (PGH: ei7ha862ahnl) ===
+Question Text:
+ Scenario: Newton Bank&#39;s data team has discovered duplicate records &mdash; some account holders appear more than once in the same branch. You need to identify and delete these duplicates, keeping only the earliest record (lowest account_id) for each holder-branch combination.<br />
+<br />
+Table: accounts
+<pre>
++------------+----------------+-----------+--------------+----------------+---------+-------------+
+| account_id | account_holder | branch    | account_type | account_status | balance | opened_date |
++------------+----------------+-----------+--------------+----------------+---------+-------------+
+| 101        | Amit Sharma    | Mumbai    | Savings      | Active         | 45200   | 2023-01-10  |
+| 102        | Priya Mehta    | Bangalore | Current      | Active         | 128000  | 2022-11-05  |
+| 103        | Ravi Kumar     | Mumbai    | Premium      | Active         | 310000  | 2022-05-18  |
+| 104        | Sneha Iyer     | Delhi     | Savings      | Inactive       | 8900    | 2024-02-14  |
+| 105        | Karan Patel    | Bangalore | Savings      | Active         | 62000   | 2022-09-21  |
+| 106        | Divya Nair     | Mumbai    | Current      | Active         | 95000   | 2023-07-30  |
+| 107        | Amit Sharma    | Mumbai    | Savings      | Active         | 50000   | 2024-03-01  |
+| 108        | Priya Mehta    | Bangalore | Current      | Active         | 99000   | 2024-03-05  |
++------------+----------------+-----------+--------------+----------------+---------+-------------+
+</pre>
+Tasks:
+
+<ul>
+	<li data-end="2554" data-section-id="1e88gtw" data-start="2387">Write a SQL <code data-end="2410" data-start="2402">DELETE</code> statement to remove duplicate records while keeping the record with the lowest <code data-end="2502" data-start="2490">account_id</code> for each <code data-end="2528" data-start="2512">account_holder</code> and <code data-end="2541" data-start="2533">branch</code> combination.</li>
+	<li data-end="2699" data-section-id="2exiwr" data-start="2555">After the deletion, write a <code data-end="2594" data-start="2586">SELECT</code> statement to display the remaining records with <code data-end="2655" data-start="2643">account_id</code>, <code data-end="2673" data-start="2657">account_holder</code>, <code data-end="2683" data-start="2675">branch</code>, and <code data-end="2698" data-start="2689">balance</code>. Order by&nbsp;account_holder, branch in ascending order.</li>
+</ul>
+Expected Output:
+ DELETE 2
+ account_id | account_holder |  branch   |  balance  
+------------+----------------+-----------+-----------
+        101 | Amit Sharma    | Mumbai    |  45200.00
+        106 | Divya Nair     | Mumbai    |  95000.00
+        105 | Karan Patel    | Bangalore |  62000.00
+        102 | Priya Mehta    | Bangalore | 128000.00
+        103 | Ravi Kumar     | Mumbai    | 310000.00
+        104 | Sneha Iyer     | Delhi     |   8900.00
+(6 rows)
+
+
+
+************************************************************
+************************************************************
+=== Cumulative Balance Running Total (PGH: qbpytr313ali) ===
+Question Text:
+ Scenario: Newton Bank&#39;s treasury team wants to see a running total of deposits as accounts were opened over time &mdash; a cumulative view of how the bank&#39;s total balance grew. You will use a window frame with SUM() to build this report.<br />
+<br />
+Table: accounts
+<pre>
++------------+----------------+-----------+--------------+----------------+---------+-------------+
+| account_id | account_holder | branch    | account_type | account_status | balance | opened_date |
++------------+----------------+-----------+--------------+----------------+---------+-------------+
+| 101        | Amit Sharma    | Mumbai    | Savings      | Active         | 45200   | 2023-01-10  |
+| 102        | Priya Mehta    | Bangalore | Current      | Active         | 128000  | 2022-11-05  |
+| 103        | Ravi Kumar     | Mumbai    | Premium      | Active         | 310000  | 2022-05-18  |
+| 104        | Sneha Iyer     | Delhi     | Savings      | Inactive       | 8900    | 2024-02-14  |
+| 105        | Karan Patel    | Bangalore | Savings      | Active         | 62000   | 2022-09-21  |
+| 106        | Divya Nair     | Mumbai    | Current      | Active         | 95000   | 2023-07-30  |
++------------+----------------+-----------+--------------+----------------+---------+-------------+
+</pre>
+
+<p data-end="237" data-start="39"><strong data-end="48" data-start="39">Task:</strong><br data-end="51" data-start="48" />
+Write a SQL query to display each account along with its <code data-end="124" data-start="108">account_holder</code>, <code data-end="139" data-start="126">opened_date</code>, and <code data-end="154" data-start="145">balance</code>. Also calculate a <strong data-end="202" data-is-only-node="" data-start="173">running total of balances</strong> based on the account opening date.</p>
+
+<p data-end="341" data-start="239">The running total should include the balance of the current account and all accounts opened before it.</p>
+
+<p data-end="373" data-start="343">Display the following columns:</p>
+
+<ul data-end="495" data-start="375">
+	<li data-end="393" data-section-id="mc6qdq" data-start="375"><code data-end="393" data-start="377">account_holder</code></li>
+	<li data-end="409" data-section-id="tao6u" data-start="394"><code data-end="409" data-start="396">opened_date</code></li>
+	<li data-end="421" data-section-id="1cuae7i" data-start="410"><code data-end="421" data-start="412">balance</code></li>
+	<li data-end="495" data-section-id="9s3eoh" data-start="422"><code data-end="439" data-start="424">running_total</code> &mdash; cumulative sum of <code data-end="469" data-start="460">balance</code> in order of <code data-end="495" data-start="482">opened_date</code></li>
+</ul>
+
+<p data-end="557" data-is-last-node="" data-is-only-node="" data-start="497">Order the final results by <code data-end="537" data-start="524">opened_date</code> in ascending order.</p>
+Expected Output:
+ The values shown are for reference only and may vary.
+
+
+ account_holder | opened_date |  balance  | running_total 
+----------------+-------------+-----------+---------------
+ Ravi Kumar     | 2022-05-18  | 310000.00 |     310000.00
+ Karan Patel    | 2022-09-21  |  62000.00 |     372000.00
+ Priya Mehta    | 2022-11-05  | 128000.00 |     500000.00
+
+
+
+
+************************************************************
+************************************************************
+=== Account Balance Ranking System (PGH: trypbb3xzv2d) ===
+Question Text:
+ Scenario: Newton Bank needs a ranking report to identify which accounts hold the highest balances across all branches. You will use ROW_NUMBER(), RANK(), and DENSE_RANK() to rank accounts by balance and observe how each function behaves.<br />
+<br />
+Table: accounts
+<pre>
++----------------+---------------+
+| Column         | Type          |
++----------------+---------------+
+| account_id     | INT (PK)      |
+| account_holder | VARCHAR(50)   |
+| branch         | VARCHAR(20)   |
+| account_type   | VARCHAR(20)   |
+| account_status | VARCHAR(10)   |
+| balance        | DECIMAL(12,2) |
+| opened_date    | DATE          |
++----------------+---------------+
+</pre>
+Tasks:<br />
+1. Write a query returning account_holder, branch, and balance, along with three additional columns produced by ROW_NUMBER(), RANK(), and DENSE_RANK() &mdash; all ordered by balance DESC with no partition.
+Expected Output:
+  account_holder |  branch   |  balance  | row_num | rnk | dense_rnk 
+----------------+-----------+-----------+---------+-----+-----------
+ Ravi Kumar     | Mumbai    | 310000.00 |       1 |   1 |         1
+ Priya Mehta    | Bangalore | 128000.00 |       2 |   2 |         2
+ Divya Nair     | Mumbai    |  95000.00 |       3 |   3 |         3
+ Karan Patel    | Bangalore |  62000.00 |       4 |   4 |         4
+ Amit Sharma    | Mumbai    |  45200.00 |       5 |   5 |         5
+ Sneha Iyer     | Delhi     |   8900.00 |       6 |   6 |         6
+(6 rows)
+
+
+
+************************************************************
+************************************************************
+=== Newton Bank: Window vs GROUP BY Contrast (PGH: 612zpg8nczeb) ===
+Question Text:
+ Scenario: Newton Bank&#39;s analytics team wants to compare branch-level balance summaries alongside individual account details. You need to demonstrate the difference between a collapsing aggregate (GROUP BY) and a non-collapsing window function.<br />
+<br />
+Table: accounts
+<pre>
++----------------+---------------+
+| Column         | Type          |
++----------------+---------------+
+| account_id     | INT (PK)      |
+| account_holder | VARCHAR(50)   |
+| branch         | VARCHAR(20)   |
+| account_type   | VARCHAR(20)   |
+| account_status | VARCHAR(10)   |
+| balance        | DECIMAL(12,2) |
+| opened_date    | DATE          |
++----------------+---------------+
+</pre>
+Tasks:<br />
+1. Write a query that returns the total balance per branch using SUM(balance) OVER (PARTITION BY branch), so that every account row is returned along with its branch total, ordered by branch and balance descending.
+Expected Output:
+  account_holder |  branch   |  balance  | branch_total 
+----------------+-----------+-----------+--------------
+ Priya Mehta    | Bangalore | 128000.00 |    190000.00
+ Karan Patel    | Bangalore |  62000.00 |    190000.00
+ Sneha Iyer     | Delhi     |   8900.00 |      8900.00
+ Ravi Kumar     | Mumbai    | 310000.00 |    450200.00
+ Divya Nair     | Mumbai    |  95000.00 |    450200.00
+ Amit Sharma    | Mumbai    |  45200.00 |    450200.00
+(6 rows)
+
+
+
+************************************************************
+************************************************************
+=== Balance Quartile Assignment (PGH: mwn6tidel3r3) ===
+Question Text:
+ Scenario: Newton Bank wants to segment all accounts into four balance tiers (quartiles) for targeted marketing. You will use NTILE(4) both globally and within each branch to assign each account to a tier.<br />
+<br />
+Table: accounts
+<pre>
++----------------+---------------+
+| Column         | Type          |
++----------------+---------------+
+| account_id     | INT (PK)      |
+| account_holder | VARCHAR(50)   |
+| branch         | VARCHAR(20)   |
+| account_type   | VARCHAR(20)   |
+| account_status | VARCHAR(10)   |
+| balance        | DECIMAL(12,2) |
+| opened_date    | DATE          |
++----------------+---------------+
+</pre>
+Tasks:<br />
+1. Write a query returning account_holder, branch, balance, a global tile column (NTILE(4) ordered by balance DESC), and a branch-level tile column (NTILE(4) partitioned by branch, ordered by balance DESC). Order the results by balance DESC.
+Expected Output:
+  account_holder |  branch   |  balance  | tile_all | tile_by_branch 
+----------------+-----------+-----------+----------+----------------
+ Ravi Kumar     | Mumbai    | 310000.00 |        1 |              1
+ Priya Mehta    | Bangalore | 128000.00 |        1 |              1
+ Divya Nair     | Mumbai    |  95000.00 |        2 |              2
+ Karan Patel    | Bangalore |  62000.00 |        2 |              2
+ Amit Sharma    | Mumbai    |  45200.00 |        3 |              3
+ Sneha Iyer     | Delhi     |   8900.00 |        4 |              1
+(6 rows)
+
+
+
+************************************************************
+************************************************************
+=== Branch-Level Balance Ranking (PGH: 5a48b7gzaffz) ===
+Question Text:
+ Scenario: Newton Bank&#39;s regional managers want a per-branch leaderboard showing how each account ranks within its own branch by balance.<br />
+Table: accounts
+<pre>
++----------------+----------------+-----------+--------------+----------------+---------+-------------+
+| account_id     | account_holder | branch    | account_type | account_status | balance | opened_date |
++----------------+----------------+-----------+--------------+----------------+---------+-------------+
+| 101            | Amit Sharma    | Mumbai    | Savings      | Active         | 45200   | 2023-01-10  |
+| 102            | Priya Mehta    | Bangalore | Current      | Active         | 128000  | 2022-11-05  |
+| 103            | Ravi Kumar     | Mumbai    | Premium      | Active         | 310000  | 2022-05-18  |
+| 104            | Sneha Iyer     | Delhi     | Savings      | Inactive       | 8900    | 2024-02-14  |
+| 105            | Karan Patel    | Bangalore | Savings      | Active         | 62000   | 2022-09-21  |
+| 106            | Divya Nair     | Mumbai    | Current      | Active         | 95000   | 2023-07-30  |
++----------------+----------------+-----------+--------------+----------------+---------+-------------+
+</pre>
+
+<p data-end="173" data-start="27">Write a SQL query to rank accounts <strong data-end="141" data-start="76">within each branch based on their balance in descending order</strong>. Display the following columns:</p>
+
+<ul data-end="344" data-start="175">
+	<li data-end="193" data-section-id="mc6qdq" data-start="175"><code data-end="193" data-start="177">account_holder</code></li>
+	<li data-end="204" data-section-id="7ewbp8" data-start="194"><code data-end="204" data-start="196">branch</code></li>
+	<li data-end="216" data-section-id="1cuae7i" data-start="205"><code data-end="216" data-start="207">balance</code></li>
+	<li data-end="274" data-section-id="1jl3i3g" data-start="217">The account&#39;s <strong data-end="274" data-start="233">rank within its branch using <code data-end="272" data-start="264">RANK()</code></strong></li>
+	<li data-end="344" data-section-id="jjevdv" data-start="275">The account&#39;s <strong data-end="344" data-start="291">dense rank within its branch using <code data-end="342" data-start="328">DENSE_RANK()</code></strong></li>
+</ul>
+
+<p data-end="441" data-is-last-node="" data-is-only-node="" data-start="346">Use the <strong data-end="373" data-start="354">expected output</strong> to determine the required column names for the two ranking columns.</p>
+Expected Output:
+  account_holder |  branch   |  balance  | branch_rank | branch_dense_rank 
+----------------+-----------+-----------+-------------+-------------------
+ Priya Mehta    | Bangalore | 128000.00 |           1 |                 1
+ Karan Patel    | Bangalore |  62000.00 |           2 |                 2
+ Sneha Iyer     | Delhi     |   8900.00 |           1 |                 1
+ Ravi Kumar     | Mumbai    | 310000.00 |           1 |                 1
+ Divya Nair     | Mumbai    |  95000.00 |           2 |                 2
+ Amit Sharma    | Mumbai    |  45200.00 |           3 |                 3
+(6 rows)
+
+
+
+************************************************************

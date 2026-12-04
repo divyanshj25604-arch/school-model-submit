@@ -1,0 +1,1450 @@
+=== [25] [Day 4] Employee data quality report | pgh=gkfomaabo6fk ===
+Nimbus Tech keeps its staff data in employees (each row has the person's manager_id) and departments. Before loading employees into the warehouse, the data team runs five checks: 'duplicate_email' (rows whose trimmed, lower-case email is shared with another row), 'missing_email', 'missing_department', 'non_positive_salary' (salary 0 or less) and 'untrimmed_email' (rows whose email has spaces at the start or the end). 'missing_email' and 'missing_department' count rows where email or dept_id is NULL. For 'duplicate_email', count every row involved (both copies), ignoring rows with no email.
+Sample table: departments
+ dept_id |  dept_name  | location  
+---------+-------------+-----------
+       1 | Engineering | Bengaluru
+       2 | Data        | Gurugram
+       3 | Sales       | Mumbai
+       4 | HR          | Delhi
+       5 | Legal       | Delhi
+Sample table: employees
+ emp_id |     name     | dept_id | manager_id | salary | hire_date  |       email       |   city    
+--------+--------------+---------+------------+--------+------------+-------------------+-----------
+      1 | Asha Rao     |       1 |       NULL | 250000 | 2018-03-12 | asha@nimbus.in    | Bengaluru
+      2 | Vikram Shah  |       1 |          1 | 180000 | 2019-07-01 | vikram@nimbus.in  | Bengaluru
+      3 | Neha Joshi   |       1 |          2 | 120000 | 2021-01-15 | neha@nimbus.in    | Pune
+      4 | Rohan Das    |       1 |          2 | 120000 | 2022-06-20 | rohan@nimbus.in   | Bengaluru
+      5 | Priya Nair   |       2 |          1 | 200000 | 2019-02-11 | priya@nimbus.in   | Gurugram
+      6 | Arjun Mehta  |       2 |          5 | 150000 | 2020-09-01 | arjun@nimbus.in   | Delhi
+      7 | Kavya Menon  |       2 |          5 |  95000 | 2023-12-15 | KAVYA@nimbus.in   | Gurugram
+      8 | Sameer Khan  |       3 |          1 | 140000 | 2018-11-19 | sameer@nimbus.in  | Mumbai
+      9 | Isha Verma   |       3 |          8 |  70000 | 2021-08-23 | isha@nimbus.in    | Mumbai
+     10 | Rahul Iyer   |       3 |          8 |  70000 | 2024-01-08 | NULL              | Pune
+     11 | Meera Pillai |       4 |          1 |  90000 | 2020-05-14 | meera@nimbus.in   | Delhi
+     12 | Tanvi Kapoor |    NULL |         11 |  60000 | 2025-02-01 | tanvi@nimbus.in   | Delhi
+     13 | Karan Gill   |       2 |          6 | 160000 | 2025-06-16 |   Kavya@Nimbus.in | Gurugram
+     14 | Divya Sinha  |       1 |          2 | 185000 | 2023-10-02 | divya@nimbus.in   | Bengaluru
+Tasks
+	Show one row for each of the five checks, even when nothing fails: check_name, failing_rows and result ('PASS' when failing_rows is 0, else 'FAIL'), sorted by check_name.
+OUTPUT:
++---------------------+--------------+--------+
+| check_name          | failing_rows | result |
++---------------------+--------------+--------+
+| duplicate_email     |            2 | FAIL   |
+| missing_department  |            1 | FAIL   |
+| missing_email       |            1 | FAIL   |
+| non_positive_salary |            0 | PASS   |
+| untrimmed_email     |            1 | FAIL   |
++---------------------+--------------+--------+
+
+=== [26] [Day 4] Course averages and absentees | pgh=fnuqw94c904w ===
+An edtech company that manages a university's records keeps students, courses and enrollments (one row per student per course; marks is NULL when the student was absent). The exam office is preparing course reports for the academic council.
+Sample table: students
+ student_id |  name  | section |  city  
+------------+--------+---------+--------
+          1 | Aarav  | A       | Delhi
+          2 | Bhavya | A       | Pune
+          3 | Chirag | B       | Delhi
+          4 | Diya   | B       | Mumbai
+          5 | Eshan  | C       | Pune
+          6 | Farah  | C       | Delhi
+          7 | Gaurav | A       | Mumbai
+Sample table: courses
+ course_id | course_name | credits 
+-----------+-------------+---------
+ C1        | DBMS        |       4
+ C2        | DSA         |       4
+ C3        | Web Dev     |       3
+ C4        | Maths       |       3
+Sample table: enrollments
+ student_id | course_id | marks 
+------------+-----------+-------
+          1 | C1        |    88
+          1 | C2        |    92
+          1 | C3        |    75
+          1 | C4        |    64
+          2 | C1        |    76
+          2 | C2        |    81
+          2 | C3        |    90
+          3 | C1        |    88
+          3 | C2        |    58
+          3 | C4        |    35
+          4 | C1        |    95
+          4 | C2        |    92
+          4 | C3        |  NULL
+          4 | C4        |    72
+          5 | C1        |    40
+          5 | C2        |    33
+          5 | C3        |    68
+          6 | C1        |    67
+          6 | C2        |    92
+          6 | C3        |    81
+          6 | C4        |    79
+Tasks
+	For each course, show course_name, enrolled (enrollment rows), appeared (students with marks), absent (students with NULL marks) and avg_marks (2 decimals, over students who appeared).
+	Sort by course_name.
+OUTPUT:
++-------------+----------+----------+--------+-----------+
+| course_name | enrolled | appeared | absent | avg_marks |
++-------------+----------+----------+--------+-----------+
+| DBMS        |        6 |        6 |      0 |     75.67 |
+| DSA         |        6 |        6 |      0 |     74.67 |
+| Maths       |        4 |        4 |      0 |     62.50 |
+| Web Dev     |        5 |        4 |      1 |     78.50 |
++-------------+----------+----------+--------+-----------+
+
+=== [27] [Day 4] Credit-weighted score | pgh=412i2dye96qv ===
+An edtech company that manages a university's records keeps students, courses and enrollments (one row per student per course; marks is NULL when the student was absent). The scholarship committee uses a credit-weighted score: the total of marks * credits divided by the total credits, over the courses a student appeared in (NULL marks are skipped).
+Sample table: students
+ student_id |  name  | section |  city  
+------------+--------+---------+--------
+          1 | Aarav  | A       | Delhi
+          2 | Bhavya | A       | Pune
+          3 | Chirag | B       | Delhi
+          4 | Diya   | B       | Mumbai
+          5 | Eshan  | C       | Pune
+          6 | Farah  | C       | Delhi
+          7 | Gaurav | A       | Mumbai
+Sample table: courses
+ course_id | course_name | credits 
+-----------+-------------+---------
+ C1        | DBMS        |       4
+ C2        | DSA         |       4
+ C3        | Web Dev     |       3
+ C4        | Maths       |       3
+Sample table: enrollments
+ student_id | course_id | marks 
+------------+-----------+-------
+          1 | C1        |    88
+          1 | C2        |    92
+          1 | C3        |    75
+          1 | C4        |    64
+          2 | C1        |    76
+          2 | C2        |    81
+          2 | C3        |    90
+          3 | C1        |    88
+          3 | C2        |    58
+          3 | C4        |    35
+          4 | C1        |    95
+          4 | C2        |    92
+          4 | C3        |  NULL
+          4 | C4        |    72
+          5 | C1        |    40
+          5 | C2        |    33
+          5 | C3        |    68
+          6 | C1        |    67
+          6 | C2        |    92
+          6 | C3        |    81
+          6 | C4        |    79
+Tasks
+	The committee only looks at the top 3 ranks. For each student with marks, compute credits_taken (total credits of the courses they appeared in) and weighted_score (rounded down to a whole number).
+	Rank students by weighted_score as score_rank: students with the same score share a rank, and the next rank follows without a gap.
+	Show name, credits_taken, weighted_score and score_rank for ranks 1 to 3, sorted by score_rank, then name.
+OUTPUT:
++--------+---------------+----------------+------------+
+| name   | credits_taken | weighted_score | score_rank |
++--------+---------------+----------------+------------+
+| Diya   |            11 |             87 |          1 |
+| Aarav  |            14 |             81 |          2 |
+| Bhavya |            11 |             81 |          2 |
+| Farah  |            14 |             79 |          3 |
++--------+---------------+----------------+------------+
+
+=== [28] [Day 4] Retained or churned in March | pgh=ezt8yyd8qktl ===
+ShopKart, an online store, keeps customers, products, orders and order_items (one row per product in an order). The retention team compares month-to-month activity. Any order status counts as activity.
+Sample table: customers
+ customer_id |  name  |   city    | signup_date | referred_by 
+-------------+--------+-----------+-------------+-------------
+           1 | Aditi  | Delhi     | 2026-01-05  |        NULL
+           2 | Bharat | Mumbai    | 2026-01-20  |           1
+           3 | Chitra | Pune      | 2026-02-02  |           1
+           4 | Deepak | Delhi     | 2026-02-14  |        NULL
+           5 | Esha   | Bengaluru | 2026-03-01  |           2
+           6 | Farhan | Mumbai    | 2026-03-10  |        NULL
+           7 | Gita   | Pune      | 2026-04-22  |           4
+           8 | Hari   | Delhi     | 2026-05-05  |        NULL
+Sample table: orders
+ order_id | customer_id | order_date |  status   
+----------+-------------+------------+-----------
+     1001 |           1 | 2026-01-10 | Delivered
+     1002 |           2 | 2026-01-25 | Delivered
+     1003 |           1 | 2026-02-03 | Delivered
+     1004 |           3 | 2026-02-10 | Cancelled
+     1005 |           4 | 2026-02-15 | Delivered
+     1006 |           2 | 2026-03-05 | Delivered
+     1007 |           5 | 2026-03-08 | Delivered
+     1008 |           1 | 2026-03-20 | Returned
+     1009 |           6 | 2026-03-22 | Delivered
+     1010 |           3 | 2026-04-02 | Delivered
+     1011 |           2 | 2026-04-18 | Delivered
+     1012 |           4 | 2026-05-09 | Delivered
+     1013 |           1 | 2026-05-30 | Delivered
+     1014 |           5 | 2026-06-11 | Shipped
+Tasks
+	For every customer who placed at least one order in February 2026, show customer_id, name and march_status: 'Retained' if they also ordered in March 2026, else 'Churned'.
+	Sort by customer_id.
+OUTPUT:
++-------------+--------+--------------+
+| customer_id | name   | march_status |
++-------------+--------+--------------+
+|           1 | Aditi  | Retained     |
+|           3 | Chitra | Churned      |
+|           4 | Deepak | Churned      |
++-------------+--------+--------------+
+
+=== [29] [Day 4] Internship tracker | pgh=iccy2vwlt5k0 ===
+A hiring platform tracks candidates in students, each with a skills array and an applications array of embedded documents. The recruiter wants candidates ready for interview follow-ups.
+Sample collection: students
+{ _id: 1, name: "Aarav", batch: 2025, skills: ["Python", "SQL", "Excel"], applications: [{ company: "Zeta", stage: "Interview", score: 72 }, { company: "Flipkart", stage: "Applied", score: 0 }] }
+{ _id: 2, name: "Bhumi", batch: 2025, skills: ["SQL", "Python"], applications: [{ company: "Swiggy", stage: "Interview", score: 65 }, { company: "Paytm", stage: "Offer", score: 90 }] }
+{ _id: 3, name: "Chetan", batch: 2025, skills: ["SQL", "Tableau"], applications: [{ company: "Zomato", stage: "Interview", score: 80 }, { company: "CRED", stage: "Applied", score: 0 }] }
+{ _id: 4, name: "Diya", batch: 2025, skills: ["Python", "SQL"], applications: [{ company: "Razorpay", stage: "Interview", score: 70 }, { company: "Meesho", stage: "Interview", score: 55 }] }
+{ _id: 5, name: "Eshan", batch: 2025, skills: ["SQL", "Python", "Java"], applications: [{ company: "Infosys", stage: "Interview", score: 88 }, { company: "TCS", stage: "Applied", score: 0 }, { company: "Wipro", stage: "Applied", score: 0 }] }
+{ _id: 6, name: "Farah", batch: 2024, skills: ["Python", "SQL"], applications: [{ company: "Google", stage: "Interview", score: 95 }, { company: "Amazon", stage: "Applied", score: 0 }] }
+{ _id: 7, name: "Gaurav", batch: 2025, skills: ["Python", "SQL", "Spark"], applications: [{ company: "PhonePe", stage: "Interview", score: 75 }] }
+{ _id: 8, name: "Hina", batch: 2025, skills: ["SQL", "Python", "MongoDB"], applications: [{ company: "Groww", stage: "Applied", score: 0 }, { company: "Ola", stage: "Interview", score: 91 }] }
+The code in the editor was written by an AI assistant. It runs, but its result is wrong. Fix it so that it does the following:
+Tasks
+	Find students from batch 2025 who have both "SQL" and "Python" among their skills (any order, other skills allowed), applied to exactly 2 companies, and have at least one application at the "Interview" stage with a score of 70 or more (the same application must meet both).
+	Show only name, skills and the company of each application (no _id).
+	Sort by name (A to Z).
+OUTPUT:
+[
+  {
+    "name": "Aarav",
+    "skills": [
+      "Python",
+      "SQL",
+      "Excel"
+    ],
+    "applications": [
+      {
+        "company": "Zeta"
+      },
+      {
+        "company": "Flipkart"
+      }
+    ]
+  },
+  {
+    "name": "Diya",
+    "skills": [
+      "Python",
+      "SQL"
+    ],
+    "applications": [
+      {
+        "company": "Razorpay"
+      },
+      {
+        "company": "Meesho"
+      }
+    ]
+  },
+  {
+    "name": "Hina",
+    "skills": [
+      "SQL",
+      "Python",
+      "MongoDB"
+    ],
+    "applications": [
+      {
+        "company": "Groww"
+      },
+      {
+        "company": "Ola"
+      }
+    ]
+  }
+]
+
+=== [30] [Day 4] Busiest Thriller actors | pgh=3sn0wz99bjw3 ===
+CineVerse, a streaming catalogue, keeps its movies in the movies collection. The editor is building actor pages for thrillers.
+Sample collection: movies
+{ _id: 1, title: "Kalki Rising", year: 2024, genres: ["Sci-Fi", "Action"], languages: ["Telugu", "Hindi"], rating: 7.8, votes: 120000, runtime: 181, cast: [{ name: "Arun Varma", role: "Lead" }, { name: "Meena Rao", role: "Lead" }, { name: "Kiran Dev", role: "Villain" }], awards: { wins: 3, nominations: 9 }, box_office: 1100, status: "released", streaming: ["Prime"] }
+{ _id: 2, title: "Monsoon Letters", year: 2019, genres: ["Drama", "Romance"], languages: ["Hindi"], rating: 8.1, votes: 45000, runtime: 128, cast: [{ name: "Meena Rao", role: "Lead" }, { name: "Sahil Kapoor", role: "Lead" }], awards: { wins: 5, nominations: 12 }, box_office: 85, status: "released", streaming: ["Netflix"] }
+{ _id: 3, title: "Byte Club", year: 2022, genres: ["Thriller", "Drama"], languages: ["English", "Hindi"], rating: 7.2, votes: 30000, runtime: 112, cast: [{ name: "Sahil Kapoor", role: "Lead" }, { name: "Tara Sen", role: "Support" }], awards: { wins: 0, nominations: 2 }, box_office: 40, status: "released", streaming: ["Netflix", "Prime"] }
+{ _id: 4, title: "Laugh Track", year: 2021, genres: ["Comedy"], languages: ["Hindi"], rating: 6.4, votes: 22000, runtime: 98, cast: [{ name: "Ravi Shetty", role: "Lead" }, { name: "Tara Sen", role: "Lead" }], awards: { wins: 0, nominations: 0 }, box_office: 60, status: "released", streaming: ["Hotstar"] }
+{ _id: 5, title: "Deep Orbit", year: 2025, genres: ["Sci-Fi", "Thriller"], languages: ["English"], rating: 8.4, votes: 90000, runtime: 142, cast: [{ name: "Nia Thomas", role: "Lead" }, { name: "Arun Varma", role: "Support" }], awards: { wins: 2, nominations: 7 }, box_office: 300, status: "released", streaming: ["Netflix"] }
+{ _id: 6, title: "Village Cricket", year: 2018, genres: ["Sports", "Drama"], languages: ["Hindi", "Marathi"], rating: 7.9, votes: 60000, runtime: 150, cast: [{ name: "Ravi Shetty", role: "Lead" }, { name: "Kiran Dev", role: "Support" }], awards: { wins: 4, nominations: 6 }, box_office: 210, status: "released", streaming: ["Prime"] }
+{ _id: 7, title: "Ghost Signal", year: 2023, genres: ["Horror"], languages: ["Tamil"], rating: 5.9, votes: 15000, runtime: 105, cast: [{ name: "Nia Thomas", role: "Lead" }], awards: { wins: 0, nominations: 1 }, status: "released", streaming: ["Hotstar"] }
+{ _id: 8, title: "Code Red Kitchen", year: 2020, genres: ["Comedy", "Drama"], languages: ["Malayalam"], rating: 8.0, votes: 38000, runtime: 118, cast: [{ name: "Ravi Shetty", role: "Lead" }, { name: "Meena Rao", role: "Support" }], awards: { wins: 1, nominations: 3 }, box_office: 35, status: "released", streaming: [] }
+{ _id: 9, title: "Iron Monsoon", year: 2026, genres: ["Action"], languages: ["Telugu"], votes: 0, runtime: 165, cast: [{ name: "Arun Varma", role: "Lead" }, { name: "Kiran Dev", role: "Villain" }], awards: { wins: 0, nominations: 0 }, status: "upcoming", streaming: [] }
+{ _id: 10, title: "Paper Planes", year: 2017, genres: ["Drama", "Family"], languages: ["Hindi", "English"], rating: 8.6, votes: 70000, runtime: 128, cast: [{ name: "Tara Sen", role: "Lead" }, { name: "Sahil Kapoor", role: "Support" }], awards: { wins: 6, nominations: 10 }, box_office: 120, status: "released", streaming: ["Netflix", "Prime"] }
+{ _id: 11, title: "Night Shift", year: 2024, genres: ["Thriller"], languages: ["Hindi"], rating: 6.9, votes: 18000, runtime: 124, cast: [{ name: "Kiran Dev", role: "Lead" }, { name: "Nia Thomas", role: "Support" }], awards: { wins: 0, nominations: 1 }, box_office: 25, status: "released", streaming: ["Prime"] }
+{ _id: 12, title: "Star Kids", year: 2023, genres: ["Family", "Comedy"], languages: ["English"], rating: 7.5, votes: 26000, runtime: 101, cast: [{ name: "Ravi Shetty", role: "Lead" }, { name: "Tara Sen", role: "Support" }], awards: { wins: 1, nominations: 2 }, box_office: 55, status: "released", streaming: ["Netflix", "Hotstar"] }
+Tasks
+	Across all Thriller movies, how many does each actor appear in?
+	Output _id (actor name) and movies, sorted by movies, highest first, then _id.
+OUTPUT:
+[
+  {
+    "_id": "Nia Thomas",
+    "movies": 2
+  },
+  {
+    "_id": "Arun Varma",
+    "movies": 1
+  },
+  {
+    "_id": "Kiran Dev",
+    "movies": 1
+  },
+  {
+    "_id": "Sahil Kapoor",
+    "movies": 1
+  },
+  {
+    "_id": "Tara Sen",
+    "movies": 1
+  }
+]
+
+=== [31] [Day 4] Catalogue size per platform | pgh=m51k8gv0rigl ===
+CineVerse, a streaming catalogue, keeps its movies in the movies collection. The partnerships team compares platform catalogues.
+Sample collection: movies
+{ _id: 1, title: "Kalki Rising", year: 2024, genres: ["Sci-Fi", "Action"], languages: ["Telugu", "Hindi"], rating: 7.8, votes: 120000, runtime: 181, cast: [{ name: "Arun Varma", role: "Lead" }, { name: "Meena Rao", role: "Lead" }, { name: "Kiran Dev", role: "Villain" }], awards: { wins: 3, nominations: 9 }, box_office: 1100, status: "released", streaming: ["Prime"] }
+{ _id: 2, title: "Monsoon Letters", year: 2019, genres: ["Drama", "Romance"], languages: ["Hindi"], rating: 8.1, votes: 45000, runtime: 128, cast: [{ name: "Meena Rao", role: "Lead" }, { name: "Sahil Kapoor", role: "Lead" }], awards: { wins: 5, nominations: 12 }, box_office: 85, status: "released", streaming: ["Netflix"] }
+{ _id: 3, title: "Byte Club", year: 2022, genres: ["Thriller", "Drama"], languages: ["English", "Hindi"], rating: 7.2, votes: 30000, runtime: 112, cast: [{ name: "Sahil Kapoor", role: "Lead" }, { name: "Tara Sen", role: "Support" }], awards: { wins: 0, nominations: 2 }, box_office: 40, status: "released", streaming: ["Netflix", "Prime"] }
+{ _id: 4, title: "Laugh Track", year: 2021, genres: ["Comedy"], languages: ["Hindi"], rating: 6.4, votes: 22000, runtime: 98, cast: [{ name: "Ravi Shetty", role: "Lead" }, { name: "Tara Sen", role: "Lead" }], awards: { wins: 0, nominations: 0 }, box_office: 60, status: "released", streaming: ["Hotstar"] }
+{ _id: 5, title: "Deep Orbit", year: 2025, genres: ["Sci-Fi", "Thriller"], languages: ["English"], rating: 8.4, votes: 90000, runtime: 142, cast: [{ name: "Nia Thomas", role: "Lead" }, { name: "Arun Varma", role: "Support" }], awards: { wins: 2, nominations: 7 }, box_office: 300, status: "released", streaming: ["Netflix"] }
+{ _id: 6, title: "Village Cricket", year: 2018, genres: ["Sports", "Drama"], languages: ["Hindi", "Marathi"], rating: 7.9, votes: 60000, runtime: 150, cast: [{ name: "Ravi Shetty", role: "Lead" }, { name: "Kiran Dev", role: "Support" }], awards: { wins: 4, nominations: 6 }, box_office: 210, status: "released", streaming: ["Prime"] }
+{ _id: 7, title: "Ghost Signal", year: 2023, genres: ["Horror"], languages: ["Tamil"], rating: 5.9, votes: 15000, runtime: 105, cast: [{ name: "Nia Thomas", role: "Lead" }], awards: { wins: 0, nominations: 1 }, status: "released", streaming: ["Hotstar"] }
+{ _id: 8, title: "Code Red Kitchen", year: 2020, genres: ["Comedy", "Drama"], languages: ["Malayalam"], rating: 8.0, votes: 38000, runtime: 118, cast: [{ name: "Ravi Shetty", role: "Lead" }, { name: "Meena Rao", role: "Support" }], awards: { wins: 1, nominations: 3 }, box_office: 35, status: "released", streaming: [] }
+{ _id: 9, title: "Iron Monsoon", year: 2026, genres: ["Action"], languages: ["Telugu"], votes: 0, runtime: 165, cast: [{ name: "Arun Varma", role: "Lead" }, { name: "Kiran Dev", role: "Villain" }], awards: { wins: 0, nominations: 0 }, status: "upcoming", streaming: [] }
+{ _id: 10, title: "Paper Planes", year: 2017, genres: ["Drama", "Family"], languages: ["Hindi", "English"], rating: 8.6, votes: 70000, runtime: 128, cast: [{ name: "Tara Sen", role: "Lead" }, { name: "Sahil Kapoor", role: "Support" }], awards: { wins: 6, nominations: 10 }, box_office: 120, status: "released", streaming: ["Netflix", "Prime"] }
+{ _id: 11, title: "Night Shift", year: 2024, genres: ["Thriller"], languages: ["Hindi"], rating: 6.9, votes: 18000, runtime: 124, cast: [{ name: "Kiran Dev", role: "Lead" }, { name: "Nia Thomas", role: "Support" }], awards: { wins: 0, nominations: 1 }, box_office: 25, status: "released", streaming: ["Prime"] }
+{ _id: 12, title: "Star Kids", year: 2023, genres: ["Family", "Comedy"], languages: ["English"], rating: 7.5, votes: 26000, runtime: 101, cast: [{ name: "Ravi Shetty", role: "Lead" }, { name: "Tara Sen", role: "Support" }], awards: { wins: 1, nominations: 2 }, box_office: 55, status: "released", streaming: ["Netflix", "Hotstar"] }
+Tasks
+	How many movies does each streaming platform carry?
+	Output _id (platform) and movies, sorted by movies, highest first, then _id.
+OUTPUT:
+[
+  {
+    "_id": "Netflix",
+    "movies": 5
+  },
+  {
+    "_id": "Prime",
+    "movies": 5
+  },
+  {
+    "_id": "Hotstar",
+    "movies": 3
+  }
+]
+
+=== [32] [Day 5] Driver ratings | pgh=hkykr7vpw03u ===
+ZipRide, a cab app, stores its drivers and every ride in rides.
+Sample table: drivers
+ driver_id |  name  |  city  | joined_on  
+-----------+--------+--------+------------
+         1 | Manoj  | Delhi  | 2025-06-01
+         2 | Sunita | Delhi  | 2025-09-15
+         3 | Kabir  | Mumbai | 2025-03-10
+         4 | Lata   | Mumbai | 2026-01-05
+         5 | Yusuf  | Pune   | 2026-08-20
+Sample table: rides
+ ride_id | driver_id | rider_id | ride_date  |  city  | distance_km | fare |  status   | rating 
+---------+-----------+----------+------------+--------+-------------+------+-----------+--------
+       1 |         1 |       11 | 2026-10-01 | Delhi  |        12.5 |  310 | Completed |      5
+       2 |         1 |       12 | 2026-10-01 | Delhi  |         5.0 |  140 | Completed |      4
+       3 |         2 |       11 | 2026-10-02 | Delhi  |         8.0 |  220 | Cancelled |   NULL
+       4 |         2 |       13 | 2026-10-02 | Delhi  |        20.0 |  520 | Completed |      5
+       5 |         3 |       14 | 2026-10-03 | Mumbai |        15.0 |  450 | Completed |      3
+       6 |         3 |       15 | 2026-10-03 | Mumbai |         3.5 |  110 | Completed |      4
+       7 |         4 |       14 | 2026-10-04 | Mumbai |         9.0 |  260 | Completed |   NULL
+       8 |         1 |       11 | 2026-10-05 | Delhi  |         7.0 |  200 | Completed |      5
+       9 |         2 |       12 | 2026-10-06 | Delhi  |        11.0 |  300 | Cancelled |   NULL
+      10 |         4 |       16 | 2026-10-06 | Mumbai |        25.0 |  700 | Completed |      4
+      11 |         3 |       14 | 2026-10-07 | Mumbai |         6.0 |  180 | Completed |      5
+      12 |         1 |       13 | 2026-10-08 | Delhi  |        14.0 |  380 | Completed |      4
+      13 |         2 |       11 | 2026-10-08 | Delhi  |         4.0 |  120 | Completed |      2
+      14 |         4 |       14 | 2026-10-09 | Mumbai |        10.0 |  290 | Completed |      5
+      15 |         1 |       11 | 2026-10-09 | Delhi  |        16.0 |  450 | Completed |      5
+The code in the editor was written by an AI assistant. It runs, but its result is wrong. Fix it so that it does the following:
+Tasks
+	For every driver (including those with no rides), return name, completed_rides (rides with status 'Completed'), rated_rides (completed rides that have a rating), unrated_rides (completed rides with no rating) and avg_rating (the average rating of their completed rides, 2 decimals; NULL if none is rated).
+	Sort by avg_rating (highest first, NULLs last), then name.
+OUTPUT:
++--------+-----------------+-------------+---------------+------------+
+| name   | completed_rides | rated_rides | unrated_rides | avg_rating |
++--------+-----------------+-------------+---------------+------------+
+| Manoj  |               5 |           5 |             0 |       4.60 |
+| Lata   |               3 |           2 |             1 |       4.50 |
+| Kabir  |               3 |           3 |             0 |       4.00 |
+| Sunita |               2 |           2 |             0 |       3.50 |
+| Yusuf  |               0 |           0 |             0 |            |
++--------+-----------------+-------------+---------------+------------+
+
+=== [33] [Day 5] Pass rate by course | pgh=tbqf1jr4i9pm ===
+A university keeps students, courses and enrollments (one row per student per course; marks is NULL when the student was absent). Among students who appeared (marks not NULL), pass = marks of 40 or more.
+Sample table: students
+ student_id |  name  | section |  city  
+------------+--------+---------+--------
+          1 | Aarav  | A       | Delhi
+          2 | Bhavya | A       | Pune
+          3 | Chirag | B       | Delhi
+          4 | Diya   | B       | Mumbai
+          5 | Eshan  | C       | Pune
+          6 | Farah  | C       | Delhi
+          7 | Gaurav | A       | Mumbai
+Sample table: courses
+ course_id | course_name | credits 
+-----------+-------------+---------
+ C1        | DBMS        |       4
+ C2        | DSA         |       4
+ C3        | Web Dev     |       3
+ C4        | Maths       |       3
+Sample table: enrollments
+ student_id | course_id | marks 
+------------+-----------+-------
+          1 | C1        |    88
+          1 | C2        |    92
+          1 | C3        |    75
+          1 | C4        |    64
+          2 | C1        |    76
+          2 | C2        |    81
+          2 | C3        |    90
+          3 | C1        |    88
+          3 | C2        |    58
+          3 | C4        |    35
+          4 | C1        |    95
+          4 | C2        |    92
+          4 | C3        |  NULL
+          4 | C4        |    72
+          5 | C1        |    40
+          5 | C2        |    33
+          5 | C3        |    68
+          6 | C1        |    67
+          6 | C2        |    92
+          6 | C3        |    81
+          6 | C4        |    79
+Tasks
+	For each course that has enrollments, return course_name, appeared, passed and pass_rate (passed as a % of appeared, 1 decimal).
+	Sort by pass_rate (highest first), then course_name.
+OUTPUT:
++-------------+----------+--------+-----------+
+| course_name | appeared | passed | pass_rate |
++-------------+----------+--------+-----------+
+| DBMS        |        6 |      6 |     100.0 |
+| Web Dev     |        4 |      4 |     100.0 |
+| DSA         |        6 |      5 |      83.3 |
+| Maths       |        4 |      3 |      75.0 |
++-------------+----------+--------+-----------+
+
+=== [34] [Day 5] Win-back list | pgh=zy2x38l08xfk ===
+ShopKart, an online store, keeps customers, products, orders and order_items (one row per product in an order). Marketing is planning a win-back campaign.
+Sample table: customers
+ customer_id |  name  |   city    | signup_date | referred_by 
+-------------+--------+-----------+-------------+-------------
+           1 | Aditi  | Delhi     | 2026-01-05  |        NULL
+           2 | Bharat | Mumbai    | 2026-01-20  |           1
+           3 | Chitra | Pune      | 2026-02-02  |           1
+           4 | Deepak | Delhi     | 2026-02-14  |        NULL
+           5 | Esha   | Bengaluru | 2026-03-01  |           2
+           6 | Farhan | Mumbai    | 2026-03-10  |        NULL
+           7 | Gita   | Pune      | 2026-04-22  |           4
+           8 | Hari   | Delhi     | 2026-05-05  |        NULL
+Sample table: orders
+ order_id | customer_id | order_date |  status   
+----------+-------------+------------+-----------
+     1001 |           1 | 2026-01-10 | Delivered
+     1002 |           2 | 2026-01-25 | Delivered
+     1003 |           1 | 2026-02-03 | Delivered
+     1004 |           3 | 2026-02-10 | Cancelled
+     1005 |           4 | 2026-02-15 | Delivered
+     1006 |           2 | 2026-03-05 | Delivered
+     1007 |           5 | 2026-03-08 | Delivered
+     1008 |           1 | 2026-03-20 | Returned
+     1009 |           6 | 2026-03-22 | Delivered
+     1010 |           3 | 2026-04-02 | Delivered
+     1011 |           2 | 2026-04-18 | Delivered
+     1012 |           4 | 2026-05-09 | Delivered
+     1013 |           1 | 2026-05-30 | Delivered
+     1014 |           5 | 2026-06-11 | Shipped
+Tasks
+	Marketing wants everyone worth winning back: customers who have never placed an order, and customers whose most recent order (of any status) was not Delivered. The most recent order is the one with the latest order_date; if two share that date, take the higher order_id.
+	Show name, last_order_date (NULL if they never ordered) and last_status ('No orders' if they never ordered).
+	Sort by name.
+OUTPUT:
++------+-----------------+-------------+
+| name | last_order_date | last_status |
++------+-----------------+-------------+
+| Esha | 2026-06-11      | Shipped     |
+| Gita |                 | No orders   |
+| Hari |                 | No orders   |
++------+-----------------+-------------+
+
+=== [35] [Day 5] Daily active users | pgh=011nwd6q13yy ===
+StreakUp, a habit-tracking app, stores users and every login in logins (login_date, login_time); a user can log in several times a day. The growth team looks at daily active users (DAU) every morning.
+Sample table: users
+ user_id | username | country | joined_on  
+---------+----------+---------+------------
+       1 | riya     | IN      | 2026-11-01
+       2 | sam      | US      | 2026-11-01
+       3 | lee      | SG      | 2026-11-02
+       4 | omar     | AE      | 2026-11-03
+       5 | nina     | IN      | 2026-11-05
+Sample table: logins
+ user_id | login_date | login_time 
+---------+------------+------------
+       1 | 2026-11-01 | 09:00:00
+       1 | 2026-11-01 | 21:00:00
+       1 | 2026-11-02 | 08:00:00
+       1 | 2026-11-03 | 10:00:00
+       1 | 2026-11-05 | 09:30:00
+       1 | 2026-11-06 | 11:00:00
+       1 | 2026-11-07 | 07:45:00
+       1 | 2026-11-08 | 22:10:00
+       2 | 2026-11-01 | 12:00:00
+       2 | 2026-11-03 | 13:00:00
+       2 | 2026-11-04 | 13:30:00
+       2 | 2026-11-05 | 14:00:00
+       2 | 2026-11-06 | 09:00:00
+       3 | 2026-11-02 | 18:00:00
+       3 | 2026-11-09 | 18:30:00
+       4 | 2026-11-03 | 08:00:00
+       4 | 2026-11-04 | 08:05:00
+       4 | 2026-11-04 | 20:00:00
+       4 | 2026-11-10 | 08:00:00
+Tasks
+	For every date with at least one login, dau is the number of distinct users who logged in that day.
+	Show login_date, day_label (the day and the month's short name, e.g. '01 Nov'), dau, prev_dau (the DAU of the previous date in the result) and change (dau minus prev_dau).
+	Sort by login_date.
+OUTPUT:
++------------+-----------+-----+----------+--------+
+| login_date | day_label | dau | prev_dau | change |
++------------+-----------+-----+----------+--------+
+| 2026-11-01 | 01 Nov    |   2 |          |        |
+| 2026-11-02 | 02 Nov    |   2 |        2 |      0 |
+| 2026-11-03 | 03 Nov    |   3 |        2 |      1 |
+| 2026-11-04 | 04 Nov    |   2 |        3 |     -1 |
+| 2026-11-05 | 05 Nov    |   2 |        2 |      0 |
+| 2026-11-06 | 06 Nov    |   2 |        2 |      0 |
+| 2026-11-07 | 07 Nov    |   1 |        2 |     -1 |
+| 2026-11-08 | 08 Nov    |   1 |        1 |      0 |
+| 2026-11-09 | 09 Nov    |   1 |        1 |      0 |
+| 2026-11-10 | 10 Nov    |   1 |        1 |      0 |
++------------+-----------+-----+----------+--------+
+
+=== [36] [Day 5] Department headcount | pgh=3smfgwmnbayj ===
+Nimbus Tech keeps its staff data in employees (each row has the person's manager_id) and departments. Finance is reviewing team sizes and pay before budgeting.
+Sample table: departments
+ dept_id |  dept_name  | location  
+---------+-------------+-----------
+       1 | Engineering | Bengaluru
+       2 | Data        | Gurugram
+       3 | Sales       | Mumbai
+       4 | HR          | Delhi
+       5 | Legal       | Delhi
+Sample table: employees
+ emp_id |     name     | dept_id | manager_id | salary | hire_date  |       email       |   city    
+--------+--------------+---------+------------+--------+------------+-------------------+-----------
+      1 | Asha Rao     |       1 |       NULL | 250000 | 2018-03-12 | asha@nimbus.in    | Bengaluru
+      2 | Vikram Shah  |       1 |          1 | 180000 | 2019-07-01 | vikram@nimbus.in  | Bengaluru
+      3 | Neha Joshi   |       1 |          2 | 120000 | 2021-01-15 | neha@nimbus.in    | Pune
+      4 | Rohan Das    |       1 |          2 | 120000 | 2022-06-20 | rohan@nimbus.in   | Bengaluru
+      5 | Priya Nair   |       2 |          1 | 200000 | 2019-02-11 | priya@nimbus.in   | Gurugram
+      6 | Arjun Mehta  |       2 |          5 | 150000 | 2020-09-01 | arjun@nimbus.in   | Delhi
+      7 | Kavya Menon  |       2 |          5 |  95000 | 2023-12-15 | KAVYA@nimbus.in   | Gurugram
+      8 | Sameer Khan  |       3 |          1 | 140000 | 2018-11-19 | sameer@nimbus.in  | Mumbai
+      9 | Isha Verma   |       3 |          8 |  70000 | 2021-08-23 | isha@nimbus.in    | Mumbai
+     10 | Rahul Iyer   |       3 |          8 |  70000 | 2024-01-08 | NULL              | Pune
+     11 | Meera Pillai |       4 |          1 |  90000 | 2020-05-14 | meera@nimbus.in   | Delhi
+     12 | Tanvi Kapoor |    NULL |         11 |  60000 | 2025-02-01 | tanvi@nimbus.in   | Delhi
+     13 | Karan Gill   |       2 |          6 | 160000 | 2025-06-16 |   Kavya@Nimbus.in | Gurugram
+     14 | Divya Sinha  |       1 |          2 | 185000 | 2023-10-02 | divya@nimbus.in   | Bengaluru
+Tasks
+(use one SQL statement for each step, in this order)
+	Finance will reuse these numbers, so first create a view named dept_stats with one row per department that has employees (ignore employees with no department) and the columns dept_id, headcount, avg_salary (not rounded) and max_salary.
+	Using the view, show the departments whose average salary is higher than the average salary of all employees (the company-wide average includes employees with no department): dept_name, headcount, avg_salary (rounded to 0 decimals) and max_salary.
+	Sort by avg_salary, highest first, then dept_name.
+OUTPUT:
+CREATE VIEW
++-------------+-----------+------------+------------+
+| dept_name   | headcount | avg_salary | max_salary |
++-------------+-----------+------------+------------+
+| Engineering |         5 |     171000 |     250000 |
+| Data        |         4 |     151250 |     200000 |
++-------------+-----------+------------+------------+
+
+=== [37] [Day 5] Club inventory updates | pgh=gggpwvptjkuh ===
+A gaming accessories store keeps its stock in the club_store collection. The store manager has a list of changes to make.
+Sample collection: club_store
+{ _id: 1, item: "VR Headset", category: "Devices", stock: 2, price: 25000, tags: ["vr"], supplier: { name: "Nova", city: "Delhi" }, restock_log: [1, 4], discount: 10 }
+{ _id: 2, item: "Gamepad", category: "Accessories", stock: 6, price: 2500, tags: ["sale"], supplier: { name: "Arcadia", city: "Pune" }, restock_log: [2] }
+{ _id: 3, item: "Headphones", category: "Accessories", stock: 0, price: 3000, tags: [], supplier: { name: "Arcadia", city: "Pune" }, restock_log: [5, 1], discount: 15 }
+{ _id: 4, item: "Mouse Pad", category: "Accessories", stock: 12, price: 400, tags: ["new", "rgb"], supplier: { name: "Deskly", city: "Noida" }, restock_log: [], discount: 5 }
+{ _id: 5, item: "Webcam", category: "Devices", stock: 0, price: 4000, tags: ["stream"], supplier: { name: "Nova", city: "Delhi" }, restock_log: [2, 2], discount: 20 }
+Tasks (do these jobs in this order)
+	The VR Headset got 3 more units, and its supplier moved to Gurugram. Do both in one update, without losing the supplier's name.
+	Add the tag "sale" to every Accessories item. No item may have the same tag twice.
+	Add 8 to the end of the Gamepad's restock_log.
+	Remove every restock_log entry smaller than 3, from all items.
+	Remove the discount field from every item that is out of stock (stock 0).
+	Add a new item "Drawing Tablet" with category "Devices", price 1500 and stock 4.
+	Show items with stock 4 or more: item, stock, tags, supplier and restock_log (no _id), sorted by stock (highest first), then item. This query must be the last line.
+OUTPUT:
+[
+  {
+    "item": "Mouse Pad",
+    "stock": 12,
+    "tags": [
+      "new",
+      "rgb",
+      "sale"
+    ],
+    "supplier": {
+      "name": "Deskly",
+      "city": "Noida"
+    },
+    "restock_log": []
+  },
+  {
+    "item": "Gamepad",
+    "stock": 6,
+    "tags": [
+      "sale"
+    ],
+    "supplier": {
+      "name": "Arcadia",
+      "city": "Pune"
+    },
+    "restock_log": [
+      8
+    ]
+  },
+  {
+    "item": "VR Headset",
+    "stock": 5,
+    "tags": [
+      "vr"
+    ],
+    "supplier": {
+      "name": "Nova",
+      "city": "Gurugram"
+    },
+    "restock_log": [
+      4
+    ]
+  },
+  {
+    "item": "Drawing Tablet",
+    "stock": 4
+  }
+]
+
+=== [38] [Day 5] Cheap delivery | pgh=rrk534olep2c ===
+FoodTrail, a restaurant-discovery app, keeps its listings in the restaurants collection (with embedded grades and delivery). The delivery team is revising minimum order values.
+Sample collection: restaurants
+{ _id: 1, name: "Spice Route", cuisines: ["North Indian", "Mughlai"], city: "Delhi", area: "Connaught Place", rating: 4.4, cost_for_two: 1200, veg_only: false, open_late: true, grades: [{ year: 2024, score: 93, grade: "A" }, { year: 2025, score: 84, grade: "B" }], tags: ["family", "rooftop"], delivery: { available: true, min_order: 300 } }
+{ _id: 2, name: "Dosa Junction", cuisines: ["South Indian"], city: "Bengaluru", area: "Indiranagar", rating: 4.6, cost_for_two: 400, veg_only: true, open_late: false, grades: [{ year: 2024, score: 82, grade: "B" }, { year: 2025, score: 90, grade: "A" }], tags: ["breakfast", "budget"], delivery: { available: true, min_order: 150 } }
+{ _id: 3, name: "Wok Express", cuisines: ["Chinese"], city: "Delhi", area: "Saket", rating: 3.8, cost_for_two: 700, veg_only: false, open_late: true, grades: [{ year: 2024, score: 65, grade: "C" }, { year: 2025, score: 72, grade: "B" }], tags: ["budget", "late-night"], delivery: { available: true, min_order: 200 } }
+{ _id: 4, name: "Coastal Curry", cuisines: ["Seafood", "South Indian"], city: "Mumbai", area: "Bandra", rating: 4.5, cost_for_two: 1500, veg_only: false, open_late: false, grades: [{ year: 2023, score: 79, grade: "B" }, { year: 2025, score: 94, grade: "A" }], tags: ["family"], delivery: { available: false, min_order: 0 } }
+{ _id: 5, name: "Green Bowl", cuisines: ["Healthy", "Continental"], city: "Bengaluru", area: "Koramangala", rating: 4.2, cost_for_two: 900, veg_only: true, open_late: false, grades: [{ year: 2025, score: 85, grade: "A" }], tags: ["vegan", "budget"], delivery: { available: true, min_order: 250 } }
+{ _id: 6, name: "Biryani Bros", cuisines: ["Mughlai", "Biryani"], city: "Mumbai", area: "Andheri", rating: 4.1, cost_for_two: 600, veg_only: false, open_late: true, grades: [{ year: 2024, score: 58, grade: "C" }, { year: 2025, score: 61, grade: "C" }], tags: ["late-night", "budget"], delivery: { available: true, min_order: 100 } }
+{ _id: 7, name: "Pasta Piazza", cuisines: ["Italian", "Continental"], city: "Mumbai", area: "Bandra", rating: 4.7, cost_for_two: 2000, veg_only: false, open_late: false, grades: [{ year: 2024, score: 92, grade: "A" }, { year: 2025, score: 96, grade: "A" }], tags: ["romantic", "rooftop"], delivery: { available: false, min_order: 0 } }
+{ _id: 8, name: "Chaat Corner", cuisines: ["Street Food"], city: "Delhi", area: "Chandni Chowk", rating: 4.3, cost_for_two: 300, veg_only: true, grades: [{ year: 2024, score: 70, grade: "B" }, { year: 2025, score: 55, grade: "C" }], tags: ["budget"], delivery: { available: true, min_order: 100 } }
+{ _id: 9, name: "Tandoor Tales", cuisines: ["North Indian"], city: "Bengaluru", area: "Indiranagar", rating: "3.9", cost_for_two: 1100, veg_only: false, open_late: false, grades: [], tags: ["family"], delivery: { available: true, min_order: 400 } }
+{ _id: 10, name: "Sushi Sora", cuisines: ["Japanese"], city: "Mumbai", area: "Lower Parel", cost_for_two: 2500, veg_only: false, open_late: false, grades: [], tags: [], delivery: { available: false, min_order: 0 } }
+Tasks
+	Raise the minimum order to 150 for every delivering restaurant (delivery.available is true) whose minimum order is below 150.
+	Then show name and delivery.min_order of all delivering restaurants (no _id), sorted by delivery.min_order, then name.
+OUTPUT:
+[
+  {
+    "name": "Biryani Bros",
+    "delivery": {
+      "min_order": 150
+    }
+  },
+  {
+    "name": "Chaat Corner",
+    "delivery": {
+      "min_order": 150
+    }
+  },
+  {
+    "name": "Dosa Junction",
+    "delivery": {
+      "min_order": 150
+    }
+  },
+  {
+    "name": "Wok Express",
+    "delivery": {
+      "min_order": 200
+    }
+  },
+  {
+    "name": "Green Bowl",
+    "delivery": {
+      "min_order": 250
+    }
+  },
+  {
+    "name": "Spice Route",
+    "delivery": {
+      "min_order": 300
+    }
+  },
+  {
+    "name": "Tandoor Tales",
+    "delivery": {
+      "min_order": 400
+    }
+  }
+]
+
+=== [39] [Day 5] Customer revenue pipeline | pgh=mbz1zedp3ukz ===
+At ShopNest, an online store, orders live in orders (with embedded items, payment and tags; each item's amount is qty x price) and customer details in customers. Finance wants to see revenue from Delivered orders by customer.
+Sample collection: orders
+{ _id: 1, order_no: "ORD-301", customer_id: "C1", month: 1, status: "Delivered", payment: { mode: "UPI", paid: true }, items: [{ sku: "E-1", category: "Electronics", qty: 1, price: 15000, amount: 15000 }, { sku: "B-1", category: "Books", qty: 2, price: 300, amount: 600 }], tags: ["express"] }
+{ _id: 2, order_no: "ORD-302", customer_id: "C2", month: 1, status: "Delivered", payment: { mode: "Card", paid: true }, items: [{ sku: "H-1", category: "Home", qty: 3, price: 800, amount: 2400 }], tags: [], coupon: "SAVE10" }
+{ _id: 3, order_no: "ORD-303", customer_id: "C3", month: 2, status: "Cancelled", payment: { mode: "UPI", paid: false }, items: [{ sku: "E-2", category: "Electronics", qty: 2, price: 2500, amount: 5000 }], tags: ["express", "gift"] }
+{ _id: 4, order_no: "ORD-304", customer_id: "C1", month: 2, status: "Delivered", payment: { mode: "COD", paid: true }, items: [{ sku: "B-2", category: "Books", qty: 4, price: 250, amount: 1000 }, { sku: "H-2", category: "Home", qty: 1, price: 1200, amount: 1200 }], tags: ["gift"] }
+{ _id: 5, order_no: "ORD-305", customer_id: "C4", month: 3, status: "Shipped", payment: { mode: "Card", paid: true }, items: [{ sku: "E-1", category: "Electronics", qty: 1, price: 15000, amount: 15000 }], tags: ["express", "priority"] }
+{ _id: 6, order_no: "ORD-306", customer_id: "C5", month: 3, status: "Delivered", payment: { mode: "UPI", paid: true }, items: [{ sku: "E-3", category: "Electronics", qty: 1, price: 45000, amount: 45000 }, { sku: "B-1", category: "Books", qty: 1, price: 300, amount: 300 }], tags: ["priority", "express"], coupon: "NEW50" }
+{ _id: 7, order_no: "ORD-307", customer_id: "C3", month: 4, status: "Delivered", payment: { mode: "COD", paid: true }, items: [{ sku: "H-1", category: "Home", qty: 2, price: 800, amount: 1600 }, { sku: "H-3", category: "Home", qty: 1, price: 2200, amount: 2200 }], tags: [] }
+{ _id: 8, order_no: "ORD-308", customer_id: "C2", month: 4, status: "Returned", payment: { mode: "Card", paid: true }, items: [{ sku: "E-2", category: "Electronics", qty: 1, price: 2500, amount: 2500 }], tags: ["express"], coupon: "FEST20" }
+{ _id: 9, order_no: "ORD-309", customer_id: "C5", month: 5, status: "Delivered", payment: { mode: "UPI", paid: true }, items: [{ sku: "B-3", category: "Books", qty: 6, price: 450, amount: 2700 }], tags: ["gift"] }
+{ _id: 10, order_no: "ORD-310", customer_id: "C4", month: 5, status: "Delivered", payment: { mode: "UPI", paid: true }, items: [{ sku: "E-2", category: "Electronics", qty: 3, price: 2500, amount: 7500 }, { sku: "H-2", category: "Home", qty: 1, price: 1200, amount: 1200 }], tags: ["express"] }
+{ _id: 11, order_no: "ORD-311", customer_id: "C1", month: 6, status: "Placed", payment: { mode: "COD", paid: false }, items: [{ sku: "B-1", category: "Books", qty: 1, price: 300, amount: 300 }], tags: [] }
+{ _id: 12, order_no: "ORD-312", customer_id: "C3", month: 6, status: "Delivered", payment: { mode: "Card", paid: true }, items: [{ sku: "E-1", category: "Electronics", qty: 2, price: 15000, amount: 30000 }], tags: ["priority"], coupon: "SAVE10" }
+Sample collection: customers
+{ _id: "C1", name: "Riya Sharma", city: "Pune", tier: "Gold" }
+{ _id: "C2", name: "Aman Verma", city: "Mumbai", tier: "Silver" }
+{ _id: "C3", name: "Neha Joshi", city: "Delhi", tier: "Gold" }
+{ _id: "C4", name: "Karan Mehta", city: "Pune", tier: "Silver" }
+{ _id: "C5", name: "Sneha Patil", city: "Bengaluru", tier: "Platinum" }
+{ _id: "C6", name: "Vikas Rao", city: "Delhi", tier: "Silver" }
+Tasks
+	Count Delivered orders only. For each customer, find revenue (sum of item amounts) and items (sum of qty).
+	Keep only customers with revenue of 10000 or more and bring in their name from customers.
+	Output documents with exactly these fields in this order: name, revenue, items (no _id), sorted by revenue, highest first, then name.
+OUTPUT:
+[
+  {
+    "revenue": 48000,
+    "items": 8,
+    "name": "Sneha Patil"
+  },
+  {
+    "revenue": 33800,
+    "items": 5,
+    "name": "Neha Joshi"
+  },
+  {
+    "revenue": 17800,
+    "items": 8,
+    "name": "Riya Sharma"
+  }
+]
+
+=== [40] [Day 6] Gym streak report | pgh=bw285a4102mr ===
+A fitness app stores each member's check-ins per month of 2026 in monthly_checkins; a month with no visits has no row. The product team is reviewing months 3 to 8 (March to August) only.
+Sample table: members
+ member_id | member_name 
+-----------+-------------
+         1 | Ananya
+         2 | Bilal
+         3 | Charu
+         4 | Dev
+Sample table: monthly_checkins
+ member_id | month_no | visits 
+-----------+----------+--------
+         1 |        2 |     10
+         1 |        3 |     12
+         1 |        4 |     15
+         1 |        5 |      9
+         1 |        6 |     13
+         2 |        3 |     20
+         2 |        5 |     25
+         2 |        8 |     15
+         2 |        9 |     30
+         3 |        1 |      8
+         3 |        7 |     11
+         4 |       10 |      6
+The code in the editor was written by an AI assistant. It runs, but its result is wrong. Fix it so that it does the following:
+Tasks
+	Consider only rows with month_no 3 to 8.
+	For each row show member_name, month_no, visits, change_vs_prev (visits minus the same member's previous row in the range; NULL for the first row), running_visits (the member's total visits in the range up to and including this month) and pct_of_total (this month's visits as a % of the member's total visits in the range, rounded down to a whole number).
+	Sort by member_name, then month_no.
+OUTPUT:
++-------------+----------+--------+----------------+----------------+--------------+
+| member_name | month_no | visits | change_vs_prev | running_visits | pct_of_total |
++-------------+----------+--------+----------------+----------------+--------------+
+| Ananya      |        3 |     12 |                |             12 |           24 |
+| Ananya      |        4 |     15 |              3 |             27 |           30 |
+| Ananya      |        5 |      9 |             -6 |             36 |           18 |
+| Ananya      |        6 |     13 |              4 |             49 |           26 |
+| Bilal       |        3 |     20 |                |             20 |           33 |
+| Bilal       |        5 |     25 |              5 |             45 |           41 |
+| Bilal       |        8 |     15 |            -10 |             60 |           25 |
+| Charu       |        7 |     11 |                |             11 |          100 |
++-------------+----------+--------+----------------+----------------+--------------+
+
+=== [41] [Day 6] Pricier than average | pgh=5skv3k38zwm6 ===
+ZipRide, a cab app, stores its drivers and every ride in rides. The fare per km of a ride = fare / distance_km.
+Sample table: drivers
+ driver_id |  name  |  city  | joined_on  
+-----------+--------+--------+------------
+         1 | Manoj  | Delhi  | 2025-06-01
+         2 | Sunita | Delhi  | 2025-09-15
+         3 | Kabir  | Mumbai | 2025-03-10
+         4 | Lata   | Mumbai | 2026-01-05
+         5 | Yusuf  | Pune   | 2026-08-20
+Sample table: rides
+ ride_id | driver_id | rider_id | ride_date  |  city  | distance_km | fare |  status   | rating 
+---------+-----------+----------+------------+--------+-------------+------+-----------+--------
+       1 |         1 |       11 | 2026-10-01 | Delhi  |        12.5 |  310 | Completed |      5
+       2 |         1 |       12 | 2026-10-01 | Delhi  |         5.0 |  140 | Completed |      4
+       3 |         2 |       11 | 2026-10-02 | Delhi  |         8.0 |  220 | Cancelled |   NULL
+       4 |         2 |       13 | 2026-10-02 | Delhi  |        20.0 |  520 | Completed |      5
+       5 |         3 |       14 | 2026-10-03 | Mumbai |        15.0 |  450 | Completed |      3
+       6 |         3 |       15 | 2026-10-03 | Mumbai |         3.5 |  110 | Completed |      4
+       7 |         4 |       14 | 2026-10-04 | Mumbai |         9.0 |  260 | Completed |   NULL
+       8 |         1 |       11 | 2026-10-05 | Delhi  |         7.0 |  200 | Completed |      5
+       9 |         2 |       12 | 2026-10-06 | Delhi  |        11.0 |  300 | Cancelled |   NULL
+      10 |         4 |       16 | 2026-10-06 | Mumbai |        25.0 |  700 | Completed |      4
+      11 |         3 |       14 | 2026-10-07 | Mumbai |         6.0 |  180 | Completed |      5
+      12 |         1 |       13 | 2026-10-08 | Delhi  |        14.0 |  380 | Completed |      4
+      13 |         2 |       11 | 2026-10-08 | Delhi  |         4.0 |  120 | Completed |      2
+      14 |         4 |       14 | 2026-10-09 | Mumbai |        10.0 |  290 | Completed |      5
+      15 |         1 |       11 | 2026-10-09 | Delhi  |        16.0 |  450 | Completed |      5
+Tasks
+	Using completed rides only, return the driver's name and avg_fare_per_km (the average of fare per km over the driver's completed rides, 2 decimals) for drivers whose average is above the overall average (the average of fare per km over every completed ride). Compare the unrounded values.
+	Sort by avg_fare_per_km (highest first), then name.
+OUTPUT:
++-------+-----------------+
+| name  | avg_fare_per_km |
++-------+-----------------+
+| Kabir |           30.48 |
+| Lata  |           28.63 |
++-------+-----------------+
+
+=== [42] [Day 6] Duplicate emails | pgh=wgsqj61opr02 ===
+Nimbus Tech keeps its staff data in employees (each row has the person's manager_id) and departments. Login failures suggest some employees share an email address once spaces and letter case are ignored.
+Sample table: departments
+ dept_id |  dept_name  | location  
+---------+-------------+-----------
+       1 | Engineering | Bengaluru
+       2 | Data        | Gurugram
+       3 | Sales       | Mumbai
+       4 | HR          | Delhi
+       5 | Legal       | Delhi
+Sample table: employees
+ emp_id |     name     | dept_id | manager_id | salary | hire_date  |       email       |   city    
+--------+--------------+---------+------------+--------+------------+-------------------+-----------
+      1 | Asha Rao     |       1 |       NULL | 250000 | 2018-03-12 | asha@nimbus.in    | Bengaluru
+      2 | Vikram Shah  |       1 |          1 | 180000 | 2019-07-01 | vikram@nimbus.in  | Bengaluru
+      3 | Neha Joshi   |       1 |          2 | 120000 | 2021-01-15 | neha@nimbus.in    | Pune
+      4 | Rohan Das    |       1 |          2 | 120000 | 2022-06-20 | rohan@nimbus.in   | Bengaluru
+      5 | Priya Nair   |       2 |          1 | 200000 | 2019-02-11 | priya@nimbus.in   | Gurugram
+      6 | Arjun Mehta  |       2 |          5 | 150000 | 2020-09-01 | arjun@nimbus.in   | Delhi
+      7 | Kavya Menon  |       2 |          5 |  95000 | 2023-12-15 | KAVYA@nimbus.in   | Gurugram
+      8 | Sameer Khan  |       3 |          1 | 140000 | 2018-11-19 | sameer@nimbus.in  | Mumbai
+      9 | Isha Verma   |       3 |          8 |  70000 | 2021-08-23 | isha@nimbus.in    | Mumbai
+     10 | Rahul Iyer   |       3 |          8 |  70000 | 2024-01-08 | NULL              | Pune
+     11 | Meera Pillai |       4 |          1 |  90000 | 2020-05-14 | meera@nimbus.in   | Delhi
+     12 | Tanvi Kapoor |    NULL |         11 |  60000 | 2025-02-01 | tanvi@nimbus.in   | Delhi
+     13 | Karan Gill   |       2 |          6 | 160000 | 2025-06-16 |   Kavya@Nimbus.in | Gurugram
+     14 | Divya Sinha  |       1 |          2 | 185000 | 2023-10-02 | divya@nimbus.in   | Bengaluru
+Tasks
+	Find the employees whose email is shared? Compare clean emails (trimmed, lower case) and ignore missing emails.
+	This list goes to the whole team, so hide the emails. Show emp_id, name, masked_email and shared_by (how many employees have that clean email). masked_email is the first letter of the clean email, then *@, then the part after the @ (e.g. 'kavya@nimbus.in' becomes 'k*@nimbus.in').
+	Sort by the clean email, then emp_id.
+OUTPUT:
++--------+-------------+----------------+-----------+
+| emp_id | name        | masked_email   | shared_by |
++--------+-------------+----------------+-----------+
+|      7 | Kavya Menon | k***@nimbus.in |         2 |
+|     13 | Karan Gill  | k***@nimbus.in |         2 |
++--------+-------------+----------------+-----------+
+
+=== [43] [Day 6] Each customer's first order | pgh=mc2b4nnqswdq ===
+ShopKart, an online store, keeps customers, products, orders and order_items (one row per product in an order). The growth team studies how quickly new sign-ups convert.
+Sample table: customers
+ customer_id |  name  |   city    | signup_date | referred_by 
+-------------+--------+-----------+-------------+-------------
+           1 | Aditi  | Delhi     | 2026-01-05  |        NULL
+           2 | Bharat | Mumbai    | 2026-01-20  |           1
+           3 | Chitra | Pune      | 2026-02-02  |           1
+           4 | Deepak | Delhi     | 2026-02-14  |        NULL
+           5 | Esha   | Bengaluru | 2026-03-01  |           2
+           6 | Farhan | Mumbai    | 2026-03-10  |        NULL
+           7 | Gita   | Pune      | 2026-04-22  |           4
+           8 | Hari   | Delhi     | 2026-05-05  |        NULL
+Sample table: products
+ product_id |   product_name    |  category   | price 
+------------+-------------------+-------------+-------
+        101 | Wireless Mouse    | Electronics |   799
+        102 | USB-C Hub         | Electronics |  2499
+        103 | Notebook Pack     | Stationery  |   299
+        104 | Gel Pens          | Stationery  |   149
+        105 | Water Bottle      | Home        |   599
+        106 | Desk Lamp         | Home        |  1299
+        107 | Bluetooth Speaker | Electronics |  3499
+Sample table: orders
+ order_id | customer_id | order_date |  status   
+----------+-------------+------------+-----------
+     1001 |           1 | 2026-01-10 | Delivered
+     1002 |           2 | 2026-01-25 | Delivered
+     1003 |           1 | 2026-02-03 | Delivered
+     1004 |           3 | 2026-02-10 | Cancelled
+     1005 |           4 | 2026-02-15 | Delivered
+     1006 |           2 | 2026-03-05 | Delivered
+     1007 |           5 | 2026-03-08 | Delivered
+     1008 |           1 | 2026-03-20 | Returned
+     1009 |           6 | 2026-03-22 | Delivered
+     1010 |           3 | 2026-04-02 | Delivered
+     1011 |           2 | 2026-04-18 | Delivered
+     1012 |           4 | 2026-05-09 | Delivered
+     1013 |           1 | 2026-05-30 | Delivered
+     1014 |           5 | 2026-06-11 | Shipped
+Sample table: order_items
+ order_id | product_id | qty | unit_price 
+----------+------------+-----+------------
+     1001 |        101 |   2 |        799
+     1001 |        103 |   5 |        299
+     1002 |        102 |   1 |       2499
+     1003 |        104 |  10 |        149
+     1003 |        105 |   1 |        599
+     1004 |        106 |   1 |       1299
+     1005 |        101 |   1 |        749
+     1005 |        102 |   1 |       2399
+     1006 |        105 |   2 |        599
+     1007 |        103 |   3 |        299
+     1007 |        104 |   4 |        149
+     1007 |        106 |   1 |       1299
+     1008 |        102 |   1 |       2499
+     1009 |        101 |   1 |        799
+     1010 |        106 |   2 |       1199
+     1011 |        101 |   3 |        799
+     1011 |        105 |   1 |        599
+     1012 |        102 |   2 |       2499
+     1013 |        103 |   2 |        299
+     1013 |        106 |   1 |       1299
+     1014 |        105 |   4 |        549
+Tasks
+	For each customer who has ordered, find their first order of any status (earliest order_date; the lower order_id if two share that date).
+	Show name, signup_date, first_order_date, first_order_month (that date's month as 'Mon YYYY', e.g. 'Feb 2026') and first_order_value (qty * unit_price over its items).
+	Sort by first_order_date, then name.
+OUTPUT:
++--------+-------------+------------------+-------------------+-------------------+
+| name   | signup_date | first_order_date | first_order_month | first_order_value |
++--------+-------------+------------------+-------------------+-------------------+
+| Aditi  | 2026-01-05  | 2026-01-10       | Jan 2026          |              3093 |
+| Bharat | 2026-01-20  | 2026-01-25       | Jan 2026          |              2499 |
+| Chitra | 2026-02-02  | 2026-02-10       | Feb 2026          |              1299 |
+| Deepak | 2026-02-14  | 2026-02-15       | Feb 2026          |              3148 |
+| Esha   | 2026-03-01  | 2026-03-08       | Mar 2026          |              2792 |
+| Farhan | 2026-03-10  | 2026-03-22       | Mar 2026          |               799 |
++--------+-------------+------------------+-------------------+-------------------+
+
+=== [44] [Day 6] Each driver's best day | pgh=wf2mmjttm01g ===
+ZipRide, a cab app, stores drivers and every ride in rides. The driver-success team is studying earnings. A driver's daily earnings are the total fare of their completed rides on one day.
+Sample table: drivers
+ driver_id |  name  |  city  | joined_on  
+-----------+--------+--------+------------
+         1 | Manoj  | Delhi  | 2025-06-01
+         2 | Sunita | Delhi  | 2025-09-15
+         3 | Kabir  | Mumbai | 2025-03-10
+         4 | Lata   | Mumbai | 2026-01-05
+         5 | Yusuf  | Pune   | 2026-08-20
+Sample table: rides
+ ride_id | driver_id | rider_id | ride_date  |  city  | distance_km | fare |  status   | rating 
+---------+-----------+----------+------------+--------+-------------+------+-----------+--------
+       1 |         1 |       11 | 2026-10-01 | Delhi  |        12.5 |  310 | Completed |      5
+       2 |         1 |       12 | 2026-10-01 | Delhi  |         5.0 |  140 | Completed |      4
+       3 |         2 |       11 | 2026-10-02 | Delhi  |         8.0 |  220 | Cancelled |   NULL
+       4 |         2 |       13 | 2026-10-02 | Delhi  |        20.0 |  520 | Completed |      5
+       5 |         3 |       14 | 2026-10-03 | Mumbai |        15.0 |  450 | Completed |      3
+       6 |         3 |       15 | 2026-10-03 | Mumbai |         3.5 |  110 | Completed |      4
+       7 |         4 |       14 | 2026-10-04 | Mumbai |         9.0 |  260 | Completed |   NULL
+       8 |         1 |       11 | 2026-10-05 | Delhi  |         7.0 |  200 | Completed |      5
+       9 |         2 |       12 | 2026-10-06 | Delhi  |        11.0 |  300 | Cancelled |   NULL
+      10 |         4 |       16 | 2026-10-06 | Mumbai |        25.0 |  700 | Completed |      4
+      11 |         3 |       14 | 2026-10-07 | Mumbai |         6.0 |  180 | Completed |      5
+      12 |         1 |       13 | 2026-10-08 | Delhi  |        14.0 |  380 | Completed |      4
+      13 |         2 |       11 | 2026-10-08 | Delhi  |         4.0 |  120 | Completed |      2
+      14 |         4 |       14 | 2026-10-09 | Mumbai |        10.0 |  290 | Completed |      5
+      15 |         1 |       11 | 2026-10-09 | Delhi  |        16.0 |  450 | Completed |      5
+Tasks
+	Find each driver's best day, counting only completed rides? A day's earnings is the total fare of that driver's completed rides that day.
+	Show name, ride_date and day_earnings, including every day in a tie.
+	Sort by name, then ride_date.
+OUTPUT:
++--------+------------+--------------+
+| name   | ride_date  | day_earnings |
++--------+------------+--------------+
+| Kabir  | 2026-10-03 |          560 |
+| Lata   | 2026-10-06 |          700 |
+| Manoj  | 2026-10-01 |          450 |
+| Manoj  | 2026-10-09 |          450 |
+| Sunita | 2026-10-02 |          520 |
++--------+------------+--------------+
+
+=== [45] [Day 6] Critics' picks | pgh=c3dphc7k0zhe ===
+CineVerse stores its catalogue in the movies collection.
+Sample collection: movies
+{ _id: 1, title: "Kalki Rising", year: 2024, genres: ["Sci-Fi", "Action"], languages: ["Telugu", "Hindi"], rating: 7.8, votes: 120000, runtime: 181, cast: [{ name: "Arun Varma", role: "Lead" }, { name: "Meena Rao", role: "Lead" }, { name: "Kiran Dev", role: "Villain" }], awards: { wins: 3, nominations: 9 }, box_office: 1100, status: "released", streaming: ["Prime"] }
+{ _id: 2, title: "Monsoon Letters", year: 2019, genres: ["Drama", "Romance"], languages: ["Hindi"], rating: 8.1, votes: 45000, runtime: 128, cast: [{ name: "Meena Rao", role: "Lead" }, { name: "Sahil Kapoor", role: "Lead" }], awards: { wins: 5, nominations: 12 }, box_office: 85, status: "released", streaming: ["Netflix"] }
+{ _id: 3, title: "Byte Club", year: 2022, genres: ["Thriller", "Drama"], languages: ["English", "Hindi"], rating: 7.2, votes: 30000, runtime: 112, cast: [{ name: "Sahil Kapoor", role: "Lead" }, { name: "Tara Sen", role: "Support" }], awards: { wins: 0, nominations: 2 }, box_office: 40, status: "released", streaming: ["Netflix", "Prime"] }
+{ _id: 4, title: "Laugh Track", year: 2021, genres: ["Comedy"], languages: ["Hindi"], rating: 6.4, votes: 22000, runtime: 98, cast: [{ name: "Ravi Shetty", role: "Lead" }, { name: "Tara Sen", role: "Lead" }], awards: { wins: 0, nominations: 0 }, box_office: 60, status: "released", streaming: ["Hotstar"] }
+{ _id: 5, title: "Deep Orbit", year: 2025, genres: ["Sci-Fi", "Thriller"], languages: ["English"], rating: 8.4, votes: 90000, runtime: 142, cast: [{ name: "Nia Thomas", role: "Lead" }, { name: "Arun Varma", role: "Support" }], awards: { wins: 2, nominations: 7 }, box_office: 300, status: "released", streaming: ["Netflix"] }
+{ _id: 6, title: "Village Cricket", year: 2018, genres: ["Sports", "Drama"], languages: ["Hindi", "Marathi"], rating: 7.9, votes: 60000, runtime: 150, cast: [{ name: "Ravi Shetty", role: "Lead" }, { name: "Kiran Dev", role: "Support" }], awards: { wins: 4, nominations: 6 }, box_office: 210, status: "released", streaming: ["Prime"] }
+{ _id: 7, title: "Ghost Signal", year: 2023, genres: ["Horror"], languages: ["Tamil"], rating: 5.9, votes: 15000, runtime: 105, cast: [{ name: "Nia Thomas", role: "Lead" }], awards: { wins: 0, nominations: 1 }, status: "released", streaming: ["Hotstar"] }
+{ _id: 8, title: "Code Red Kitchen", year: 2020, genres: ["Comedy", "Drama"], languages: ["Malayalam"], rating: 8.0, votes: 38000, runtime: 118, cast: [{ name: "Ravi Shetty", role: "Lead" }, { name: "Meena Rao", role: "Support" }], awards: { wins: 1, nominations: 3 }, box_office: 35, status: "released", streaming: [] }
+{ _id: 9, title: "Iron Monsoon", year: 2026, genres: ["Action"], languages: ["Telugu"], votes: 0, runtime: 165, cast: [{ name: "Arun Varma", role: "Lead" }, { name: "Kiran Dev", role: "Villain" }], awards: { wins: 0, nominations: 0 }, status: "upcoming", streaming: [] }
+{ _id: 10, title: "Paper Planes", year: 2017, genres: ["Drama", "Family"], languages: ["Hindi", "English"], rating: 8.6, votes: 70000, runtime: 128, cast: [{ name: "Tara Sen", role: "Lead" }, { name: "Sahil Kapoor", role: "Support" }], awards: { wins: 6, nominations: 10 }, box_office: 120, status: "released", streaming: ["Netflix", "Prime"] }
+{ _id: 11, title: "Night Shift", year: 2024, genres: ["Thriller"], languages: ["Hindi"], rating: 6.9, votes: 18000, runtime: 124, cast: [{ name: "Kiran Dev", role: "Lead" }, { name: "Nia Thomas", role: "Support" }], awards: { wins: 0, nominations: 1 }, box_office: 25, status: "released", streaming: ["Prime"] }
+{ _id: 12, title: "Star Kids", year: 2023, genres: ["Family", "Comedy"], languages: ["English"], rating: 7.5, votes: 26000, runtime: 101, cast: [{ name: "Ravi Shetty", role: "Lead" }, { name: "Tara Sen", role: "Support" }], awards: { wins: 1, nominations: 2 }, box_office: 55, status: "released", streaming: ["Netflix", "Hotstar"] }
+Tasks
+	Find released movies rated 8 or more, or with at least 4 award wins.
+	Show title, rating and awards.wins (it prints as awards: { wins: &hellip; }), no _id.
+	Sort by awards.wins (highest first), then title.
+OUTPUT:
+[
+  {
+    "title": "Paper Planes",
+    "rating": 8.6,
+    "awards": {
+      "wins": 6
+    }
+  },
+  {
+    "title": "Monsoon Letters",
+    "rating": 8.1,
+    "awards": {
+      "wins": 5
+    }
+  },
+  {
+    "title": "Village Cricket",
+    "rating": 7.9,
+    "awards": {
+      "wins": 4
+    }
+  },
+  {
+    "title": "Deep Orbit",
+    "rating": 8.4,
+    "awards": {
+      "wins": 2
+    }
+  },
+  {
+    "title": "Code Red Kitchen",
+    "rating": 8,
+    "awards": {
+      "wins": 1
+    }
+  }
+]
+
+=== [46] [Day 6] Hindi dramas | pgh=o5mhrpnrqs6p ===
+CineVerse, a streaming catalogue, keeps its movies in the movies collection. The Hindi content team is planning a drama week.
+Sample collection: movies
+{ _id: 1, title: "Kalki Rising", year: 2024, genres: ["Sci-Fi", "Action"], languages: ["Telugu", "Hindi"], rating: 7.8, votes: 120000, runtime: 181, cast: [{ name: "Arun Varma", role: "Lead" }, { name: "Meena Rao", role: "Lead" }, { name: "Kiran Dev", role: "Villain" }], awards: { wins: 3, nominations: 9 }, box_office: 1100, status: "released", streaming: ["Prime"] }
+{ _id: 2, title: "Monsoon Letters", year: 2019, genres: ["Drama", "Romance"], languages: ["Hindi"], rating: 8.1, votes: 45000, runtime: 128, cast: [{ name: "Meena Rao", role: "Lead" }, { name: "Sahil Kapoor", role: "Lead" }], awards: { wins: 5, nominations: 12 }, box_office: 85, status: "released", streaming: ["Netflix"] }
+{ _id: 3, title: "Byte Club", year: 2022, genres: ["Thriller", "Drama"], languages: ["English", "Hindi"], rating: 7.2, votes: 30000, runtime: 112, cast: [{ name: "Sahil Kapoor", role: "Lead" }, { name: "Tara Sen", role: "Support" }], awards: { wins: 0, nominations: 2 }, box_office: 40, status: "released", streaming: ["Netflix", "Prime"] }
+{ _id: 4, title: "Laugh Track", year: 2021, genres: ["Comedy"], languages: ["Hindi"], rating: 6.4, votes: 22000, runtime: 98, cast: [{ name: "Ravi Shetty", role: "Lead" }, { name: "Tara Sen", role: "Lead" }], awards: { wins: 0, nominations: 0 }, box_office: 60, status: "released", streaming: ["Hotstar"] }
+{ _id: 5, title: "Deep Orbit", year: 2025, genres: ["Sci-Fi", "Thriller"], languages: ["English"], rating: 8.4, votes: 90000, runtime: 142, cast: [{ name: "Nia Thomas", role: "Lead" }, { name: "Arun Varma", role: "Support" }], awards: { wins: 2, nominations: 7 }, box_office: 300, status: "released", streaming: ["Netflix"] }
+{ _id: 6, title: "Village Cricket", year: 2018, genres: ["Sports", "Drama"], languages: ["Hindi", "Marathi"], rating: 7.9, votes: 60000, runtime: 150, cast: [{ name: "Ravi Shetty", role: "Lead" }, { name: "Kiran Dev", role: "Support" }], awards: { wins: 4, nominations: 6 }, box_office: 210, status: "released", streaming: ["Prime"] }
+{ _id: 7, title: "Ghost Signal", year: 2023, genres: ["Horror"], languages: ["Tamil"], rating: 5.9, votes: 15000, runtime: 105, cast: [{ name: "Nia Thomas", role: "Lead" }], awards: { wins: 0, nominations: 1 }, status: "released", streaming: ["Hotstar"] }
+{ _id: 8, title: "Code Red Kitchen", year: 2020, genres: ["Comedy", "Drama"], languages: ["Malayalam"], rating: 8.0, votes: 38000, runtime: 118, cast: [{ name: "Ravi Shetty", role: "Lead" }, { name: "Meena Rao", role: "Support" }], awards: { wins: 1, nominations: 3 }, box_office: 35, status: "released", streaming: [] }
+{ _id: 9, title: "Iron Monsoon", year: 2026, genres: ["Action"], languages: ["Telugu"], votes: 0, runtime: 165, cast: [{ name: "Arun Varma", role: "Lead" }, { name: "Kiran Dev", role: "Villain" }], awards: { wins: 0, nominations: 0 }, status: "upcoming", streaming: [] }
+{ _id: 10, title: "Paper Planes", year: 2017, genres: ["Drama", "Family"], languages: ["Hindi", "English"], rating: 8.6, votes: 70000, runtime: 128, cast: [{ name: "Tara Sen", role: "Lead" }, { name: "Sahil Kapoor", role: "Support" }], awards: { wins: 6, nominations: 10 }, box_office: 120, status: "released", streaming: ["Netflix", "Prime"] }
+{ _id: 11, title: "Night Shift", year: 2024, genres: ["Thriller"], languages: ["Hindi"], rating: 6.9, votes: 18000, runtime: 124, cast: [{ name: "Kiran Dev", role: "Lead" }, { name: "Nia Thomas", role: "Support" }], awards: { wins: 0, nominations: 1 }, box_office: 25, status: "released", streaming: ["Prime"] }
+{ _id: 12, title: "Star Kids", year: 2023, genres: ["Family", "Comedy"], languages: ["English"], rating: 7.5, votes: 26000, runtime: 101, cast: [{ name: "Ravi Shetty", role: "Lead" }, { name: "Tara Sen", role: "Support" }], awards: { wins: 1, nominations: 2 }, box_office: 55, status: "released", streaming: ["Netflix", "Hotstar"] }
+Tasks
+	Find the movies whose languages include "Hindi" and whose genres include "Drama".
+	Show title, genres and languages (no _id), sorted by year, oldest first, then title.
+OUTPUT:
+[
+  {
+    "title": "Paper Planes",
+    "genres": [
+      "Drama",
+      "Family"
+    ],
+    "languages": [
+      "Hindi",
+      "English"
+    ]
+  },
+  {
+    "title": "Village Cricket",
+    "genres": [
+      "Sports",
+      "Drama"
+    ],
+    "languages": [
+      "Hindi",
+      "Marathi"
+    ]
+  },
+  {
+    "title": "Monsoon Letters",
+    "genres": [
+      "Drama",
+      "Romance"
+    ],
+    "languages": [
+      "Hindi"
+    ]
+  },
+  {
+    "title": "Byte Club",
+    "genres": [
+      "Thriller",
+      "Drama"
+    ],
+    "languages": [
+      "English",
+      "Hindi"
+    ]
+  }
+]
+
+=== [47] [Day 6] Languages on offer | pgh=v61lscpz9vvk ===
+CineVerse, a streaming catalogue, keeps its movies in the movies collection. The app's language filter is being redesigned.
+Sample collection: movies
+{ _id: 1, title: "Kalki Rising", year: 2024, genres: ["Sci-Fi", "Action"], languages: ["Telugu", "Hindi"], rating: 7.8, votes: 120000, runtime: 181, cast: [{ name: "Arun Varma", role: "Lead" }, { name: "Meena Rao", role: "Lead" }, { name: "Kiran Dev", role: "Villain" }], awards: { wins: 3, nominations: 9 }, box_office: 1100, status: "released", streaming: ["Prime"] }
+{ _id: 2, title: "Monsoon Letters", year: 2019, genres: ["Drama", "Romance"], languages: ["Hindi"], rating: 8.1, votes: 45000, runtime: 128, cast: [{ name: "Meena Rao", role: "Lead" }, { name: "Sahil Kapoor", role: "Lead" }], awards: { wins: 5, nominations: 12 }, box_office: 85, status: "released", streaming: ["Netflix"] }
+{ _id: 3, title: "Byte Club", year: 2022, genres: ["Thriller", "Drama"], languages: ["English", "Hindi"], rating: 7.2, votes: 30000, runtime: 112, cast: [{ name: "Sahil Kapoor", role: "Lead" }, { name: "Tara Sen", role: "Support" }], awards: { wins: 0, nominations: 2 }, box_office: 40, status: "released", streaming: ["Netflix", "Prime"] }
+{ _id: 4, title: "Laugh Track", year: 2021, genres: ["Comedy"], languages: ["Hindi"], rating: 6.4, votes: 22000, runtime: 98, cast: [{ name: "Ravi Shetty", role: "Lead" }, { name: "Tara Sen", role: "Lead" }], awards: { wins: 0, nominations: 0 }, box_office: 60, status: "released", streaming: ["Hotstar"] }
+{ _id: 5, title: "Deep Orbit", year: 2025, genres: ["Sci-Fi", "Thriller"], languages: ["English"], rating: 8.4, votes: 90000, runtime: 142, cast: [{ name: "Nia Thomas", role: "Lead" }, { name: "Arun Varma", role: "Support" }], awards: { wins: 2, nominations: 7 }, box_office: 300, status: "released", streaming: ["Netflix"] }
+{ _id: 6, title: "Village Cricket", year: 2018, genres: ["Sports", "Drama"], languages: ["Hindi", "Marathi"], rating: 7.9, votes: 60000, runtime: 150, cast: [{ name: "Ravi Shetty", role: "Lead" }, { name: "Kiran Dev", role: "Support" }], awards: { wins: 4, nominations: 6 }, box_office: 210, status: "released", streaming: ["Prime"] }
+{ _id: 7, title: "Ghost Signal", year: 2023, genres: ["Horror"], languages: ["Tamil"], rating: 5.9, votes: 15000, runtime: 105, cast: [{ name: "Nia Thomas", role: "Lead" }], awards: { wins: 0, nominations: 1 }, status: "released", streaming: ["Hotstar"] }
+{ _id: 8, title: "Code Red Kitchen", year: 2020, genres: ["Comedy", "Drama"], languages: ["Malayalam"], rating: 8.0, votes: 38000, runtime: 118, cast: [{ name: "Ravi Shetty", role: "Lead" }, { name: "Meena Rao", role: "Support" }], awards: { wins: 1, nominations: 3 }, box_office: 35, status: "released", streaming: [] }
+{ _id: 9, title: "Iron Monsoon", year: 2026, genres: ["Action"], languages: ["Telugu"], votes: 0, runtime: 165, cast: [{ name: "Arun Varma", role: "Lead" }, { name: "Kiran Dev", role: "Villain" }], awards: { wins: 0, nominations: 0 }, status: "upcoming", streaming: [] }
+{ _id: 10, title: "Paper Planes", year: 2017, genres: ["Drama", "Family"], languages: ["Hindi", "English"], rating: 8.6, votes: 70000, runtime: 128, cast: [{ name: "Tara Sen", role: "Lead" }, { name: "Sahil Kapoor", role: "Support" }], awards: { wins: 6, nominations: 10 }, box_office: 120, status: "released", streaming: ["Netflix", "Prime"] }
+{ _id: 11, title: "Night Shift", year: 2024, genres: ["Thriller"], languages: ["Hindi"], rating: 6.9, votes: 18000, runtime: 124, cast: [{ name: "Kiran Dev", role: "Lead" }, { name: "Nia Thomas", role: "Support" }], awards: { wins: 0, nominations: 1 }, box_office: 25, status: "released", streaming: ["Prime"] }
+{ _id: 12, title: "Star Kids", year: 2023, genres: ["Family", "Comedy"], languages: ["English"], rating: 7.5, votes: 26000, runtime: 101, cast: [{ name: "Ravi Shetty", role: "Lead" }, { name: "Tara Sen", role: "Support" }], awards: { wins: 1, nominations: 2 }, box_office: 55, status: "released", streaming: ["Netflix", "Hotstar"] }
+Tasks
+	How many released movies are there per language?
+	Output _id (language) and movies, sorted by movies, highest first, then _id.
+OUTPUT:
+[
+  {
+    "_id": "Hindi",
+    "movies": 7
+  },
+  {
+    "_id": "English",
+    "movies": 4
+  },
+  {
+    "_id": "Malayalam",
+    "movies": 1
+  },
+  {
+    "_id": "Marathi",
+    "movies": 1
+  },
+  {
+    "_id": "Tamil",
+    "movies": 1
+  },
+  {
+    "_id": "Telugu",
+    "movies": 1
+  }
+]
+
+=== [48] [Day 7] Hostel complaint board | pgh=ejmg7qp87t8z ===
+A co-living company keeps hostel_blocks, rooms and maintenance complaints. The facilities head wants a 2026 complaint board that lists every block, including blocks with no complaints this year.
+Sample table: hostel_blocks
+ block_id | block_name 
+----------+------------
+        1 | Aravalli
+        2 | Nilgiri
+        3 | Shivalik
+        4 | Vindhya
+        5 | Satpura
+Sample table: rooms
+ room_id | block_id 
+---------+----------
+     101 |        1
+     102 |        1
+     103 |        1
+     201 |        2
+     202 |        2
+     301 |        3
+     302 |        3
+     401 |        4
+     501 |        5
+     502 |        5
+Sample table: complaints
+ complaint_id | room_id |  category  | status | raised_on  
+--------------+---------+------------+--------+------------
+            1 |     101 | Plumbing   | Open   | 2026-02-10
+            2 |     101 | Electrical | Closed | 2026-03-01
+            3 |     102 | WiFi       | Open   | 2026-05-12
+            4 |     103 | Plumbing   | Closed | 2025-12-20
+            5 |     201 | WiFi       | Open   | 2026-07-07
+            6 |     201 | WiFi       | Open   | 2025-11-11
+            7 |     202 | Cleaning   | Closed | 2026-08-08
+            8 |     301 | Electrical | Open   | 2025-10-01
+            9 |     401 | Plumbing   | Open   | 2026-01-15
+           10 |     401 | WiFi       | Open   | 2026-04-04
+The code in the editor was written by an AI assistant. It runs, but its result is wrong. Fix it so that it does the following:
+Tasks
+	Only complaints raised in 2026 count. Complaints from 2025 are ignored, but their blocks must still appear.
+	For each block show block_name, total_rooms (unique rooms), complaints_2026, open_2026 (2026 complaints with status 'Open') and board_status: 'Critical' for 2 or more open, 'Watch' for 1, 'Clear' for 0.
+	Leave out blocks with fewer than 2 rooms.
+	Sort by open_2026 (highest first), then complaints_2026 (highest first), then block_name (A to Z).
+OUTPUT:
++------------+-------------+-----------------+-----------+--------------+
+| block_name | total_rooms | complaints_2026 | open_2026 | board_status |
++------------+-------------+-----------------+-----------+--------------+
+| Aravalli   |           3 |               3 |         2 | Critical     |
+| Nilgiri    |           2 |               2 |         1 | Watch        |
+| Satpura    |           2 |               0 |         0 | Clear        |
+| Shivalik   |           2 |               0 |         0 | Clear        |
++------------+-------------+-----------------+-----------+--------------+
+
+=== [49] [Day 7] Remove duplicate employee records | pgh=8zxq44bjz2l4 ===
+Nimbus Tech keeps its staff data in employees (each row has the person's manager_id) and departments. Some employees were entered twice under the same email (once spaces and letter case are ignored).
+Sample table: departments
+ dept_id |  dept_name  | location  
+---------+-------------+-----------
+       1 | Engineering | Bengaluru
+       2 | Data        | Gurugram
+       3 | Sales       | Mumbai
+       4 | HR          | Delhi
+       5 | Legal       | Delhi
+Sample table: employees
+ emp_id |     name     | dept_id | manager_id | salary | hire_date  |       email       |   city    
+--------+--------------+---------+------------+--------+------------+-------------------+-----------
+      1 | Asha Rao     |       1 |       NULL | 250000 | 2018-03-12 | asha@nimbus.in    | Bengaluru
+      2 | Vikram Shah  |       1 |          1 | 180000 | 2019-07-01 | vikram@nimbus.in  | Bengaluru
+      3 | Neha Joshi   |       1 |          2 | 120000 | 2021-01-15 | neha@nimbus.in    | Pune
+      4 | Rohan Das    |       1 |          2 | 120000 | 2022-06-20 | rohan@nimbus.in   | Bengaluru
+      5 | Priya Nair   |       2 |          1 | 200000 | 2019-02-11 | priya@nimbus.in   | Gurugram
+      6 | Arjun Mehta  |       2 |          5 | 150000 | 2020-09-01 | arjun@nimbus.in   | Delhi
+      7 | Kavya Menon  |       2 |          5 |  95000 | 2023-12-15 | KAVYA@nimbus.in   | Gurugram
+      8 | Sameer Khan  |       3 |          1 | 140000 | 2018-11-19 | sameer@nimbus.in  | Mumbai
+      9 | Isha Verma   |       3 |          8 |  70000 | 2021-08-23 | isha@nimbus.in    | Mumbai
+     10 | Rahul Iyer   |       3 |          8 |  70000 | 2024-01-08 | NULL              | Pune
+     11 | Meera Pillai |       4 |          1 |  90000 | 2020-05-14 | meera@nimbus.in   | Delhi
+     12 | Tanvi Kapoor |    NULL |         11 |  60000 | 2025-02-01 | tanvi@nimbus.in   | Delhi
+     13 | Karan Gill   |       2 |          6 | 160000 | 2025-06-16 |   Kavya@Nimbus.in | Gurugram
+     14 | Divya Sinha  |       1 |          2 | 185000 | 2023-10-02 | divya@nimbus.in   | Bengaluru
+Tasks
+	Delete the duplicates, keeping only the row with the lowest emp_id for each clean email.
+	Rows with no email are not duplicates.
+	Then show emp_id, name and email of the remaining employees in department 2, sorted by emp_id.
+OUTPUT:
+DELETE 1
++--------+-------------+-----------------+
+| emp_id | name        | email           |
++--------+-------------+-----------------+
+|      5 | Priya Nair  | priya@nimbus.in |
+|      6 | Arjun Mehta | arjun@nimbus.in |
+|      7 | Kavya Menon | KAVYA@nimbus.in |
++--------+-------------+-----------------+
+
+=== [50] [Day 7] First login and week one | pgh=utib8vkt43xm ===
+StreakUp, a habit-tracking app, stores users and every login in logins (login_date, login_time); a user can log in several times a day. The onboarding team studies each user's first week: the joining day plus the next 6 days.
+Sample table: users
+ user_id | username | country | joined_on  
+---------+----------+---------+------------
+       1 | riya     | IN      | 2026-11-01
+       2 | sam      | US      | 2026-11-01
+       3 | lee      | SG      | 2026-11-02
+       4 | omar     | AE      | 2026-11-03
+       5 | nina     | IN      | 2026-11-05
+Sample table: logins
+ user_id | login_date | login_time 
+---------+------------+------------
+       1 | 2026-11-01 | 09:00:00
+       1 | 2026-11-01 | 21:00:00
+       1 | 2026-11-02 | 08:00:00
+       1 | 2026-11-03 | 10:00:00
+       1 | 2026-11-05 | 09:30:00
+       1 | 2026-11-06 | 11:00:00
+       1 | 2026-11-07 | 07:45:00
+       1 | 2026-11-08 | 22:10:00
+       2 | 2026-11-01 | 12:00:00
+       2 | 2026-11-03 | 13:00:00
+       2 | 2026-11-04 | 13:30:00
+       2 | 2026-11-05 | 14:00:00
+       2 | 2026-11-06 | 09:00:00
+       3 | 2026-11-02 | 18:00:00
+       3 | 2026-11-09 | 18:30:00
+       4 | 2026-11-03 | 08:00:00
+       4 | 2026-11-04 | 08:05:00
+       4 | 2026-11-04 | 20:00:00
+       4 | 2026-11-10 | 08:00:00
+Tasks
+	For every user, show username, first_login (the date of their first login; NULL if they never logged in) and active_days_week1 (distinct login days in their first week, 0 if none).
+	Sort by username.
+OUTPUT:
++----------+-------------+-------------------+
+| username | first_login | active_days_week1 |
++----------+-------------+-------------------+
+| lee      | 2026-11-02  |                 1 |
+| nina     |             |                 0 |
+| omar     | 2026-11-03  |                 2 |
+| riya     | 2026-11-01  |                 6 |
+| sam      | 2026-11-01  |                 5 |
++----------+-------------+-------------------+
+
+=== [51] [Day 7] Headcount growth by year | pgh=c7w3yxvigmkx ===
+Nimbus Tech keeps its staff data in employees (each row has the person's manager_id) and departments. Leadership wants to see how the company grew.
+Sample table: departments
+ dept_id |  dept_name  | location  
+---------+-------------+-----------
+       1 | Engineering | Bengaluru
+       2 | Data        | Gurugram
+       3 | Sales       | Mumbai
+       4 | HR          | Delhi
+       5 | Legal       | Delhi
+Sample table: employees
+ emp_id |     name     | dept_id | manager_id | salary | hire_date  |       email       |   city    
+--------+--------------+---------+------------+--------+------------+-------------------+-----------
+      1 | Asha Rao     |       1 |       NULL | 250000 | 2018-03-12 | asha@nimbus.in    | Bengaluru
+      2 | Vikram Shah  |       1 |          1 | 180000 | 2019-07-01 | vikram@nimbus.in  | Bengaluru
+      3 | Neha Joshi   |       1 |          2 | 120000 | 2021-01-15 | neha@nimbus.in    | Pune
+      4 | Rohan Das    |       1 |          2 | 120000 | 2022-06-20 | rohan@nimbus.in   | Bengaluru
+      5 | Priya Nair   |       2 |          1 | 200000 | 2019-02-11 | priya@nimbus.in   | Gurugram
+      6 | Arjun Mehta  |       2 |          5 | 150000 | 2020-09-01 | arjun@nimbus.in   | Delhi
+      7 | Kavya Menon  |       2 |          5 |  95000 | 2023-12-15 | KAVYA@nimbus.in   | Gurugram
+      8 | Sameer Khan  |       3 |          1 | 140000 | 2018-11-19 | sameer@nimbus.in  | Mumbai
+      9 | Isha Verma   |       3 |          8 |  70000 | 2021-08-23 | isha@nimbus.in    | Mumbai
+     10 | Rahul Iyer   |       3 |          8 |  70000 | 2024-01-08 | NULL              | Pune
+     11 | Meera Pillai |       4 |          1 |  90000 | 2020-05-14 | meera@nimbus.in   | Delhi
+     12 | Tanvi Kapoor |    NULL |         11 |  60000 | 2025-02-01 | tanvi@nimbus.in   | Delhi
+     13 | Karan Gill   |       2 |          6 | 160000 | 2025-06-16 |   Kavya@Nimbus.in | Gurugram
+     14 | Divya Sinha  |       1 |          2 | 185000 | 2023-10-02 | divya@nimbus.in   | Bengaluru
+Tasks
+	Show hire_year, hires (people hired that year) and total_headcount (everyone hired up to and including that year).
+	Sort by hire_year.
+OUTPUT:
++-----------+-------+-----------------+
+| hire_year | hires | total_headcount |
++-----------+-------+-----------------+
+|      2018 |     2 |               2 |
+|      2019 |     2 |               4 |
+|      2020 |     2 |               6 |
+|      2021 |     2 |               8 |
+|      2022 |     1 |               9 |
+|      2023 |     2 |              11 |
+|      2024 |     1 |              12 |
+|      2025 |     2 |              14 |
++-----------+-------+-----------------+
+
+=== [52] [Day 7] Comebacks after a break | pgh=2fh0lu1gecnb ===
+StreakUp, a habit-tracking app, stores users and every login in logins (login_date, login_time); a user can log in several times a day. The re-engagement team studies users who drift away and come back.
+Sample table: users
+ user_id | username | country | joined_on  
+---------+----------+---------+------------
+       1 | riya     | IN      | 2026-11-01
+       2 | sam      | US      | 2026-11-01
+       3 | lee      | SG      | 2026-11-02
+       4 | omar     | AE      | 2026-11-03
+       5 | nina     | IN      | 2026-11-05
+Sample table: logins
+ user_id | login_date | login_time 
+---------+------------+------------
+       1 | 2026-11-01 | 09:00:00
+       1 | 2026-11-01 | 21:00:00
+       1 | 2026-11-02 | 08:00:00
+       1 | 2026-11-03 | 10:00:00
+       1 | 2026-11-05 | 09:30:00
+       1 | 2026-11-06 | 11:00:00
+       1 | 2026-11-07 | 07:45:00
+       1 | 2026-11-08 | 22:10:00
+       2 | 2026-11-01 | 12:00:00
+       2 | 2026-11-03 | 13:00:00
+       2 | 2026-11-04 | 13:30:00
+       2 | 2026-11-05 | 14:00:00
+       2 | 2026-11-06 | 09:00:00
+       3 | 2026-11-02 | 18:00:00
+       3 | 2026-11-09 | 18:30:00
+       4 | 2026-11-03 | 08:00:00
+       4 | 2026-11-04 | 08:05:00
+       4 | 2026-11-04 | 20:00:00
+       4 | 2026-11-10 | 08:00:00
+Tasks
+	Count each calendar day with a login once per user. A comeback is a day a user logged in at least 3 days after their previous login day.
+	Show username, previous_login (their previous login day) and came_back_on (the date they returned) for every comeback.
+	Sort by username, then came_back_on.
+OUTPUT:
++----------+----------------+--------------+
+| username | previous_login | came_back_on |
++----------+----------------+--------------+
+| lee      | 2026-11-02     | 2026-11-09   |
+| omar     | 2026-11-04     | 2026-11-10   |
++----------+----------------+--------------+
+
+=== [53] [Day 7] Meena Rao in a lead role | pgh=11wd64knuftm ===
+CineVerse stores its catalogue in the movies collection.
+Sample collection: movies
+{ _id: 1, title: "Kalki Rising", year: 2024, genres: ["Sci-Fi", "Action"], languages: ["Telugu", "Hindi"], rating: 7.8, votes: 120000, runtime: 181, cast: [{ name: "Arun Varma", role: "Lead" }, { name: "Meena Rao", role: "Lead" }, { name: "Kiran Dev", role: "Villain" }], awards: { wins: 3, nominations: 9 }, box_office: 1100, status: "released", streaming: ["Prime"] }
+{ _id: 2, title: "Monsoon Letters", year: 2019, genres: ["Drama", "Romance"], languages: ["Hindi"], rating: 8.1, votes: 45000, runtime: 128, cast: [{ name: "Meena Rao", role: "Lead" }, { name: "Sahil Kapoor", role: "Lead" }], awards: { wins: 5, nominations: 12 }, box_office: 85, status: "released", streaming: ["Netflix"] }
+{ _id: 3, title: "Byte Club", year: 2022, genres: ["Thriller", "Drama"], languages: ["English", "Hindi"], rating: 7.2, votes: 30000, runtime: 112, cast: [{ name: "Sahil Kapoor", role: "Lead" }, { name: "Tara Sen", role: "Support" }], awards: { wins: 0, nominations: 2 }, box_office: 40, status: "released", streaming: ["Netflix", "Prime"] }
+{ _id: 4, title: "Laugh Track", year: 2021, genres: ["Comedy"], languages: ["Hindi"], rating: 6.4, votes: 22000, runtime: 98, cast: [{ name: "Ravi Shetty", role: "Lead" }, { name: "Tara Sen", role: "Lead" }], awards: { wins: 0, nominations: 0 }, box_office: 60, status: "released", streaming: ["Hotstar"] }
+{ _id: 5, title: "Deep Orbit", year: 2025, genres: ["Sci-Fi", "Thriller"], languages: ["English"], rating: 8.4, votes: 90000, runtime: 142, cast: [{ name: "Nia Thomas", role: "Lead" }, { name: "Arun Varma", role: "Support" }], awards: { wins: 2, nominations: 7 }, box_office: 300, status: "released", streaming: ["Netflix"] }
+{ _id: 6, title: "Village Cricket", year: 2018, genres: ["Sports", "Drama"], languages: ["Hindi", "Marathi"], rating: 7.9, votes: 60000, runtime: 150, cast: [{ name: "Ravi Shetty", role: "Lead" }, { name: "Kiran Dev", role: "Support" }], awards: { wins: 4, nominations: 6 }, box_office: 210, status: "released", streaming: ["Prime"] }
+{ _id: 7, title: "Ghost Signal", year: 2023, genres: ["Horror"], languages: ["Tamil"], rating: 5.9, votes: 15000, runtime: 105, cast: [{ name: "Nia Thomas", role: "Lead" }], awards: { wins: 0, nominations: 1 }, status: "released", streaming: ["Hotstar"] }
+{ _id: 8, title: "Code Red Kitchen", year: 2020, genres: ["Comedy", "Drama"], languages: ["Malayalam"], rating: 8.0, votes: 38000, runtime: 118, cast: [{ name: "Ravi Shetty", role: "Lead" }, { name: "Meena Rao", role: "Support" }], awards: { wins: 1, nominations: 3 }, box_office: 35, status: "released", streaming: [] }
+{ _id: 9, title: "Iron Monsoon", year: 2026, genres: ["Action"], languages: ["Telugu"], votes: 0, runtime: 165, cast: [{ name: "Arun Varma", role: "Lead" }, { name: "Kiran Dev", role: "Villain" }], awards: { wins: 0, nominations: 0 }, status: "upcoming", streaming: [] }
+{ _id: 10, title: "Paper Planes", year: 2017, genres: ["Drama", "Family"], languages: ["Hindi", "English"], rating: 8.6, votes: 70000, runtime: 128, cast: [{ name: "Tara Sen", role: "Lead" }, { name: "Sahil Kapoor", role: "Support" }], awards: { wins: 6, nominations: 10 }, box_office: 120, status: "released", streaming: ["Netflix", "Prime"] }
+{ _id: 11, title: "Night Shift", year: 2024, genres: ["Thriller"], languages: ["Hindi"], rating: 6.9, votes: 18000, runtime: 124, cast: [{ name: "Kiran Dev", role: "Lead" }, { name: "Nia Thomas", role: "Support" }], awards: { wins: 0, nominations: 1 }, box_office: 25, status: "released", streaming: ["Prime"] }
+{ _id: 12, title: "Star Kids", year: 2023, genres: ["Family", "Comedy"], languages: ["English"], rating: 7.5, votes: 26000, runtime: 101, cast: [{ name: "Ravi Shetty", role: "Lead" }, { name: "Tara Sen", role: "Support" }], awards: { wins: 1, nominations: 2 }, box_office: 55, status: "released", streaming: ["Netflix", "Hotstar"] }
+The code in the editor was written by an AI assistant. It runs, but its result is wrong. Fix it so that it does the following:
+Tasks
+	Find movies where Meena Rao plays a Lead role.
+	Show title and year (no _id).
+	Sort by year.
+OUTPUT:
+[
+  {
+    "title": "Monsoon Letters",
+    "year": 2019
+  },
+  {
+    "title": "Kalki Rising",
+    "year": 2024
+  }
+]
+
+=== [54] [Day 7] Mumbai price hike | pgh=m5bt1t8cbeed ===
+FoodTrail, a restaurant-discovery app, keeps its listings in the restaurants collection (with embedded grades and delivery). Restaurant prices in Mumbai went up this month.
+Sample collection: restaurants
+{ _id: 1, name: "Spice Route", cuisines: ["North Indian", "Mughlai"], city: "Delhi", area: "Connaught Place", rating: 4.4, cost_for_two: 1200, veg_only: false, open_late: true, grades: [{ year: 2024, score: 93, grade: "A" }, { year: 2025, score: 84, grade: "B" }], tags: ["family", "rooftop"], delivery: { available: true, min_order: 300 } }
+{ _id: 2, name: "Dosa Junction", cuisines: ["South Indian"], city: "Bengaluru", area: "Indiranagar", rating: 4.6, cost_for_two: 400, veg_only: true, open_late: false, grades: [{ year: 2024, score: 82, grade: "B" }, { year: 2025, score: 90, grade: "A" }], tags: ["breakfast", "budget"], delivery: { available: true, min_order: 150 } }
+{ _id: 3, name: "Wok Express", cuisines: ["Chinese"], city: "Delhi", area: "Saket", rating: 3.8, cost_for_two: 700, veg_only: false, open_late: true, grades: [{ year: 2024, score: 65, grade: "C" }, { year: 2025, score: 72, grade: "B" }], tags: ["budget", "late-night"], delivery: { available: true, min_order: 200 } }
+{ _id: 4, name: "Coastal Curry", cuisines: ["Seafood", "South Indian"], city: "Mumbai", area: "Bandra", rating: 4.5, cost_for_two: 1500, veg_only: false, open_late: false, grades: [{ year: 2023, score: 79, grade: "B" }, { year: 2025, score: 94, grade: "A" }], tags: ["family"], delivery: { available: false, min_order: 0 } }
+{ _id: 5, name: "Green Bowl", cuisines: ["Healthy", "Continental"], city: "Bengaluru", area: "Koramangala", rating: 4.2, cost_for_two: 900, veg_only: true, open_late: false, grades: [{ year: 2025, score: 85, grade: "A" }], tags: ["vegan", "budget"], delivery: { available: true, min_order: 250 } }
+{ _id: 6, name: "Biryani Bros", cuisines: ["Mughlai", "Biryani"], city: "Mumbai", area: "Andheri", rating: 4.1, cost_for_two: 600, veg_only: false, open_late: true, grades: [{ year: 2024, score: 58, grade: "C" }, { year: 2025, score: 61, grade: "C" }], tags: ["late-night", "budget"], delivery: { available: true, min_order: 100 } }
+{ _id: 7, name: "Pasta Piazza", cuisines: ["Italian", "Continental"], city: "Mumbai", area: "Bandra", rating: 4.7, cost_for_two: 2000, veg_only: false, open_late: false, grades: [{ year: 2024, score: 92, grade: "A" }, { year: 2025, score: 96, grade: "A" }], tags: ["romantic", "rooftop"], delivery: { available: false, min_order: 0 } }
+{ _id: 8, name: "Chaat Corner", cuisines: ["Street Food"], city: "Delhi", area: "Chandni Chowk", rating: 4.3, cost_for_two: 300, veg_only: true, grades: [{ year: 2024, score: 70, grade: "B" }, { year: 2025, score: 55, grade: "C" }], tags: ["budget"], delivery: { available: true, min_order: 100 } }
+{ _id: 9, name: "Tandoor Tales", cuisines: ["North Indian"], city: "Bengaluru", area: "Indiranagar", rating: "3.9", cost_for_two: 1100, veg_only: false, open_late: false, grades: [], tags: ["family"], delivery: { available: true, min_order: 400 } }
+{ _id: 10, name: "Sushi Sora", cuisines: ["Japanese"], city: "Mumbai", area: "Lower Parel", cost_for_two: 2500, veg_only: false, open_late: false, grades: [], tags: [], delivery: { available: false, min_order: 0 } }
+Tasks
+	Increase cost_for_two by 100 for every restaurant in Mumbai.
+	Then show the average cost_for_two per city, across all cities: output _id (city) and avg_cost (0 decimals), sorted by avg_cost, highest first, then _id.
+OUTPUT:
+[
+  {
+    "_id": "Mumbai",
+    "avg_cost": 1750
+  },
+  {
+    "_id": "Bengaluru",
+    "avg_cost": 800
+  },
+  {
+    "_id": "Delhi",
+    "avg_cost": 733
+  }
+]
+

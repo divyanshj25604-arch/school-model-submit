@@ -1,0 +1,3996 @@
+{
+  "ljok9r5stbxr": {
+    "title": "Newton School of Technology'25 (RU) - Analysis and Design of Algorithms Lab 1 - E",
+    "total_q": 55,
+    "solved_q": 19,
+    "earned": 870,
+    "earnable": 2200,
+    "unsolved": [
+      {
+        "assignment_hash": "889da6lyzzpg",
+        "assignment_title": "Topological Sorting - In Class",
+        "course_hash": "ljok9r5stbxr",
+        "question_hash": "m1dcg31kzc1c",
+        "question_title": "Course Schedule IV",
+        "earned_points": 0,
+        "earnable_points": 40,
+        "attempt_status": 1
+      },
+      {
+        "assignment_hash": "889da6lyzzpg",
+        "assignment_title": "Topological Sorting - In Class",
+        "course_hash": "ljok9r5stbxr",
+        "question_hash": "wqdsqnf6newb",
+        "question_title": "Shortest path in Directed Acyclic Graph",
+        "earned_points": 0,
+        "earnable_points": 40,
+        "attempt_status": 1
+      },
+      {
+        "assignment_hash": "rule5w1k970x",
+        "assignment_title": "Shortest Paths - In Class",
+        "course_hash": "ljok9r5stbxr",
+        "question_hash": "lg1u8fc9qj7h",
+        "question_title": "Min Cost Path",
+        "earned_points": 0,
+        "earnable_points": 60,
+        "attempt_status": 1
+      },
+      {
+        "assignment_hash": "rule5w1k970x",
+        "assignment_title": "Shortest Paths - In Class",
+        "course_hash": "ljok9r5stbxr",
+        "question_hash": "yatm3s3jxl61",
+        "question_title": "Find the Shortest Route",
+        "earned_points": 0,
+        "earnable_points": 60,
+        "attempt_status": 1
+      },
+      {
+        "assignment_hash": "b7bu6mmcsnhy",
+        "assignment_title": "Graphs, Graph on Grids - In Class",
+        "course_hash": "ljok9r5stbxr",
+        "question_hash": "p4m6om36q14q",
+        "question_title": "Rotting Oranges",
+        "earned_points": 0,
+        "earnable_points": 40,
+        "attempt_status": 1
+      },
+      {
+        "assignment_hash": "b7bu6mmcsnhy",
+        "assignment_title": "Graphs, Graph on Grids - In Class",
+        "course_hash": "ljok9r5stbxr",
+        "question_hash": "gz37ukmm7k23",
+        "question_title": "Shortest Path In Binary Matrix",
+        "earned_points": 0,
+        "earnable_points": 40,
+        "attempt_status": 1
+      },
+      {
+        "assignment_hash": "r0slupgjb4ne",
+        "assignment_title": "2D Dynamic Programming (2D DP) - In Class",
+        "course_hash": "ljok9r5stbxr",
+        "question_hash": "xka0appq7hvc",
+        "question_title": "Best Time to Buy and Sell Stock IV",
+        "earned_points": 0,
+        "earnable_points": 60,
+        "attempt_status": 1
+      },
+      {
+        "assignment_hash": "97afukh7xfp4",
+        "assignment_title": "2D Dynamic Programming (2D DP) - Post Class",
+        "course_hash": "ljok9r5stbxr",
+        "question_hash": "xcrwh37vhfia",
+        "question_title": "Number Of Longest Increasing Subsequence",
+        "earned_points": 0,
+        "earnable_points": 40,
+        "attempt_status": 1
+      },
+      {
+        "assignment_hash": "97afukh7xfp4",
+        "assignment_title": "2D Dynamic Programming (2D DP) - Post Class",
+        "course_hash": "ljok9r5stbxr",
+        "question_hash": "l5k6e4tzt2yt",
+        "question_title": "Largest Divisible Subset",
+        "earned_points": 0,
+        "earnable_points": 40,
+        "attempt_status": 1
+      },
+      {
+        "assignment_hash": "97afukh7xfp4",
+        "assignment_title": "2D Dynamic Programming (2D DP) - Post Class",
+        "course_hash": "ljok9r5stbxr",
+        "question_hash": "wuko4ij73v1s",
+        "question_title": "Longest Bitonic Subsequence",
+        "earned_points": 0,
+        "earnable_points": 40,
+        "attempt_status": 1
+      },
+      {
+        "assignment_hash": "97afukh7xfp4",
+        "assignment_title": "2D Dynamic Programming (2D DP) - Post Class",
+        "course_hash": "ljok9r5stbxr",
+        "question_hash": "wn3hc5jwova3",
+        "question_title": "Russian Doll Envelopes",
+        "earned_points": 0,
+        "earnable_points": 60,
+        "attempt_status": 1
+      },
+      {
+        "assignment_hash": "90y9zrkkkem3",
+        "assignment_title": "2D Dynamic Programming (2D DP) - In Class",
+        "course_hash": "ljok9r5stbxr",
+        "question_hash": "61764w4hd34y",
+        "question_title": "Longest Common Subsequences",
+        "earned_points": 0,
+        "earnable_points": 40,
+        "attempt_status": 1
+      },
+      {
+        "assignment_hash": "90y9zrkkkem3",
+        "assignment_title": "2D Dynamic Programming (2D DP) - In Class",
+        "course_hash": "ljok9r5stbxr",
+        "question_hash": "d8anlzp33v79",
+        "question_title": "Print Longest Common Subsequences",
+        "earned_points": 0,
+        "earnable_points": 40,
+        "attempt_status": 1
+      },
+      {
+        "assignment_hash": "bmgnbhg5w8wj",
+        "assignment_title": "2D Dynamic Programming (2D DP) - In Class",
+        "course_hash": "ljok9r5stbxr",
+        "question_hash": "f0c428xh6g1h",
+        "question_title": "Unique Paths with obstacles",
+        "earned_points": 0,
+        "earnable_points": 40,
+        "attempt_status": 1
+      },
+      {
+        "assignment_hash": "bmgnbhg5w8wj",
+        "assignment_title": "2D Dynamic Programming (2D DP) - In Class",
+        "course_hash": "ljok9r5stbxr",
+        "question_hash": "q9q0w3kuaznk",
+        "question_title": "Minimum Path Sum",
+        "earned_points": 0,
+        "earnable_points": 40,
+        "attempt_status": 1
+      },
+      {
+        "assignment_hash": "x5wn6smh2xcv",
+        "assignment_title": "Greedy Algorithms, Dynamic Programming - In Class",
+        "course_hash": "ljok9r5stbxr",
+        "question_hash": "98mvt81y55wl",
+        "question_title": "Minimum Number of Arrows required to Burst Balloons",
+        "earned_points": 0,
+        "earnable_points": 40,
+        "attempt_status": 1
+      },
+      {
+        "assignment_hash": "x5wn6smh2xcv",
+        "assignment_title": "Greedy Algorithms, Dynamic Programming - In Class",
+        "course_hash": "ljok9r5stbxr",
+        "question_hash": "yhh8oswyobed",
+        "question_title": "Maximum Number of Events That Can Be Attended",
+        "earned_points": 0,
+        "earnable_points": 40,
+        "attempt_status": 1
+      },
+      {
+        "assignment_hash": "cl93bahs701f",
+        "assignment_title": "Greedy Algorithms - In Class",
+        "course_hash": "ljok9r5stbxr",
+        "question_hash": "0gcn0esjrmy5",
+        "question_title": "Bag of Tokens",
+        "earned_points": 0,
+        "earnable_points": 40,
+        "attempt_status": 1
+      },
+      {
+        "assignment_hash": "cl93bahs701f",
+        "assignment_title": "Greedy Algorithms - In Class",
+        "course_hash": "ljok9r5stbxr",
+        "question_hash": "vs6wbaovsa33",
+        "question_title": "Gas Stations",
+        "earned_points": 0,
+        "earnable_points": 40,
+        "attempt_status": 1
+      },
+      {
+        "assignment_hash": "8hiwvrori5t6",
+        "assignment_title": "Dynamic Programming, 2D Dynamic Programming (2D DP) - In Class",
+        "course_hash": "ljok9r5stbxr",
+        "question_hash": "446pkge533ao",
+        "question_title": "Minimum Number of Coins - Coin Change",
+        "earned_points": 20,
+        "earnable_points": 40,
+        "attempt_status": 3
+      },
+      {
+        "assignment_hash": "k5u6mjdwl7ax",
+        "assignment_title": "Dynamic Programming, 1D Dynamic Programming (1D DP) - Post Class",
+        "course_hash": "ljok9r5stbxr",
+        "question_hash": "0l4sy3rtqyxq",
+        "question_title": "House Robber: Circular Street",
+        "earned_points": 20,
+        "earnable_points": 40,
+        "attempt_status": 3
+      },
+      {
+        "assignment_hash": "2rslqtammar3",
+        "assignment_title": "Depth First Search (DFS) - In Class",
+        "course_hash": "ljok9r5stbxr",
+        "question_hash": "ok8yj74meruc",
+        "question_title": "Shortest Path in Unweighted Graph",
+        "earned_points": 0,
+        "earnable_points": 40,
+        "attempt_status": 1
+      },
+      {
+        "assignment_hash": "2rslqtammar3",
+        "assignment_title": "Depth First Search (DFS) - In Class",
+        "course_hash": "ljok9r5stbxr",
+        "question_hash": "topwje1kdku5",
+        "question_title": "Spread of Infection",
+        "earned_points": 0,
+        "earnable_points": 40,
+        "attempt_status": 1
+      },
+      {
+        "assignment_hash": "94cqv2o5o8wm",
+        "assignment_title": "Graph 1 Lab - Post Class",
+        "course_hash": "ljok9r5stbxr",
+        "question_hash": "c76hqk4t2igw",
+        "question_title": "Absolute degree sum",
+        "earned_points": 0,
+        "earnable_points": 20,
+        "attempt_status": 1
+      },
+      {
+        "assignment_hash": "00rioyq6k6ud",
+        "assignment_title": "Depth First Search (DFS) - In Class",
+        "course_hash": "ljok9r5stbxr",
+        "question_hash": "scmnyoqslv",
+        "question_title": "Detect cycle in an undirected graph",
+        "earned_points": 0,
+        "earnable_points": 40,
+        "attempt_status": 1
+      },
+      {
+        "assignment_hash": "00rioyq6k6ud",
+        "assignment_title": "Depth First Search (DFS) - In Class",
+        "course_hash": "ljok9r5stbxr",
+        "question_hash": "911y2eafe4",
+        "question_title": "Detect cycle in a directed graph",
+        "earned_points": 0,
+        "earnable_points": 40,
+        "attempt_status": 1
+      },
+      {
+        "assignment_hash": "sdat666ysqkv",
+        "assignment_title": "Graphs, Graph Representation, Graph Representation - In Class",
+        "course_hash": "ljok9r5stbxr",
+        "question_hash": "qva4obu9ifbd",
+        "question_title": "Edge List to Adjacency Matrix",
+        "earned_points": 0,
+        "earnable_points": 20,
+        "attempt_status": 1
+      },
+      {
+        "assignment_hash": "uq2usa8m064g",
+        "assignment_title": "Backtracking - Post Class",
+        "course_hash": "ljok9r5stbxr",
+        "question_hash": "wr1umw66on01",
+        "question_title": "Combination Sum III",
+        "earned_points": 0,
+        "earnable_points": 40,
+        "attempt_status": 1
+      },
+      {
+        "assignment_hash": "aoyxuzh4xtfh",
+        "assignment_title": "Backtracking - In Class",
+        "course_hash": "ljok9r5stbxr",
+        "question_hash": "dpqxt014g0jv",
+        "question_title": "Combination sums",
+        "earned_points": 0,
+        "earnable_points": 40,
+        "attempt_status": 1
+      },
+      {
+        "assignment_hash": "vte9h57bljiv",
+        "assignment_title": "Backtracking - Post Class",
+        "course_hash": "ljok9r5stbxr",
+        "question_hash": "9yfxdk1vf7ln",
+        "question_title": "Subsets (II)",
+        "earned_points": 0,
+        "earnable_points": 60,
+        "attempt_status": 1
+      },
+      {
+        "assignment_hash": "x2ad2kppmiqa",
+        "assignment_title": "Heaps, Heap, Insertion in Heap, Deletion in Heap - Post Class",
+        "course_hash": "ljok9r5stbxr",
+        "question_hash": "hq8wdr1hmiob",
+        "question_title": "Add to Maximum",
+        "earned_points": 10,
+        "earnable_points": 20,
+        "attempt_status": 3
+      },
+      {
+        "assignment_hash": "x2ad2kppmiqa",
+        "assignment_title": "Heaps, Heap, Insertion in Heap, Deletion in Heap - Post Class",
+        "course_hash": "ljok9r5stbxr",
+        "question_hash": "g0lv9gcthp3e",
+        "question_title": "Implementation of Priority Queue",
+        "earned_points": 20,
+        "earnable_points": 40,
+        "attempt_status": 3
+      },
+      {
+        "assignment_hash": "x2ad2kppmiqa",
+        "assignment_title": "Heaps, Heap, Insertion in Heap, Deletion in Heap - Post Class",
+        "course_hash": "ljok9r5stbxr",
+        "question_hash": "hq7j5m8qs1jb",
+        "question_title": "Implementation of MAX Priority Queue",
+        "earned_points": 20,
+        "earnable_points": 40,
+        "attempt_status": 3
+      },
+      {
+        "assignment_hash": "x2hdx1j83ulf",
+        "assignment_title": "Heaps, Heap, Insertion in Heap, Deletion in Heap - In Class",
+        "course_hash": "ljok9r5stbxr",
+        "question_hash": "ey5b0xnbdw2d",
+        "question_title": "Delete from Max-Heap",
+        "earned_points": 20,
+        "earnable_points": 40,
+        "attempt_status": 3
+      },
+      {
+        "assignment_hash": "x2hdx1j83ulf",
+        "assignment_title": "Heaps, Heap, Insertion in Heap, Deletion in Heap - In Class",
+        "course_hash": "ljok9r5stbxr",
+        "question_hash": "wjra3ivsqx",
+        "question_title": "Kth largest element in a stream",
+        "earned_points": 20,
+        "earnable_points": 40,
+        "attempt_status": 3
+      },
+      {
+        "assignment_hash": "4zq1zy0np7yu",
+        "assignment_title": "Sorting Algorithms, Quick Sort, Sorting Algorithms, Time Complexity Analysis - In Class",
+        "course_hash": "ljok9r5stbxr",
+        "question_hash": "5xij6feh69xh",
+        "question_title": "Sort Students by Marks",
+        "earned_points": 20,
+        "earnable_points": 40,
+        "attempt_status": 3
+      }
+    ]
+  },
+  "91e1m6g9ixla": {
+    "title": "Newton School of Technology'25 (RU) - Analysis and Design of Algorithms - E",
+    "total_q": 101,
+    "solved_q": 6,
+    "earned": 600,
+    "earnable": 4020,
+    "unsolved": [
+      {
+        "assignment_hash": "mpmgqcf5m1am",
+        "assignment_title": "Topological Sorting - Post Class",
+        "course_hash": "91e1m6g9ixla",
+        "question_hash": "5tbp17emv7om",
+        "question_title": "Find Eventual Safe States",
+        "earned_points": 0,
+        "earnable_points": 40,
+        "attempt_status": 1
+      },
+      {
+        "assignment_hash": "mpmgqcf5m1am",
+        "assignment_title": "Topological Sorting - Post Class",
+        "course_hash": "91e1m6g9ixla",
+        "question_hash": "l9ccyshygjxu",
+        "question_title": "Alien Dictionary",
+        "earned_points": 0,
+        "earnable_points": 60,
+        "attempt_status": 1
+      },
+      {
+        "assignment_hash": "q1kee5h67ael",
+        "assignment_title": "Topological Sorting - In Class",
+        "course_hash": "91e1m6g9ixla",
+        "question_hash": "v7e1i00nv9s3",
+        "question_title": "Course Schedule II",
+        "earned_points": 0,
+        "earnable_points": 40,
+        "attempt_status": 1
+      },
+      {
+        "assignment_hash": "ulbmzeujnvax",
+        "assignment_title": "Shortest Paths - Post Class",
+        "course_hash": "91e1m6g9ixla",
+        "question_hash": "0nv65s9rwq1z",
+        "question_title": "Path with Least Effort",
+        "earned_points": 0,
+        "earnable_points": 60,
+        "attempt_status": 1
+      },
+      {
+        "assignment_hash": "ulbmzeujnvax",
+        "assignment_title": "Shortest Paths - Post Class",
+        "course_hash": "91e1m6g9ixla",
+        "question_hash": "gkh7tsaqq92p",
+        "question_title": "Print Unique Shortest Path Grid",
+        "earned_points": 0,
+        "earnable_points": 60,
+        "attempt_status": 1
+      },
+      {
+        "assignment_hash": "o8n2xyojn3lt",
+        "assignment_title": "Shortest Paths - In Class",
+        "course_hash": "91e1m6g9ixla",
+        "question_hash": "egmnpcl45mg4",
+        "question_title": "Dijkstra's Algorithm",
+        "earned_points": 0,
+        "earnable_points": 40,
+        "attempt_status": 1
+      },
+      {
+        "assignment_hash": "q04h10daeavw",
+        "assignment_title": "Graphs, Graph on Grids - Post Class",
+        "course_hash": "91e1m6g9ixla",
+        "question_hash": "fvqbv0p9xd0f",
+        "question_title": "Number of Enclaves",
+        "earned_points": 0,
+        "earnable_points": 40,
+        "attempt_status": 1
+      },
+      {
+        "assignment_hash": "q04h10daeavw",
+        "assignment_title": "Graphs, Graph on Grids - Post Class",
+        "course_hash": "91e1m6g9ixla",
+        "question_hash": "o1ykfski91j5",
+        "question_title": "Surrounded Regions",
+        "earned_points": 0,
+        "earnable_points": 40,
+        "attempt_status": 1
+      },
+      {
+        "assignment_hash": "c5w4jpu1n8zw",
+        "assignment_title": "Graphs, Graph on Grids - In Class",
+        "course_hash": "91e1m6g9ixla",
+        "question_hash": "76292z5u449z",
+        "question_title": "Number of Islands (DFS)",
+        "earned_points": 0,
+        "earnable_points": 40,
+        "attempt_status": 1
+      },
+      {
+        "assignment_hash": "c5w4jpu1n8zw",
+        "assignment_title": "Graphs, Graph on Grids - In Class",
+        "course_hash": "91e1m6g9ixla",
+        "question_hash": "ayir1fy7tg62",
+        "question_title": "Region Fill",
+        "earned_points": 0,
+        "earnable_points": 40,
+        "attempt_status": 1
+      },
+      {
+        "assignment_hash": "co1q300teg7k",
+        "assignment_title": "2D Dynamic Programming (2D DP) - Post Class",
+        "course_hash": "91e1m6g9ixla",
+        "question_hash": "wsmq04h9qizu",
+        "question_title": "Best Time to Buy and Sell Stock",
+        "earned_points": 0,
+        "earnable_points": 20,
+        "attempt_status": 2
+      },
+      {
+        "assignment_hash": "co1q300teg7k",
+        "assignment_title": "2D Dynamic Programming (2D DP) - Post Class",
+        "course_hash": "91e1m6g9ixla",
+        "question_hash": "ns4ryp94c0oi",
+        "question_title": "Best Time to Buy and Sell Stock VI",
+        "earned_points": 0,
+        "earnable_points": 60,
+        "attempt_status": 1
+      },
+      {
+        "assignment_hash": "co1q300teg7k",
+        "assignment_title": "2D Dynamic Programming (2D DP) - Post Class",
+        "course_hash": "91e1m6g9ixla",
+        "question_hash": "bn39is5jzbru",
+        "question_title": "Best Time to Buy and Sell Stock with Cooldown",
+        "earned_points": 0,
+        "earnable_points": 60,
+        "attempt_status": 1
+      },
+      {
+        "assignment_hash": "j7ad7dnu3h5x",
+        "assignment_title": "2D Dynamic Programming (2D DP) - In Class",
+        "course_hash": "91e1m6g9ixla",
+        "question_hash": "ol2r31hnsadx",
+        "question_title": "Best Time to Buy and Sell Stock II",
+        "earned_points": 0,
+        "earnable_points": 40,
+        "attempt_status": 1
+      },
+      {
+        "assignment_hash": "j7ad7dnu3h5x",
+        "assignment_title": "2D Dynamic Programming (2D DP) - In Class",
+        "course_hash": "91e1m6g9ixla",
+        "question_hash": "yebrk5x8ogcr",
+        "question_title": "Best Time to Buy and Sell Stock III",
+        "earned_points": 0,
+        "earnable_points": 60,
+        "attempt_status": 1
+      },
+      {
+        "assignment_hash": "kxmlurcoytig",
+        "assignment_title": "2D Dynamic Programming (2D DP) - Post Class",
+        "course_hash": "91e1m6g9ixla",
+        "question_hash": "wn3hc5jwova3",
+        "question_title": "Russian Doll Envelopes",
+        "earned_points": 0,
+        "earnable_points": 60,
+        "attempt_status": 1
+      },
+      {
+        "assignment_hash": "kxmlurcoytig",
+        "assignment_title": "2D Dynamic Programming (2D DP) - Post Class",
+        "course_hash": "91e1m6g9ixla",
+        "question_hash": "xcrwh37vhfia",
+        "question_title": "Number Of Longest Increasing Subsequence",
+        "earned_points": 0,
+        "earnable_points": 40,
+        "attempt_status": 1
+      },
+      {
+        "assignment_hash": "kxmlurcoytig",
+        "assignment_title": "2D Dynamic Programming (2D DP) - Post Class",
+        "course_hash": "91e1m6g9ixla",
+        "question_hash": "l5k6e4tzt2yt",
+        "question_title": "Largest Divisible Subset",
+        "earned_points": 0,
+        "earnable_points": 40,
+        "attempt_status": 1
+      },
+      {
+        "assignment_hash": "kxmlurcoytig",
+        "assignment_title": "2D Dynamic Programming (2D DP) - Post Class",
+        "course_hash": "91e1m6g9ixla",
+        "question_hash": "wuko4ij73v1s",
+        "question_title": "Longest Bitonic Subsequence",
+        "earned_points": 0,
+        "earnable_points": 40,
+        "attempt_status": 1
+      },
+      {
+        "assignment_hash": "hz98cvctcr7q",
+        "assignment_title": "2D Dynamic Programming (2D DP) - In Class",
+        "course_hash": "91e1m6g9ixla",
+        "question_hash": "a3w4mwhb3h",
+        "question_title": "Longest Increasing Subsequence",
+        "earned_points": 0,
+        "earnable_points": 40,
+        "attempt_status": 2
+      },
+      {
+        "assignment_hash": "7t9o0zoibs1i",
+        "assignment_title": "2D Dynamic Programming (2D DP) - Post Class",
+        "course_hash": "91e1m6g9ixla",
+        "question_hash": "pejxfq2m599k",
+        "question_title": "Longest Palindromic Subsequence",
+        "earned_points": 0,
+        "earnable_points": 40,
+        "attempt_status": 1
+      },
+      {
+        "assignment_hash": "7t9o0zoibs1i",
+        "assignment_title": "2D Dynamic Programming (2D DP) - Post Class",
+        "course_hash": "91e1m6g9ixla",
+        "question_hash": "gioxbdhmmt73",
+        "question_title": "Delete Operation for Two Strings",
+        "earned_points": 0,
+        "earnable_points": 40,
+        "attempt_status": 1
+      },
+      {
+        "assignment_hash": "7t9o0zoibs1i",
+        "assignment_title": "2D Dynamic Programming (2D DP) - Post Class",
+        "course_hash": "91e1m6g9ixla",
+        "question_hash": "g582ytmy7cip",
+        "question_title": "Find Longest common substring",
+        "earned_points": 0,
+        "earnable_points": 40,
+        "attempt_status": 1
+      },
+      {
+        "assignment_hash": "7t9o0zoibs1i",
+        "assignment_title": "2D Dynamic Programming (2D DP) - Post Class",
+        "course_hash": "91e1m6g9ixla",
+        "question_hash": "fe7o5vjnkdr8",
+        "question_title": "Minimum Insertion Steps to Make a String Palindrome",
+        "earned_points": 0,
+        "earnable_points": 40,
+        "attempt_status": 1
+      },
+      {
+        "assignment_hash": "7t9o0zoibs1i",
+        "assignment_title": "2D Dynamic Programming (2D DP) - Post Class",
+        "course_hash": "91e1m6g9ixla",
+        "question_hash": "o5896vu5uq4l",
+        "question_title": "Minimum ASCII Delete Sum for Two Strings",
+        "earned_points": 0,
+        "earnable_points": 60,
+        "attempt_status": 1
+      },
+      {
+        "assignment_hash": "7t9o0zoibs1i",
+        "assignment_title": "2D Dynamic Programming (2D DP) - Post Class",
+        "course_hash": "91e1m6g9ixla",
+        "question_hash": "w7cvwmuw89o0",
+        "question_title": "Edit Distance",
+        "earned_points": 0,
+        "earnable_points": 60,
+        "attempt_status": 1
+      },
+      {
+        "assignment_hash": "7t9o0zoibs1i",
+        "assignment_title": "2D Dynamic Programming (2D DP) - Post Class",
+        "course_hash": "91e1m6g9ixla",
+        "question_hash": "s3rft0ax5556",
+        "question_title": "Distinct Subsequences",
+        "earned_points": 0,
+        "earnable_points": 60,
+        "attempt_status": 1
+      },
+      {
+        "assignment_hash": "omfdtn97n2xh",
+        "assignment_title": "2D Dynamic Programming (2D DP) - In Class",
+        "course_hash": "91e1m6g9ixla",
+        "question_hash": "61764w4hd34y",
+        "question_title": "Longest Common Subsequences",
+        "earned_points": 0,
+        "earnable_points": 40,
+        "attempt_status": 1
+      },
+      {
+        "assignment_hash": "fm6hioyflsxu",
+        "assignment_title": "Dynamic Programming, 2D Dynamic Programming (2D DP) - Post Class",
+        "course_hash": "91e1m6g9ixla",
+        "question_hash": "uxlrsxfdfp0s",
+        "question_title": "Minimum Falling Path Sum",
+        "earned_points": 0,
+        "earnable_points": 40,
+        "attempt_status": 1
+      },
+      {
+        "assignment_hash": "fm6hioyflsxu",
+        "assignment_title": "Dynamic Programming, 2D Dynamic Programming (2D DP) - Post Class",
+        "course_hash": "91e1m6g9ixla",
+        "question_hash": "9g832nclgbho",
+        "question_title": "Triangle Path Sum",
+        "earned_points": 0,
+        "earnable_points": 40,
+        "attempt_status": 1
+      },
+      {
+        "assignment_hash": "fm6hioyflsxu",
+        "assignment_title": "Dynamic Programming, 2D Dynamic Programming (2D DP) - Post Class",
+        "course_hash": "91e1m6g9ixla",
+        "question_hash": "dy5mmb3l691t",
+        "question_title": "Maximum Collection",
+        "earned_points": 0,
+        "earnable_points": 40,
+        "attempt_status": 1
+      },
+      {
+        "assignment_hash": "01qquyumtfbs",
+        "assignment_title": "Dynamic Programming, 2D Dynamic Programming (2D DP) - In Class",
+        "course_hash": "91e1m6g9ixla",
+        "question_hash": "tii443x7kc7o",
+        "question_title": "Unique Paths",
+        "earned_points": 0,
+        "earnable_points": 40,
+        "attempt_status": 1
+      },
+      {
+        "assignment_hash": "hbkcj9p2u5a4",
+        "assignment_title": "Greedy Algorithms - Post Class",
+        "course_hash": "91e1m6g9ixla",
+        "question_hash": "vgiwvajcyk",
+        "question_title": "N meetings in one room",
+        "earned_points": 0,
+        "earnable_points": 40,
+        "attempt_status": 1
+      },
+      {
+        "assignment_hash": "hbkcj9p2u5a4",
+        "assignment_title": "Greedy Algorithms - Post Class",
+        "course_hash": "91e1m6g9ixla",
+        "question_hash": "oyojgfvusdaq",
+        "question_title": "Insert Interval",
+        "earned_points": 0,
+        "earnable_points": 40,
+        "attempt_status": 1
+      },
+      {
+        "assignment_hash": "hbkcj9p2u5a4",
+        "assignment_title": "Greedy Algorithms - Post Class",
+        "course_hash": "91e1m6g9ixla",
+        "question_hash": "r41vfefxjup2",
+        "question_title": "Merging Intervals",
+        "earned_points": 0,
+        "earnable_points": 40,
+        "attempt_status": 1
+      },
+      {
+        "assignment_hash": "hbkcj9p2u5a4",
+        "assignment_title": "Greedy Algorithms - Post Class",
+        "course_hash": "91e1m6g9ixla",
+        "question_hash": "3ey28kcbrdlz",
+        "question_title": "The Number of Weak Characters in the Game",
+        "earned_points": 0,
+        "earnable_points": 40,
+        "attempt_status": 1
+      },
+      {
+        "assignment_hash": "hbkcj9p2u5a4",
+        "assignment_title": "Greedy Algorithms - Post Class",
+        "course_hash": "91e1m6g9ixla",
+        "question_hash": "a1av882fkzy0",
+        "question_title": "Minimum Platforms Required",
+        "earned_points": 0,
+        "earnable_points": 40,
+        "attempt_status": 1
+      },
+      {
+        "assignment_hash": "15fqi2xwpbmz",
+        "assignment_title": "Greedy Algorithms - In Class",
+        "course_hash": "91e1m6g9ixla",
+        "question_hash": "wfhocflx8ebm",
+        "question_title": "Non-Overlapping Intervals",
+        "earned_points": 0,
+        "earnable_points": 40,
+        "attempt_status": 2
+      },
+      {
+        "assignment_hash": "5z3exne6jdme",
+        "assignment_title": "Greedy Algorithms - Post Class",
+        "course_hash": "91e1m6g9ixla",
+        "question_hash": "qtbb8mqqr1n4",
+        "question_title": "Save People",
+        "earned_points": 20,
+        "earnable_points": 40,
+        "attempt_status": 3
+      },
+      {
+        "assignment_hash": "5z3exne6jdme",
+        "assignment_title": "Greedy Algorithms - Post Class",
+        "course_hash": "91e1m6g9ixla",
+        "question_hash": "4fvhsb0idknh",
+        "question_title": "Minimum Number of Pushes to Type Word II",
+        "earned_points": 0,
+        "earnable_points": 40,
+        "attempt_status": 2
+      },
+      {
+        "assignment_hash": "5z3exne6jdme",
+        "assignment_title": "Greedy Algorithms - Post Class",
+        "course_hash": "91e1m6g9ixla",
+        "question_hash": "2qg2dybm2fb0",
+        "question_title": "Construct K Palindrome Strings",
+        "earned_points": 20,
+        "earnable_points": 40,
+        "attempt_status": 3
+      },
+      {
+        "assignment_hash": "5z3exne6jdme",
+        "assignment_title": "Greedy Algorithms - Post Class",
+        "course_hash": "91e1m6g9ixla",
+        "question_hash": "zttcj0knurzp",
+        "question_title": "Maximize Greatness of an Array",
+        "earned_points": 0,
+        "earnable_points": 40,
+        "attempt_status": 1
+      },
+      {
+        "assignment_hash": "5z3exne6jdme",
+        "assignment_title": "Greedy Algorithms - Post Class",
+        "course_hash": "91e1m6g9ixla",
+        "question_hash": "a1gf63htp9zo",
+        "question_title": "Optimal Candy Allocation for Children",
+        "earned_points": 0,
+        "earnable_points": 60,
+        "attempt_status": 1
+      },
+      {
+        "assignment_hash": "5z3exne6jdme",
+        "assignment_title": "Greedy Algorithms - Post Class",
+        "course_hash": "91e1m6g9ixla",
+        "question_hash": "2usf9623clms",
+        "question_title": "Minimum Number of Increments on Subarrays to Form a Target Array",
+        "earned_points": 0,
+        "earnable_points": 60,
+        "attempt_status": 1
+      },
+      {
+        "assignment_hash": "x5detu78ev3b",
+        "assignment_title": "Greedy Algorithms - In Class",
+        "course_hash": "91e1m6g9ixla",
+        "question_hash": "joudkhpjky3l",
+        "question_title": "Coin Change (Greedy)",
+        "earned_points": 0,
+        "earnable_points": 20,
+        "attempt_status": 2
+      },
+      {
+        "assignment_hash": "x5detu78ev3b",
+        "assignment_title": "Greedy Algorithms - In Class",
+        "course_hash": "91e1m6g9ixla",
+        "question_hash": "ix47p1pa8kgl",
+        "question_title": "Fractional Knapsack",
+        "earned_points": 0,
+        "earnable_points": 40,
+        "attempt_status": 1
+      },
+      {
+        "assignment_hash": "ozqmm9gpayur",
+        "assignment_title": "Dynamic Programming, 2D Dynamic Programming (2D DP) - Post Class",
+        "course_hash": "91e1m6g9ixla",
+        "question_hash": "naogvac1vef7",
+        "question_title": "Partitions with Given Difference",
+        "earned_points": 0,
+        "earnable_points": 40,
+        "attempt_status": 1
+      },
+      {
+        "assignment_hash": "ozqmm9gpayur",
+        "assignment_title": "Dynamic Programming, 2D Dynamic Programming (2D DP) - Post Class",
+        "course_hash": "91e1m6g9ixla",
+        "question_hash": "wq5qu1tr0oll",
+        "question_title": "Unbounded Knapsack Problem",
+        "earned_points": 0,
+        "earnable_points": 40,
+        "attempt_status": 2
+      },
+      {
+        "assignment_hash": "ozqmm9gpayur",
+        "assignment_title": "Dynamic Programming, 2D Dynamic Programming (2D DP) - Post Class",
+        "course_hash": "91e1m6g9ixla",
+        "question_hash": "sqkvjgttg64n",
+        "question_title": "Equal Sum Partition",
+        "earned_points": 0,
+        "earnable_points": 40,
+        "attempt_status": 1
+      },
+      {
+        "assignment_hash": "ozqmm9gpayur",
+        "assignment_title": "Dynamic Programming, 2D Dynamic Programming (2D DP) - Post Class",
+        "course_hash": "91e1m6g9ixla",
+        "question_hash": "gli88d4a1g0x",
+        "question_title": "Count Subsets with Sum K (DP)",
+        "earned_points": 0,
+        "earnable_points": 60,
+        "attempt_status": 1
+      },
+      {
+        "assignment_hash": "xvdvejxqg2kb",
+        "assignment_title": "Dynamic Programming, 2D Dynamic Programming (2D DP) - In Class",
+        "course_hash": "91e1m6g9ixla",
+        "question_hash": "qeijlx6pm62a",
+        "question_title": "0/1 Knapsack",
+        "earned_points": 20,
+        "earnable_points": 40,
+        "attempt_status": 3
+      },
+      {
+        "assignment_hash": "ljz1do49q8t7",
+        "assignment_title": "Dynamic Programming, 1D Dynamic Programming (1D DP) - Post Class",
+        "course_hash": "91e1m6g9ixla",
+        "question_hash": "51q2oxdt1h5t",
+        "question_title": "Tribonacci Series",
+        "earned_points": 10,
+        "earnable_points": 20,
+        "attempt_status": 3
+      },
+      {
+        "assignment_hash": "ljz1do49q8t7",
+        "assignment_title": "Dynamic Programming, 1D Dynamic Programming (1D DP) - Post Class",
+        "course_hash": "91e1m6g9ixla",
+        "question_hash": "os9rxp2ap5pv",
+        "question_title": "Min Cost Climbing Stairs (DP)",
+        "earned_points": 20,
+        "earnable_points": 40,
+        "attempt_status": 3
+      },
+      {
+        "assignment_hash": "ljz1do49q8t7",
+        "assignment_title": "Dynamic Programming, 1D Dynamic Programming (1D DP) - Post Class",
+        "course_hash": "91e1m6g9ixla",
+        "question_hash": "gpzvdfq6liib",
+        "question_title": "Frog Jump with k Distances (DP)",
+        "earned_points": 20,
+        "earnable_points": 40,
+        "attempt_status": 3
+      },
+      {
+        "assignment_hash": "wewzzsdn5ibg",
+        "assignment_title": "Breadth First Search (BFS) - Post Class",
+        "course_hash": "91e1m6g9ixla",
+        "question_hash": "xoi9kpn5z3c8",
+        "question_title": "Count Connected Groups",
+        "earned_points": 20,
+        "earnable_points": 40,
+        "attempt_status": 3
+      },
+      {
+        "assignment_hash": "wewzzsdn5ibg",
+        "assignment_title": "Breadth First Search (BFS) - Post Class",
+        "course_hash": "91e1m6g9ixla",
+        "question_hash": "0io2mkcq30sm",
+        "question_title": "Equidistant Nodes in Graph",
+        "earned_points": 0,
+        "earnable_points": 40,
+        "attempt_status": 2
+      },
+      {
+        "assignment_hash": "wewzzsdn5ibg",
+        "assignment_title": "Breadth First Search (BFS) - Post Class",
+        "course_hash": "91e1m6g9ixla",
+        "question_hash": "m24p2049ini2",
+        "question_title": "Node at Distance K",
+        "earned_points": 0,
+        "earnable_points": 40,
+        "attempt_status": 2
+      },
+      {
+        "assignment_hash": "gslvk4h7mv7o",
+        "assignment_title": "Breadth First Search (BFS) - In Class",
+        "course_hash": "91e1m6g9ixla",
+        "question_hash": "xe47ah6r72wo",
+        "question_title": "BFS (single source)",
+        "earned_points": 0,
+        "earnable_points": 20,
+        "attempt_status": 1
+      },
+      {
+        "assignment_hash": "8lteolryznki",
+        "assignment_title": "Depth First Search (DFS) - Post Class",
+        "course_hash": "91e1m6g9ixla",
+        "question_hash": "do6t3u2mh37a",
+        "question_title": "Mike the Traveller",
+        "earned_points": 20,
+        "earnable_points": 40,
+        "attempt_status": 3
+      },
+      {
+        "assignment_hash": "8lteolryznki",
+        "assignment_title": "Depth First Search (DFS) - Post Class",
+        "course_hash": "91e1m6g9ixla",
+        "question_hash": "pjaj1xcd32qn",
+        "question_title": "Largest Size of Connected Component",
+        "earned_points": 20,
+        "earnable_points": 40,
+        "attempt_status": 3
+      },
+      {
+        "assignment_hash": "coeu3ki30hn6",
+        "assignment_title": "Depth First Search (DFS) - In Class",
+        "course_hash": "91e1m6g9ixla",
+        "question_hash": "m2f2n50kr4ln",
+        "question_title": "DFS of Graph",
+        "earned_points": 0,
+        "earnable_points": 20,
+        "attempt_status": 2
+      },
+      {
+        "assignment_hash": "t7j8apblk3sk",
+        "assignment_title": "Graphs, Graph Representation - Post Class",
+        "course_hash": "91e1m6g9ixla",
+        "question_hash": "degjroab3o6t",
+        "question_title": "Adjacency Matrix to Adjacency List",
+        "earned_points": 10,
+        "earnable_points": 20,
+        "attempt_status": 3
+      },
+      {
+        "assignment_hash": "t7j8apblk3sk",
+        "assignment_title": "Graphs, Graph Representation - Post Class",
+        "course_hash": "91e1m6g9ixla",
+        "question_hash": "q2h9jbd2cb12",
+        "question_title": "Adjacency List to Adjacency Matrix",
+        "earned_points": 10,
+        "earnable_points": 20,
+        "attempt_status": 3
+      },
+      {
+        "assignment_hash": "t7j8apblk3sk",
+        "assignment_title": "Graphs, Graph Representation - Post Class",
+        "course_hash": "91e1m6g9ixla",
+        "question_hash": "rhddl6ajk85p",
+        "question_title": "Absolute degree max",
+        "earned_points": 10,
+        "earnable_points": 20,
+        "attempt_status": 3
+      },
+      {
+        "assignment_hash": "djaw8qyz2rjz",
+        "assignment_title": "Graphs, Graph Representation, Graph Representation - In Class",
+        "course_hash": "91e1m6g9ixla",
+        "question_hash": "vax3dxeebvs7",
+        "question_title": "Adjacency list from graph",
+        "earned_points": 0,
+        "earnable_points": 20,
+        "attempt_status": 1
+      },
+      {
+        "assignment_hash": "djaw8qyz2rjz",
+        "assignment_title": "Graphs, Graph Representation, Graph Representation - In Class",
+        "course_hash": "91e1m6g9ixla",
+        "question_hash": "iwug80i73nx8",
+        "question_title": "Adjacency matrix from graph",
+        "earned_points": 0,
+        "earnable_points": 20,
+        "attempt_status": 1
+      },
+      {
+        "assignment_hash": "yaekdcz6nj7t",
+        "assignment_title": "Backtracking - Post Class",
+        "course_hash": "91e1m6g9ixla",
+        "question_hash": "ak5k642xt390",
+        "question_title": "Rat in Maze",
+        "earned_points": 0,
+        "earnable_points": 40,
+        "attempt_status": 1
+      },
+      {
+        "assignment_hash": "yaekdcz6nj7t",
+        "assignment_title": "Backtracking - Post Class",
+        "course_hash": "91e1m6g9ixla",
+        "question_hash": "bepj8lwtcb65",
+        "question_title": "Word Search",
+        "earned_points": 0,
+        "earnable_points": 60,
+        "attempt_status": 1
+      },
+      {
+        "assignment_hash": "zf9hk3ohdo88",
+        "assignment_title": "Backtracking - In Class",
+        "course_hash": "91e1m6g9ixla",
+        "question_hash": "e9xhdq4v4pb5",
+        "question_title": "N-Queens",
+        "earned_points": 0,
+        "earnable_points": 60,
+        "attempt_status": 1
+      },
+      {
+        "assignment_hash": "ebor593lqtc3",
+        "assignment_title": "Backtracking - Post Class",
+        "course_hash": "91e1m6g9ixla",
+        "question_hash": "wr1umw66on01",
+        "question_title": "Combination Sum III",
+        "earned_points": 0,
+        "earnable_points": 40,
+        "attempt_status": 1
+      },
+      {
+        "assignment_hash": "ebor593lqtc3",
+        "assignment_title": "Backtracking - Post Class",
+        "course_hash": "91e1m6g9ixla",
+        "question_hash": "kitxilj9kq0j",
+        "question_title": "Palindrome Partitioning",
+        "earned_points": 0,
+        "earnable_points": 40,
+        "attempt_status": 1
+      },
+      {
+        "assignment_hash": "ebor593lqtc3",
+        "assignment_title": "Backtracking - Post Class",
+        "course_hash": "91e1m6g9ixla",
+        "question_hash": "hxbgcb7eogru",
+        "question_title": "Restore IP Address",
+        "earned_points": 0,
+        "earnable_points": 60,
+        "attempt_status": 1
+      },
+      {
+        "assignment_hash": "eyi5wvbpszqa",
+        "assignment_title": "Backtracking - In Class",
+        "course_hash": "91e1m6g9ixla",
+        "question_hash": "axg3ncgx57cn",
+        "question_title": "Generate All Permutations",
+        "earned_points": 0,
+        "earnable_points": 40,
+        "attempt_status": 1
+      },
+      {
+        "assignment_hash": "s3ue004skrkr",
+        "assignment_title": "Backtracking - Post Class",
+        "course_hash": "91e1m6g9ixla",
+        "question_hash": "9v9a4c7zoax0",
+        "question_title": "Print all root to leaf paths",
+        "earned_points": 0,
+        "earnable_points": 40,
+        "attempt_status": 2
+      },
+      {
+        "assignment_hash": "s3ue004skrkr",
+        "assignment_title": "Backtracking - Post Class",
+        "course_hash": "91e1m6g9ixla",
+        "question_hash": "fz8sa6ojg308",
+        "question_title": "Possible Case Combinations of a String",
+        "earned_points": 0,
+        "earnable_points": 40,
+        "attempt_status": 1
+      },
+      {
+        "assignment_hash": "s3ue004skrkr",
+        "assignment_title": "Backtracking - Post Class",
+        "course_hash": "91e1m6g9ixla",
+        "question_hash": "8wipgwa3fr1k",
+        "question_title": "Password Generation 3",
+        "earned_points": 0,
+        "earnable_points": 60,
+        "attempt_status": 1
+      },
+      {
+        "assignment_hash": "ugfe1eib50cb",
+        "assignment_title": "Backtracking - In Class",
+        "course_hash": "91e1m6g9ixla",
+        "question_hash": "xvum2bprtdz6",
+        "question_title": "Password Generation",
+        "earned_points": 0,
+        "earnable_points": 40,
+        "attempt_status": 1
+      },
+      {
+        "assignment_hash": "ugfe1eib50cb",
+        "assignment_title": "Backtracking - In Class",
+        "course_hash": "91e1m6g9ixla",
+        "question_hash": "8bkb4icibive",
+        "question_title": "Password Generation - 2",
+        "earned_points": 0,
+        "earnable_points": 40,
+        "attempt_status": 1
+      },
+      {
+        "assignment_hash": "cpvwt2bk5d0n",
+        "assignment_title": "Heaps, Heap, Insertion in Heap, Deletion in Heap - Post Class",
+        "course_hash": "91e1m6g9ixla",
+        "question_hash": "osafjpm26j",
+        "question_title": "Merge K sorted array",
+        "earned_points": 20,
+        "earnable_points": 40,
+        "attempt_status": 3
+      },
+      {
+        "assignment_hash": "cpvwt2bk5d0n",
+        "assignment_title": "Heaps, Heap, Insertion in Heap, Deletion in Heap - Post Class",
+        "course_hash": "91e1m6g9ixla",
+        "question_hash": "4xg6roejvuri",
+        "question_title": "Check MAX Heap",
+        "earned_points": 20,
+        "earnable_points": 40,
+        "attempt_status": 3
+      },
+      {
+        "assignment_hash": "cpvwt2bk5d0n",
+        "assignment_title": "Heaps, Heap, Insertion in Heap, Deletion in Heap - Post Class",
+        "course_hash": "91e1m6g9ixla",
+        "question_hash": "lbe2rqait470",
+        "question_title": "Heap from Array",
+        "earned_points": 20,
+        "earnable_points": 40,
+        "attempt_status": 3
+      },
+      {
+        "assignment_hash": "isbufneh3n1y",
+        "assignment_title": "Heaps, Heap, Insertion in Heap, Deletion in Heap - In Class",
+        "course_hash": "91e1m6g9ixla",
+        "question_hash": "79lwt784v358",
+        "question_title": "Insert into Max-Heap",
+        "earned_points": 20,
+        "earnable_points": 40,
+        "attempt_status": 3
+      },
+      {
+        "assignment_hash": "je1gdkgf26tm",
+        "assignment_title": "Deletion In BST - Post Class",
+        "course_hash": "91e1m6g9ixla",
+        "question_hash": "jnwrh2a8eg0g",
+        "question_title": "Convert BST to a sorted linked list",
+        "earned_points": 0,
+        "earnable_points": 20,
+        "attempt_status": 1
+      },
+      {
+        "assignment_hash": "je1gdkgf26tm",
+        "assignment_title": "Deletion In BST - Post Class",
+        "course_hash": "91e1m6g9ixla",
+        "question_hash": "x8e78az080k7",
+        "question_title": "Print BST in sorted order",
+        "earned_points": 0,
+        "earnable_points": 40,
+        "attempt_status": 1
+      },
+      {
+        "assignment_hash": "je1gdkgf26tm",
+        "assignment_title": "Deletion In BST - Post Class",
+        "course_hash": "91e1m6g9ixla",
+        "question_hash": "tw81frb1od5p",
+        "question_title": "BST Deletion Using Inorder Predecessor",
+        "earned_points": 0,
+        "earnable_points": 40,
+        "attempt_status": 1
+      },
+      {
+        "assignment_hash": "je1gdkgf26tm",
+        "assignment_title": "Deletion In BST - Post Class",
+        "course_hash": "91e1m6g9ixla",
+        "question_hash": "43cbcc6xfp2o",
+        "question_title": "Trim a Binary Search Tree",
+        "earned_points": 0,
+        "earnable_points": 40,
+        "attempt_status": 1
+      },
+      {
+        "assignment_hash": "6iuxvci0dkgu",
+        "assignment_title": "Trees, Binary Tree, Binary Search Tree, Searching in BST, Insertion in BST, Inor ... - Post Class",
+        "course_hash": "91e1m6g9ixla",
+        "question_hash": "88ls1ipw4j4b",
+        "question_title": "Difference in operations",
+        "earned_points": 10,
+        "earnable_points": 20,
+        "attempt_status": 3
+      },
+      {
+        "assignment_hash": "6iuxvci0dkgu",
+        "assignment_title": "Trees, Binary Tree, Binary Search Tree, Searching in BST, Insertion in BST, Inor ... - Post Class",
+        "course_hash": "91e1m6g9ixla",
+        "question_hash": "xqgx40fobycl",
+        "question_title": "Inorder Predecessor and Successor in BST",
+        "earned_points": 0,
+        "earnable_points": 20,
+        "attempt_status": 2
+      },
+      {
+        "assignment_hash": "6iuxvci0dkgu",
+        "assignment_title": "Trees, Binary Tree, Binary Search Tree, Searching in BST, Insertion in BST, Inor ... - Post Class",
+        "course_hash": "91e1m6g9ixla",
+        "question_hash": "abhqhn6j2wdz",
+        "question_title": "Find Floor and Ceil in a BST",
+        "earned_points": 10,
+        "earnable_points": 20,
+        "attempt_status": 3
+      },
+      {
+        "assignment_hash": "6iuxvci0dkgu",
+        "assignment_title": "Trees, Binary Tree, Binary Search Tree, Searching in BST, Insertion in BST, Inor ... - Post Class",
+        "course_hash": "91e1m6g9ixla",
+        "question_hash": "91k4dpbv9061",
+        "question_title": "Update keys in a BST",
+        "earned_points": 20,
+        "earnable_points": 40,
+        "attempt_status": 3
+      },
+      {
+        "assignment_hash": "vsxb89mimfkv",
+        "assignment_title": "Trees, Binary Tree, Binary Search Tree, Searching in BST, Insertion in BST, Inor ... - In Class",
+        "course_hash": "91e1m6g9ixla",
+        "question_hash": "iummyfc3ij15",
+        "question_title": "Searching a key in a Binary Search Tree",
+        "earned_points": 20,
+        "earnable_points": 40,
+        "attempt_status": 3
+      },
+      {
+        "assignment_hash": "vsxb89mimfkv",
+        "assignment_title": "Trees, Binary Tree, Binary Search Tree, Searching in BST, Insertion in BST, Inor ... - In Class",
+        "course_hash": "91e1m6g9ixla",
+        "question_hash": "p4rvgexq9z0j",
+        "question_title": "Insertion into BST",
+        "earned_points": 10,
+        "earnable_points": 20,
+        "attempt_status": 3
+      },
+      {
+        "assignment_hash": "blfvfhpxg10u",
+        "assignment_title": "Sorting Algorithms, Quick Sort, Time Complexity Analysis - Post Class",
+        "course_hash": "91e1m6g9ixla",
+        "question_hash": "uraqr31en4we",
+        "question_title": "Partition the Array Using First Element as Pivot",
+        "earned_points": 10,
+        "earnable_points": 20,
+        "attempt_status": 3
+      },
+      {
+        "assignment_hash": "blfvfhpxg10u",
+        "assignment_title": "Sorting Algorithms, Quick Sort, Time Complexity Analysis - Post Class",
+        "course_hash": "91e1m6g9ixla",
+        "question_hash": "rwtt4bgcfyji",
+        "question_title": "Count the Number of Potential Pivots",
+        "earned_points": 20,
+        "earnable_points": 40,
+        "attempt_status": 3
+      },
+      {
+        "assignment_hash": "blfvfhpxg10u",
+        "assignment_title": "Sorting Algorithms, Quick Sort, Time Complexity Analysis - Post Class",
+        "course_hash": "91e1m6g9ixla",
+        "question_hash": "zwd0t4sgwkm9",
+        "question_title": "Quick Select (Kth Smallest)",
+        "earned_points": 20,
+        "earnable_points": 40,
+        "attempt_status": 3
+      }
+    ]
+  },
+  "b2dw0kdg00ss": {
+    "title": "Newton School of Technology'25 (RU) - Data Engineering - E",
+    "total_q": 176,
+    "solved_q": 117,
+    "earned": 5500,
+    "earnable": 6360,
+    "unsolved": [
+      {
+        "assignment_hash": "pcn5f33mvrq3",
+        "assignment_title": "DE End Sem Practice Questions 2026",
+        "course_hash": "b2dw0kdg00ss",
+        "question_hash": "lkj43ovxy8xh",
+        "question_title": "[Day 8] Not streaming anywhere",
+        "earned_points": 0,
+        "earnable_points": 40,
+        "attempt_status": 2
+      },
+      {
+        "assignment_hash": "kfq4r623zs1d",
+        "assignment_title": "MongoDB Aggregation, MongoDB Aggregation Methods, $match, $group, $sort, $lookup ... - Post Class",
+        "course_hash": "b2dw0kdg00ss",
+        "question_hash": "7etvl33vygdk",
+        "question_title": "Mongo Lookup",
+        "earned_points": 10,
+        "earnable_points": 20,
+        "attempt_status": 3
+      },
+      {
+        "assignment_hash": "kfq4r623zs1d",
+        "assignment_title": "MongoDB Aggregation, MongoDB Aggregation Methods, $match, $group, $sort, $lookup ... - Post Class",
+        "course_hash": "b2dw0kdg00ss",
+        "question_hash": "3uyd3ank6dot",
+        "question_title": "Grouping Mongodb",
+        "earned_points": 10,
+        "earnable_points": 20,
+        "attempt_status": 3
+      },
+      {
+        "assignment_hash": "kfq4r623zs1d",
+        "assignment_title": "MongoDB Aggregation, MongoDB Aggregation Methods, $match, $group, $sort, $lookup ... - Post Class",
+        "course_hash": "b2dw0kdg00ss",
+        "question_hash": "qsqicaxqz0sw",
+        "question_title": "Department-Wise Salary Insights with Employee Count & Filtering",
+        "earned_points": 20,
+        "earnable_points": 40,
+        "attempt_status": 3
+      },
+      {
+        "assignment_hash": "kfq4r623zs1d",
+        "assignment_title": "MongoDB Aggregation, MongoDB Aggregation Methods, $match, $group, $sort, $lookup ... - Post Class",
+        "course_hash": "b2dw0kdg00ss",
+        "question_hash": "ciyy1qtz8rae",
+        "question_title": "Mongo Lookup with 3 Tables",
+        "earned_points": 30,
+        "earnable_points": 60,
+        "attempt_status": 3
+      },
+      {
+        "assignment_hash": "4551bfjones6",
+        "assignment_title": "Array Field Query, MongoDB Data Modeling, Embedded Documents, Referencing Docume ... - Post Class",
+        "course_hash": "b2dw0kdg00ss",
+        "question_hash": "a9n0tlblwo2g",
+        "question_title": "Orders embedding",
+        "earned_points": 10,
+        "earnable_points": 20,
+        "attempt_status": 3
+      },
+      {
+        "assignment_hash": "4551bfjones6",
+        "assignment_title": "Array Field Query, MongoDB Data Modeling, Embedded Documents, Referencing Docume ... - Post Class",
+        "course_hash": "b2dw0kdg00ss",
+        "question_hash": "jjs3av8lnkev",
+        "question_title": "Mongo Optional",
+        "earned_points": 0,
+        "earnable_points": 20,
+        "attempt_status": 2
+      },
+      {
+        "assignment_hash": "4551bfjones6",
+        "assignment_title": "Array Field Query, MongoDB Data Modeling, Embedded Documents, Referencing Docume ... - Post Class",
+        "course_hash": "b2dw0kdg00ss",
+        "question_hash": "dvyn72kvngy1",
+        "question_title": "Mongo Aggr",
+        "earned_points": 0,
+        "earnable_points": 20,
+        "attempt_status": 2
+      },
+      {
+        "assignment_hash": "4551bfjones6",
+        "assignment_title": "Array Field Query, MongoDB Data Modeling, Embedded Documents, Referencing Docume ... - Post Class",
+        "course_hash": "b2dw0kdg00ss",
+        "question_hash": "4geatkxfip3e",
+        "question_title": "HealthPlus \u2013 Patient Records",
+        "earned_points": 20,
+        "earnable_points": 40,
+        "attempt_status": 3
+      },
+      {
+        "assignment_hash": "4551bfjones6",
+        "assignment_title": "Array Field Query, MongoDB Data Modeling, Embedded Documents, Referencing Docume ... - Post Class",
+        "course_hash": "b2dw0kdg00ss",
+        "question_hash": "kfxb4vhp2f0g",
+        "question_title": "RentEasy \u2013 Property Listings",
+        "earned_points": 20,
+        "earnable_points": 40,
+        "attempt_status": 3
+      },
+      {
+        "assignment_hash": "4551bfjones6",
+        "assignment_title": "Array Field Query, MongoDB Data Modeling, Embedded Documents, Referencing Docume ... - Post Class",
+        "course_hash": "b2dw0kdg00ss",
+        "question_hash": "y9q7k1ap4skx",
+        "question_title": "Adventure Game Database",
+        "earned_points": 30,
+        "earnable_points": 60,
+        "attempt_status": 3
+      },
+      {
+        "assignment_hash": "xrd6sj656b5e",
+        "assignment_title": "Update Method, Delete Method, MongoDB Query Operators, Update Operators, Compari ... - Post Class",
+        "course_hash": "b2dw0kdg00ss",
+        "question_hash": "p5iumoyfxaee",
+        "question_title": "GPA and department",
+        "earned_points": 10,
+        "earnable_points": 20,
+        "attempt_status": 3
+      },
+      {
+        "assignment_hash": "xrd6sj656b5e",
+        "assignment_title": "Update Method, Delete Method, MongoDB Query Operators, Update Operators, Compari ... - Post Class",
+        "course_hash": "b2dw0kdg00ss",
+        "question_hash": "4fo7ydznmmpb",
+        "question_title": "Increase the age of all students by 1",
+        "earned_points": 10,
+        "earnable_points": 20,
+        "attempt_status": 3
+      },
+      {
+        "assignment_hash": "xrd6sj656b5e",
+        "assignment_title": "Update Method, Delete Method, MongoDB Query Operators, Update Operators, Compari ... - Post Class",
+        "course_hash": "b2dw0kdg00ss",
+        "question_hash": "zzpuxhufy2wh",
+        "question_title": "Delete an Employee Record",
+        "earned_points": 10,
+        "earnable_points": 20,
+        "attempt_status": 3
+      },
+      {
+        "assignment_hash": "xrd6sj656b5e",
+        "assignment_title": "Update Method, Delete Method, MongoDB Query Operators, Update Operators, Compari ... - Post Class",
+        "course_hash": "b2dw0kdg00ss",
+        "question_hash": "5jolxil44p4t",
+        "question_title": "Delete many Products",
+        "earned_points": 10,
+        "earnable_points": 20,
+        "attempt_status": 3
+      },
+      {
+        "assignment_hash": "xrd6sj656b5e",
+        "assignment_title": "Update Method, Delete Method, MongoDB Query Operators, Update Operators, Compari ... - Post Class",
+        "course_hash": "b2dw0kdg00ss",
+        "question_hash": "0zldre66ujho",
+        "question_title": "Delete and Update Employees Based on Salary",
+        "earned_points": 20,
+        "earnable_points": 40,
+        "attempt_status": 3
+      },
+      {
+        "assignment_hash": "xrd6sj656b5e",
+        "assignment_title": "Update Method, Delete Method, MongoDB Query Operators, Update Operators, Compari ... - Post Class",
+        "course_hash": "b2dw0kdg00ss",
+        "question_hash": "mp6l0637ru1z",
+        "question_title": "Fix Mistaken Student Record",
+        "earned_points": 20,
+        "earnable_points": 40,
+        "attempt_status": 3
+      },
+      {
+        "assignment_hash": "xrd6sj656b5e",
+        "assignment_title": "Update Method, Delete Method, MongoDB Query Operators, Update Operators, Compari ... - Post Class",
+        "course_hash": "b2dw0kdg00ss",
+        "question_hash": "qnxxvd6jcosn",
+        "question_title": "Add Availability Field to All Books",
+        "earned_points": 20,
+        "earnable_points": 40,
+        "attempt_status": 3
+      },
+      {
+        "assignment_hash": "8ny0hh1f5izn",
+        "assignment_title": "MongoDB Introduction, SQL vs NoSQL, Introduction to MongoDB, MongoDB Tools, Mong ... - Post Class",
+        "course_hash": "b2dw0kdg00ss",
+        "question_hash": "nskz2c3vfg2z",
+        "question_title": "New Student in SchoolDB",
+        "earned_points": 10,
+        "earnable_points": 20,
+        "attempt_status": 3
+      },
+      {
+        "assignment_hash": "8ny0hh1f5izn",
+        "assignment_title": "MongoDB Introduction, SQL vs NoSQL, Introduction to MongoDB, MongoDB Tools, Mong ... - Post Class",
+        "course_hash": "b2dw0kdg00ss",
+        "question_hash": "vdp1nkdbq90m",
+        "question_title": "Find the first book",
+        "earned_points": 10,
+        "earnable_points": 20,
+        "attempt_status": 3
+      },
+      {
+        "assignment_hash": "8ny0hh1f5izn",
+        "assignment_title": "MongoDB Introduction, SQL vs NoSQL, Introduction to MongoDB, MongoDB Tools, Mong ... - Post Class",
+        "course_hash": "b2dw0kdg00ss",
+        "question_hash": "omhedaj7vyv2",
+        "question_title": "Add Today\u2019s Dinner Menu to the Dining Hall Collection",
+        "earned_points": 0,
+        "earnable_points": 20,
+        "attempt_status": 2
+      },
+      {
+        "assignment_hash": "8ny0hh1f5izn",
+        "assignment_title": "MongoDB Introduction, SQL vs NoSQL, Introduction to MongoDB, MongoDB Tools, Mong ... - Post Class",
+        "course_hash": "b2dw0kdg00ss",
+        "question_hash": "w5fdp28qc0x0",
+        "question_title": "Saturday\u2019s Movie Night to Your Weekend Plans",
+        "earned_points": 0,
+        "earnable_points": 20,
+        "attempt_status": 2
+      },
+      {
+        "assignment_hash": "8ny0hh1f5izn",
+        "assignment_title": "MongoDB Introduction, SQL vs NoSQL, Introduction to MongoDB, MongoDB Tools, Mong ... - Post Class",
+        "course_hash": "b2dw0kdg00ss",
+        "question_hash": "3kyvrsm69h68",
+        "question_title": "Home Routine",
+        "earned_points": 10,
+        "earnable_points": 20,
+        "attempt_status": 3
+      },
+      {
+        "assignment_hash": "j8y74sxdrv76",
+        "assignment_title": "SQL Joins, INNER JOIN, LEFT JOIN, SELF JOIN, Multiple Joins, SQL Set Operations, ... - In Class",
+        "course_hash": "b2dw0kdg00ss",
+        "question_hash": "cucu0r2ib004",
+        "question_title": "Joining Customers to Their Accounts",
+        "earned_points": 10,
+        "earnable_points": 20,
+        "attempt_status": 3
+      },
+      {
+        "assignment_hash": "j8y74sxdrv76",
+        "assignment_title": "SQL Joins, INNER JOIN, LEFT JOIN, SELF JOIN, Multiple Joins, SQL Set Operations, ... - In Class",
+        "course_hash": "b2dw0kdg00ss",
+        "question_hash": "nm2ef0lknhtd",
+        "question_title": "Listing Every Customer Including Those With No Account",
+        "earned_points": 10,
+        "earnable_points": 20,
+        "attempt_status": 3
+      },
+      {
+        "assignment_hash": "uk82gbsc1tqa",
+        "assignment_title": "SQL Subqueries, Non-Correlated Subqueries, Correlated Subqueries - Post Class",
+        "course_hash": "b2dw0kdg00ss",
+        "question_hash": "c1tm7az6xqzv",
+        "question_title": "ACCOUNTS 4",
+        "earned_points": 10,
+        "earnable_points": 20,
+        "attempt_status": 3
+      },
+      {
+        "assignment_hash": "uk82gbsc1tqa",
+        "assignment_title": "SQL Subqueries, Non-Correlated Subqueries, Correlated Subqueries - Post Class",
+        "course_hash": "b2dw0kdg00ss",
+        "question_hash": "32f05k97m88v",
+        "question_title": "ACCOUNTS 5",
+        "earned_points": 10,
+        "earnable_points": 20,
+        "attempt_status": 3
+      },
+      {
+        "assignment_hash": "uk82gbsc1tqa",
+        "assignment_title": "SQL Subqueries, Non-Correlated Subqueries, Correlated Subqueries - Post Class",
+        "course_hash": "b2dw0kdg00ss",
+        "question_hash": "1fo8pyyvy62b",
+        "question_title": "BANK_ACCOUNTS 1",
+        "earned_points": 10,
+        "earnable_points": 20,
+        "attempt_status": 3
+      },
+      {
+        "assignment_hash": "uk82gbsc1tqa",
+        "assignment_title": "SQL Subqueries, Non-Correlated Subqueries, Correlated Subqueries - Post Class",
+        "course_hash": "b2dw0kdg00ss",
+        "question_hash": "rvc9por5v68x",
+        "question_title": "Average balance",
+        "earned_points": 10,
+        "earnable_points": 20,
+        "attempt_status": 3
+      },
+      {
+        "assignment_hash": "uk82gbsc1tqa",
+        "assignment_title": "SQL Subqueries, Non-Correlated Subqueries, Correlated Subqueries - Post Class",
+        "course_hash": "b2dw0kdg00ss",
+        "question_hash": "p6v3x51do6jj",
+        "question_title": "BANK_ACCOUNTS 2",
+        "earned_points": 20,
+        "earnable_points": 40,
+        "attempt_status": 3
+      },
+      {
+        "assignment_hash": "nwyh3k1cm0tx",
+        "assignment_title": "SQL Window Functions, Introduction of Window Function, Window Functions and Appl ... - Post Class",
+        "course_hash": "b2dw0kdg00ss",
+        "question_hash": "0rh737wal55u",
+        "question_title": "Top-3 Accounts per Branch",
+        "earned_points": 10,
+        "earnable_points": 20,
+        "attempt_status": 3
+      },
+      {
+        "assignment_hash": "nwyh3k1cm0tx",
+        "assignment_title": "SQL Window Functions, Introduction of Window Function, Window Functions and Appl ... - Post Class",
+        "course_hash": "b2dw0kdg00ss",
+        "question_hash": "6g42v2n620wz",
+        "question_title": "Month-on-Month Balance Trend",
+        "earned_points": 20,
+        "earnable_points": 40,
+        "attempt_status": 3
+      },
+      {
+        "assignment_hash": "nwyh3k1cm0tx",
+        "assignment_title": "SQL Window Functions, Introduction of Window Function, Window Functions and Appl ... - Post Class",
+        "course_hash": "b2dw0kdg00ss",
+        "question_hash": "270kaexscx0a",
+        "question_title": "Newton Bank Duplicate Account Cleanup",
+        "earned_points": 20,
+        "earnable_points": 40,
+        "attempt_status": 3
+      },
+      {
+        "assignment_hash": "nwyh3k1cm0tx",
+        "assignment_title": "SQL Window Functions, Introduction of Window Function, Window Functions and Appl ... - Post Class",
+        "course_hash": "b2dw0kdg00ss",
+        "question_hash": "4wyv8u73s4lm",
+        "question_title": "Cumulative Balance Running Total",
+        "earned_points": 30,
+        "earnable_points": 60,
+        "attempt_status": 3
+      },
+      {
+        "assignment_hash": "litr7firhnwp",
+        "assignment_title": "SQL Window Functions, Introduction of Window Function, Window Functions and Appl ... - In Class",
+        "course_hash": "b2dw0kdg00ss",
+        "question_hash": "2fxewrprmdci",
+        "question_title": "Account Balance Ranking System",
+        "earned_points": 10,
+        "earnable_points": 20,
+        "attempt_status": 3
+      },
+      {
+        "assignment_hash": "litr7firhnwp",
+        "assignment_title": "SQL Window Functions, Introduction of Window Function, Window Functions and Appl ... - In Class",
+        "course_hash": "b2dw0kdg00ss",
+        "question_hash": "p25nku71il4g",
+        "question_title": "Newton Bank: Window vs GROUP BY Contrast",
+        "earned_points": 10,
+        "earnable_points": 20,
+        "attempt_status": 3
+      },
+      {
+        "assignment_hash": "litr7firhnwp",
+        "assignment_title": "SQL Window Functions, Introduction of Window Function, Window Functions and Appl ... - In Class",
+        "course_hash": "b2dw0kdg00ss",
+        "question_hash": "r3gst06oqrlq",
+        "question_title": "Balance Quartile Assignment",
+        "earned_points": 10,
+        "earnable_points": 20,
+        "attempt_status": 3
+      },
+      {
+        "assignment_hash": "litr7firhnwp",
+        "assignment_title": "SQL Window Functions, Introduction of Window Function, Window Functions and Appl ... - In Class",
+        "course_hash": "b2dw0kdg00ss",
+        "question_hash": "jm47i894peng",
+        "question_title": "Branch-Level Balance Ranking",
+        "earned_points": 10,
+        "earnable_points": 20,
+        "attempt_status": 3
+      },
+      {
+        "assignment_hash": "x5sgytio5mfv",
+        "assignment_title": "SQL Grouping, SQL Conditional Logic, Aggregate Functions, GROUP BY Clause, HAVIN ... - Post Class",
+        "course_hash": "b2dw0kdg00ss",
+        "question_hash": "llz2x7setqx6",
+        "question_title": "Region Activity Breakdown",
+        "earned_points": 10,
+        "earnable_points": 20,
+        "attempt_status": 3
+      },
+      {
+        "assignment_hash": "x5sgytio5mfv",
+        "assignment_title": "SQL Grouping, SQL Conditional Logic, Aggregate Functions, GROUP BY Clause, HAVIN ... - Post Class",
+        "course_hash": "b2dw0kdg00ss",
+        "question_hash": "bp80idps2bvv",
+        "question_title": "Account Tier Revenue Analysis",
+        "earned_points": 10,
+        "earnable_points": 20,
+        "attempt_status": 3
+      },
+      {
+        "assignment_hash": "x5sgytio5mfv",
+        "assignment_title": "SQL Grouping, SQL Conditional Logic, Aggregate Functions, GROUP BY Clause, HAVIN ... - Post Class",
+        "course_hash": "b2dw0kdg00ss",
+        "question_hash": "5ms4ein4m93n",
+        "question_title": "Multi-Dimension Player Grid",
+        "earned_points": 10,
+        "earnable_points": 20,
+        "attempt_status": 3
+      },
+      {
+        "assignment_hash": "x5sgytio5mfv",
+        "assignment_title": "SQL Grouping, SQL Conditional Logic, Aggregate Functions, GROUP BY Clause, HAVIN ... - Post Class",
+        "course_hash": "b2dw0kdg00ss",
+        "question_hash": "wk57zavjnuf7",
+        "question_title": "GridStrike Cashback Eligibility Engine",
+        "earned_points": 20,
+        "earnable_points": 40,
+        "attempt_status": 3
+      },
+      {
+        "assignment_hash": "k9tvroyil0ew",
+        "assignment_title": "String Functions, Numeric Functions, Date Functions, NULL Handling - Post Class",
+        "course_hash": "b2dw0kdg00ss",
+        "question_hash": "yq162wcelars",
+        "question_title": "Employee Directory Generator",
+        "earned_points": 20,
+        "earnable_points": 40,
+        "attempt_status": 3
+      },
+      {
+        "assignment_hash": "k9tvroyil0ew",
+        "assignment_title": "String Functions, Numeric Functions, Date Functions, NULL Handling - Post Class",
+        "course_hash": "b2dw0kdg00ss",
+        "question_hash": "u20ypitehuhr",
+        "question_title": "Subscription Expiry Management",
+        "earned_points": 20,
+        "earnable_points": 40,
+        "attempt_status": 3
+      },
+      {
+        "assignment_hash": "f5i3digpp4o5",
+        "assignment_title": "String Functions, Numeric Functions, Date Functions, NULL Handling - In Class",
+        "course_hash": "b2dw0kdg00ss",
+        "question_hash": "o8dhap6wh3bj",
+        "question_title": "Salary Formatting System",
+        "earned_points": 10,
+        "earnable_points": 20,
+        "attempt_status": 3
+      },
+      {
+        "assignment_hash": "f5i3digpp4o5",
+        "assignment_title": "String Functions, Numeric Functions, Date Functions, NULL Handling - In Class",
+        "course_hash": "b2dw0kdg00ss",
+        "question_hash": "0an8x2k26d7e",
+        "question_title": "Customer Name Standardization Q",
+        "earned_points": 10,
+        "earnable_points": 20,
+        "attempt_status": 3
+      },
+      {
+        "assignment_hash": "f5i3digpp4o5",
+        "assignment_title": "String Functions, Numeric Functions, Date Functions, NULL Handling - In Class",
+        "course_hash": "b2dw0kdg00ss",
+        "question_hash": "8hyh6gfenk0i",
+        "question_title": "Employee Data Analysis Q",
+        "earned_points": 10,
+        "earnable_points": 20,
+        "attempt_status": 3
+      },
+      {
+        "assignment_hash": "isdaln0eusbg",
+        "assignment_title": "SELECT, WHERE, SQL Operators, LIKE & Wildcards, ORDER BY, LIMIT, SQL Functions - Post Class",
+        "course_hash": "b2dw0kdg00ss",
+        "question_hash": "pa8u9vybb047",
+        "question_title": "Find Distinct Product Categories",
+        "earned_points": 10,
+        "earnable_points": 20,
+        "attempt_status": 3
+      },
+      {
+        "assignment_hash": "isdaln0eusbg",
+        "assignment_title": "SELECT, WHERE, SQL Operators, LIKE & Wildcards, ORDER BY, LIMIT, SQL Functions - Post Class",
+        "course_hash": "b2dw0kdg00ss",
+        "question_hash": "eybg4i4k9yks",
+        "question_title": "Customer Name Pattern Matching",
+        "earned_points": 10,
+        "earnable_points": 20,
+        "attempt_status": 3
+      },
+      {
+        "assignment_hash": "isdaln0eusbg",
+        "assignment_title": "SELECT, WHERE, SQL Operators, LIKE & Wildcards, ORDER BY, LIMIT, SQL Functions - Post Class",
+        "course_hash": "b2dw0kdg00ss",
+        "question_hash": "ll4qkfdf5pwn",
+        "question_title": "Electronics Inventory Audit",
+        "earned_points": 10,
+        "earnable_points": 20,
+        "attempt_status": 3
+      },
+      {
+        "assignment_hash": "isdaln0eusbg",
+        "assignment_title": "SELECT, WHERE, SQL Operators, LIKE & Wildcards, ORDER BY, LIMIT, SQL Functions - Post Class",
+        "course_hash": "b2dw0kdg00ss",
+        "question_hash": "oo3tpx1wrlrd",
+        "question_title": "Swiggy Restaurant Locator",
+        "earned_points": 10,
+        "earnable_points": 20,
+        "attempt_status": 3
+      },
+      {
+        "assignment_hash": "isdaln0eusbg",
+        "assignment_title": "SELECT, WHERE, SQL Operators, LIKE & Wildcards, ORDER BY, LIMIT, SQL Functions - Post Class",
+        "course_hash": "b2dw0kdg00ss",
+        "question_hash": "rcl0tejny2t9",
+        "question_title": "Scholarship Eligibility Checker",
+        "earned_points": 20,
+        "earnable_points": 40,
+        "attempt_status": 3
+      },
+      {
+        "assignment_hash": "yc4cssawheix",
+        "assignment_title": "SELECT, WHERE, SQL Operators, LIKE & Wildcards, ORDER BY, LIMIT, SQL Functions - In Class",
+        "course_hash": "b2dw0kdg00ss",
+        "question_hash": "7kp681mkhgfz",
+        "question_title": "College - STUDENT TABLE",
+        "earned_points": 10,
+        "earnable_points": 20,
+        "attempt_status": 3
+      },
+      {
+        "assignment_hash": "yc4cssawheix",
+        "assignment_title": "SELECT, WHERE, SQL Operators, LIKE & Wildcards, ORDER BY, LIMIT, SQL Functions - In Class",
+        "course_hash": "b2dw0kdg00ss",
+        "question_hash": "zzodh5shh5cp",
+        "question_title": "E-commerce analysis",
+        "earned_points": 10,
+        "earnable_points": 20,
+        "attempt_status": 3
+      },
+      {
+        "assignment_hash": "yc4cssawheix",
+        "assignment_title": "SELECT, WHERE, SQL Operators, LIKE & Wildcards, ORDER BY, LIMIT, SQL Functions - In Class",
+        "course_hash": "b2dw0kdg00ss",
+        "question_hash": "jmi3gxf4juri",
+        "question_title": "Employee Performance Evaluation 1",
+        "earned_points": 10,
+        "earnable_points": 20,
+        "attempt_status": 3
+      },
+      {
+        "assignment_hash": "yc4cssawheix",
+        "assignment_title": "SELECT, WHERE, SQL Operators, LIKE & Wildcards, ORDER BY, LIMIT, SQL Functions - In Class",
+        "course_hash": "b2dw0kdg00ss",
+        "question_hash": "iux0vwibwxf5",
+        "question_title": "STUDENT_SCHOLARSHIP ANALYSIS",
+        "earned_points": 20,
+        "earnable_points": 40,
+        "attempt_status": 3
+      },
+      {
+        "assignment_hash": "k4lb6eq5a3go",
+        "assignment_title": "Introduction to SQL, DDL, DML, TCL, DCL - Post Class",
+        "course_hash": "b2dw0kdg00ss",
+        "question_hash": "vwedqmu9dwg0",
+        "question_title": "Alter Table 1",
+        "earned_points": 10,
+        "earnable_points": 20,
+        "attempt_status": 3
+      },
+      {
+        "assignment_hash": "k4lb6eq5a3go",
+        "assignment_title": "Introduction to SQL, DDL, DML, TCL, DCL - Post Class",
+        "course_hash": "b2dw0kdg00ss",
+        "question_hash": "sqqzfmk8da3f",
+        "question_title": "Library Database Management",
+        "earned_points": 10,
+        "earnable_points": 20,
+        "attempt_status": 3
+      },
+      {
+        "assignment_hash": "k4lb6eq5a3go",
+        "assignment_title": "Introduction to SQL, DDL, DML, TCL, DCL - Post Class",
+        "course_hash": "b2dw0kdg00ss",
+        "question_hash": "fkvj8du2zega",
+        "question_title": "SQL \u2013 Transaction Management 1",
+        "earned_points": 10,
+        "earnable_points": 20,
+        "attempt_status": 3
+      }
+    ]
+  },
+  "fvsx6xh5lpvp": {
+    "title": "Newton School of Technology'25 (RU) - Advanced Programming - E",
+    "total_q": 102,
+    "solved_q": 11,
+    "earned": 1430,
+    "earnable": 3000,
+    "unsolved": [
+      {
+        "assignment_hash": "n7rszl361mts",
+        "assignment_title": "AP Diwali Break Practice Questions",
+        "course_hash": "fvsx6xh5lpvp",
+        "question_hash": "794l71zec3im",
+        "question_title": "Implement Role-Based Access Control",
+        "earned_points": 20,
+        "earnable_points": 40,
+        "attempt_status": 3
+      },
+      {
+        "assignment_hash": "n7rszl361mts",
+        "assignment_title": "AP Diwali Break Practice Questions",
+        "course_hash": "fvsx6xh5lpvp",
+        "question_hash": "z5ax6omtknn9",
+        "question_title": "Build a Task Management API",
+        "earned_points": 30,
+        "earnable_points": 60,
+        "attempt_status": 3
+      },
+      {
+        "assignment_hash": "n7rszl361mts",
+        "assignment_title": "AP Diwali Break Practice Questions",
+        "course_hash": "fvsx6xh5lpvp",
+        "question_hash": "9byi40irgwky",
+        "question_title": "Build User Authentication APIs - Hashing",
+        "earned_points": 20,
+        "earnable_points": 40,
+        "attempt_status": 3
+      },
+      {
+        "assignment_hash": "n7rszl361mts",
+        "assignment_title": "AP Diwali Break Practice Questions",
+        "course_hash": "fvsx6xh5lpvp",
+        "question_hash": "gfmwudfgzsko",
+        "question_title": "Login and Get a Token",
+        "earned_points": 0,
+        "earnable_points": 20,
+        "attempt_status": 2
+      },
+      {
+        "assignment_hash": "1a302iy12ctz",
+        "assignment_title": "Token Based Authentication, Authentication Middleware, JSON Web Tokens, Modern A ... - Post Class",
+        "course_hash": "fvsx6xh5lpvp",
+        "question_hash": "b5541s60rxi2",
+        "question_title": "Middleware Token",
+        "earned_points": 10,
+        "earnable_points": 20,
+        "attempt_status": 3
+      },
+      {
+        "assignment_hash": "1a302iy12ctz",
+        "assignment_title": "Token Based Authentication, Authentication Middleware, JSON Web Tokens, Modern A ... - Post Class",
+        "course_hash": "fvsx6xh5lpvp",
+        "question_hash": "v941h3xp96o4",
+        "question_title": "Login api with protected middleware",
+        "earned_points": 30,
+        "earnable_points": 60,
+        "attempt_status": 3
+      },
+      {
+        "assignment_hash": "4oq0ch4kn6n1",
+        "assignment_title": "Token Based Authentication, JSON Web Tokens, Authentication Middleware, Modern A ... - In Class",
+        "course_hash": "fvsx6xh5lpvp",
+        "question_hash": "gfmwudfgzsko",
+        "question_title": "Login and Get a Token",
+        "earned_points": 0,
+        "earnable_points": 20,
+        "attempt_status": 2
+      },
+      {
+        "assignment_hash": "ei0b6rv1kzcn",
+        "assignment_title": "Authentication Persistence, Cookies, Session Based Authentication - Post Class",
+        "course_hash": "fvsx6xh5lpvp",
+        "question_hash": "7lrpavwwf9an",
+        "question_title": "Cookie Parser",
+        "earned_points": 10,
+        "earnable_points": 20,
+        "attempt_status": 3
+      },
+      {
+        "assignment_hash": "ei0b6rv1kzcn",
+        "assignment_title": "Authentication Persistence, Cookies, Session Based Authentication - Post Class",
+        "course_hash": "fvsx6xh5lpvp",
+        "question_hash": "0npofrburbnj",
+        "question_title": "Visit Counter",
+        "earned_points": 0,
+        "earnable_points": 40,
+        "attempt_status": 2
+      },
+      {
+        "assignment_hash": "ud6udau2lqq8",
+        "assignment_title": "Authentication Persistence, Cookies, Session Based Authentication - In Class",
+        "course_hash": "fvsx6xh5lpvp",
+        "question_hash": "z4pmho9ravso",
+        "question_title": "Implementing Theme Preferences Using Cookies in Express.js",
+        "earned_points": 10,
+        "earnable_points": 20,
+        "attempt_status": 3
+      },
+      {
+        "assignment_hash": "sspwnswb7hpg",
+        "assignment_title": "Authentication, Authentication Factors, Why Authentication?, Authentication flow ... - Post Class",
+        "course_hash": "fvsx6xh5lpvp",
+        "question_hash": "tjgkgnq591sq",
+        "question_title": "Basic User Authentication",
+        "earned_points": 10,
+        "earnable_points": 20,
+        "attempt_status": 3
+      },
+      {
+        "assignment_hash": "sspwnswb7hpg",
+        "assignment_title": "Authentication, Authentication Factors, Why Authentication?, Authentication flow ... - Post Class",
+        "course_hash": "fvsx6xh5lpvp",
+        "question_hash": "ty11qj8516ht",
+        "question_title": "Secure Password Modification",
+        "earned_points": 10,
+        "earnable_points": 20,
+        "attempt_status": 3
+      },
+      {
+        "assignment_hash": "sspwnswb7hpg",
+        "assignment_title": "Authentication, Authentication Factors, Why Authentication?, Authentication flow ... - Post Class",
+        "course_hash": "fvsx6xh5lpvp",
+        "question_hash": "db0khivwsos1",
+        "question_title": "Secure Password Modification (No Reusing Previous Password)",
+        "earned_points": 0,
+        "earnable_points": 40,
+        "attempt_status": 2
+      },
+      {
+        "assignment_hash": "sspwnswb7hpg",
+        "assignment_title": "Authentication, Authentication Factors, Why Authentication?, Authentication flow ... - Post Class",
+        "course_hash": "fvsx6xh5lpvp",
+        "question_hash": "mbupyskuui5k",
+        "question_title": "Secure Analytics Route Authentication",
+        "earned_points": 30,
+        "earnable_points": 60,
+        "attempt_status": 3
+      },
+      {
+        "assignment_hash": "op3dyktehzvb",
+        "assignment_title": "Authentication, Authentication Factors, Why Authentication?, Authentication flow ... - In Class",
+        "course_hash": "fvsx6xh5lpvp",
+        "question_hash": "l8eu09ip9bvf",
+        "question_title": "Build User Authentication APIs",
+        "earned_points": 10,
+        "earnable_points": 20,
+        "attempt_status": 3
+      },
+      {
+        "assignment_hash": "op3dyktehzvb",
+        "assignment_title": "Authentication, Authentication Factors, Why Authentication?, Authentication flow ... - In Class",
+        "course_hash": "fvsx6xh5lpvp",
+        "question_hash": "9byi40irgwky",
+        "question_title": "Build User Authentication APIs - Hashing",
+        "earned_points": 0,
+        "earnable_points": 40,
+        "attempt_status": 1
+      },
+      {
+        "assignment_hash": "ov7pklbeg2hf",
+        "assignment_title": "Prisma Seeding - Post Class",
+        "course_hash": "fvsx6xh5lpvp",
+        "question_hash": "yfb5dr63o4o2",
+        "question_title": "Prisma Seeding",
+        "earned_points": 0,
+        "earnable_points": 20,
+        "attempt_status": 2
+      },
+      {
+        "assignment_hash": "ov7pklbeg2hf",
+        "assignment_title": "Prisma Seeding - Post Class",
+        "course_hash": "fvsx6xh5lpvp",
+        "question_hash": "6od3mmxziqd9",
+        "question_title": "Seeding - One-To-One Relationship",
+        "earned_points": 0,
+        "earnable_points": 20,
+        "attempt_status": 2
+      },
+      {
+        "assignment_hash": "ov7pklbeg2hf",
+        "assignment_title": "Prisma Seeding - Post Class",
+        "course_hash": "fvsx6xh5lpvp",
+        "question_hash": "x66j28swr6xv",
+        "question_title": "Seed a Task",
+        "earned_points": 10,
+        "earnable_points": 20,
+        "attempt_status": 3
+      },
+      {
+        "assignment_hash": "ovllngwm3qob",
+        "assignment_title": "Revision questions",
+        "course_hash": "fvsx6xh5lpvp",
+        "question_hash": "r0faqtorle1x",
+        "question_title": "Part 2: Attendance Logger using File System",
+        "earned_points": 30,
+        "earnable_points": 60,
+        "attempt_status": 3
+      },
+      {
+        "assignment_hash": "yyib11uif8i0",
+        "assignment_title": "Advanced Prisma, Prisma CRUD - Post Class",
+        "course_hash": "fvsx6xh5lpvp",
+        "question_hash": "lh7andybfm6f",
+        "question_title": "Build a WebSeries Table Using Prisma",
+        "earned_points": 0,
+        "earnable_points": 40,
+        "attempt_status": 2
+      },
+      {
+        "assignment_hash": "yyib11uif8i0",
+        "assignment_title": "Advanced Prisma, Prisma CRUD - Post Class",
+        "course_hash": "fvsx6xh5lpvp",
+        "question_hash": "jh94to8mpxj9",
+        "question_title": "Create a Prisma User Model for WebSeries",
+        "earned_points": 0,
+        "earnable_points": 40,
+        "attempt_status": 2
+      },
+      {
+        "assignment_hash": "zvlj5j86p4rf",
+        "assignment_title": "Advanced Prisma, Prisma CRUD - In Class",
+        "course_hash": "fvsx6xh5lpvp",
+        "question_hash": "ncvmghjl0eya",
+        "question_title": "CRUD operations using Prisma Client",
+        "earned_points": 0,
+        "earnable_points": 20,
+        "attempt_status": 2
+      },
+      {
+        "assignment_hash": "zvlj5j86p4rf",
+        "assignment_title": "Advanced Prisma, Prisma CRUD - In Class",
+        "course_hash": "fvsx6xh5lpvp",
+        "question_hash": "xcc9ou6ircqv",
+        "question_title": "Build a Book Table Using Prisma",
+        "earned_points": 0,
+        "earnable_points": 20,
+        "attempt_status": 2
+      },
+      {
+        "assignment_hash": "g1melvuwx1yj",
+        "assignment_title": "Prisma Schema, Prisma ORM, Prisma Models, Prisma Migration - Post Class",
+        "course_hash": "fvsx6xh5lpvp",
+        "question_hash": "snebnci1xrig",
+        "question_title": "Create Product Inventory Model using Prisma",
+        "earned_points": 0,
+        "earnable_points": 20,
+        "attempt_status": 2
+      },
+      {
+        "assignment_hash": "be4lr1pkw5z7",
+        "assignment_title": "Database, Need for Databases, Database Driver, ORM(Object Relational Mapping), C ... - Post Class",
+        "course_hash": "fvsx6xh5lpvp",
+        "question_hash": "qbwht3pomyla",
+        "question_title": "Delete Product",
+        "earned_points": 10,
+        "earnable_points": 20,
+        "attempt_status": 3
+      },
+      {
+        "assignment_hash": "be4lr1pkw5z7",
+        "assignment_title": "Database, Need for Databases, Database Driver, ORM(Object Relational Mapping), C ... - Post Class",
+        "course_hash": "fvsx6xh5lpvp",
+        "question_hash": "iq5ypg37i8a4",
+        "question_title": "Create Products data",
+        "earned_points": 10,
+        "earnable_points": 20,
+        "attempt_status": 3
+      },
+      {
+        "assignment_hash": "be4lr1pkw5z7",
+        "assignment_title": "Database, Need for Databases, Database Driver, ORM(Object Relational Mapping), C ... - Post Class",
+        "course_hash": "fvsx6xh5lpvp",
+        "question_hash": "8tej0xi87aue",
+        "question_title": "Product: update by id",
+        "earned_points": 10,
+        "earnable_points": 20,
+        "attempt_status": 3
+      },
+      {
+        "assignment_hash": "be4lr1pkw5z7",
+        "assignment_title": "Database, Need for Databases, Database Driver, ORM(Object Relational Mapping), C ... - Post Class",
+        "course_hash": "fvsx6xh5lpvp",
+        "question_hash": "rhdvnkhd9gr4",
+        "question_title": "Get Product by ID.",
+        "earned_points": 20,
+        "earnable_points": 40,
+        "attempt_status": 3
+      },
+      {
+        "assignment_hash": "lq8bo1ndc6jo",
+        "assignment_title": "MVC Architecture, MVC Components, MVC in Express, Refactoring, MVC Folder Struct ... - Post Class",
+        "course_hash": "fvsx6xh5lpvp",
+        "question_hash": "vojqzgtltqao",
+        "question_title": "Refactoring a Monolithic Route Handler into the MVC Pattern",
+        "earned_points": 20,
+        "earnable_points": 40,
+        "attempt_status": 3
+      },
+      {
+        "assignment_hash": "lq8bo1ndc6jo",
+        "assignment_title": "MVC Architecture, MVC Components, MVC in Express, Refactoring, MVC Folder Struct ... - Post Class",
+        "course_hash": "fvsx6xh5lpvp",
+        "question_hash": "4gxewsdxzzzp",
+        "question_title": "The Smart Vending Machine",
+        "earned_points": 20,
+        "earnable_points": 40,
+        "attempt_status": 3
+      },
+      {
+        "assignment_hash": "lq8bo1ndc6jo",
+        "assignment_title": "MVC Architecture, MVC Components, MVC in Express, Refactoring, MVC Folder Struct ... - Post Class",
+        "course_hash": "fvsx6xh5lpvp",
+        "question_hash": "kv2p2i5yarj4",
+        "question_title": "Smart IoT Home Hub, Encapsulated Device State Management (MVC)",
+        "earned_points": 20,
+        "earnable_points": 40,
+        "attempt_status": 3
+      },
+      {
+        "assignment_hash": "lq8bo1ndc6jo",
+        "assignment_title": "MVC Architecture, MVC Components, MVC in Express, Refactoring, MVC Folder Struct ... - Post Class",
+        "course_hash": "fvsx6xh5lpvp",
+        "question_hash": "yhxptx6u8e2b",
+        "question_title": "MVC Refactor, Ride-Share Surge Pricing Engine",
+        "earned_points": 20,
+        "earnable_points": 40,
+        "attempt_status": 3
+      },
+      {
+        "assignment_hash": "7r2wbogji9wc",
+        "assignment_title": "MVC Architecture, MVC Components, MVC in Express, Refactoring, MVC Folder Struct ... - In Class",
+        "course_hash": "fvsx6xh5lpvp",
+        "question_hash": "re1q72lsgdhd",
+        "question_title": "Refactor to Service Pattern",
+        "earned_points": 10,
+        "earnable_points": 20,
+        "attempt_status": 3
+      },
+      {
+        "assignment_hash": "a6bbpw9o7kw4",
+        "assignment_title": "Express Router, res.sendFile() - Post Class",
+        "course_hash": "fvsx6xh5lpvp",
+        "question_hash": "pmjbip0q2gxs",
+        "question_title": "Fallback Page Router",
+        "earned_points": 30,
+        "earnable_points": 60,
+        "attempt_status": 3
+      },
+      {
+        "assignment_hash": "j6jvfcf155x2",
+        "assignment_title": "Express Router, res.sendFile(), MVC Architecture - In Class",
+        "course_hash": "fvsx6xh5lpvp",
+        "question_hash": "2v73hxb6bd7x",
+        "question_title": "Create a HTTP route /about",
+        "earned_points": 10,
+        "earnable_points": 20,
+        "attempt_status": 3
+      },
+      {
+        "assignment_hash": "j6jvfcf155x2",
+        "assignment_title": "Express Router, res.sendFile(), MVC Architecture - In Class",
+        "course_hash": "fvsx6xh5lpvp",
+        "question_hash": "c9b4g66gzk2z",
+        "question_title": "Express Route",
+        "earned_points": 10,
+        "earnable_points": 20,
+        "attempt_status": 3
+      },
+      {
+        "assignment_hash": "j6jvfcf155x2",
+        "assignment_title": "Express Router, res.sendFile(), MVC Architecture - In Class",
+        "course_hash": "fvsx6xh5lpvp",
+        "question_hash": "89wjy152hsw0",
+        "question_title": "FIX The Route",
+        "earned_points": 10,
+        "earnable_points": 20,
+        "attempt_status": 3
+      },
+      {
+        "assignment_hash": "j6jvfcf155x2",
+        "assignment_title": "Express Router, res.sendFile(), MVC Architecture - In Class",
+        "course_hash": "fvsx6xh5lpvp",
+        "question_hash": "xg4t19f7riig",
+        "question_title": "Processing User Feedback",
+        "earned_points": 20,
+        "earnable_points": 40,
+        "attempt_status": 3
+      },
+      {
+        "assignment_hash": "t191tdgwsaub",
+        "assignment_title": "App Level Middleware, Middleware Chaining, Express Router, REST API(s), Resource ... - Post Class",
+        "course_hash": "fvsx6xh5lpvp",
+        "question_hash": "2asrefehzvfd",
+        "question_title": "Create Your First Router File",
+        "earned_points": 10,
+        "earnable_points": 20,
+        "attempt_status": 3
+      },
+      {
+        "assignment_hash": "t191tdgwsaub",
+        "assignment_title": "App Level Middleware, Middleware Chaining, Express Router, REST API(s), Resource ... - Post Class",
+        "course_hash": "fvsx6xh5lpvp",
+        "question_hash": "2ha9ax7g8w5u",
+        "question_title": "Mounting a Router with a Versioned Base Path",
+        "earned_points": 10,
+        "earnable_points": 20,
+        "attempt_status": 3
+      },
+      {
+        "assignment_hash": "t191tdgwsaub",
+        "assignment_title": "App Level Middleware, Middleware Chaining, Express Router, REST API(s), Resource ... - Post Class",
+        "course_hash": "fvsx6xh5lpvp",
+        "question_hash": "1s2m0jl9wmi2",
+        "question_title": "Mount the Router and Add Dynamic Deleting",
+        "earned_points": 10,
+        "earnable_points": 20,
+        "attempt_status": 3
+      },
+      {
+        "assignment_hash": "t191tdgwsaub",
+        "assignment_title": "App Level Middleware, Middleware Chaining, Express Router, REST API(s), Resource ... - Post Class",
+        "course_hash": "fvsx6xh5lpvp",
+        "question_hash": "03y5z9viuyqp",
+        "question_title": "Create the Devices Router",
+        "earned_points": 20,
+        "earnable_points": 40,
+        "attempt_status": 3
+      },
+      {
+        "assignment_hash": "hxkpsyu0elea",
+        "assignment_title": "App Level Middleware, Middleware Chaining, Express Router, REST API(s), Resource ... - In Class",
+        "course_hash": "fvsx6xh5lpvp",
+        "question_hash": "9kezpo5knkkl",
+        "question_title": "Write an Express.js code snippet",
+        "earned_points": 10,
+        "earnable_points": 20,
+        "attempt_status": 3
+      },
+      {
+        "assignment_hash": "hxkpsyu0elea",
+        "assignment_title": "App Level Middleware, Middleware Chaining, Express Router, REST API(s), Resource ... - In Class",
+        "course_hash": "fvsx6xh5lpvp",
+        "question_hash": "tjljjvkh07i5",
+        "question_title": "Create a separate router module",
+        "earned_points": 20,
+        "earnable_points": 40,
+        "attempt_status": 3
+      },
+      {
+        "assignment_hash": "wpa2llrkdyf5",
+        "assignment_title": "Working with Query Parameters, Express.js Error Handling, Middlewares in Express ... - Post Class",
+        "course_hash": "fvsx6xh5lpvp",
+        "question_hash": "0mqw5b9fllr0",
+        "question_title": "RememberChallenge 1: The Global JSON Switch",
+        "earned_points": 10,
+        "earnable_points": 20,
+        "attempt_status": 3
+      },
+      {
+        "assignment_hash": "wpa2llrkdyf5",
+        "assignment_title": "Working with Query Parameters, Express.js Error Handling, Middlewares in Express ... - Post Class",
+        "course_hash": "fvsx6xh5lpvp",
+        "question_hash": "k82vidn2fx2y",
+        "question_title": "Validation Middleware \u2014 Medium Level",
+        "earned_points": 20,
+        "earnable_points": 40,
+        "attempt_status": 3
+      },
+      {
+        "assignment_hash": "wpa2llrkdyf5",
+        "assignment_title": "Working with Query Parameters, Express.js Error Handling, Middlewares in Express ... - Post Class",
+        "course_hash": "fvsx6xh5lpvp",
+        "question_hash": "b7qy939uvodz",
+        "question_title": "Validate a POST /users route with descriptive error responses",
+        "earned_points": 20,
+        "earnable_points": 40,
+        "attempt_status": 3
+      },
+      {
+        "assignment_hash": "wpa2llrkdyf5",
+        "assignment_title": "Working with Query Parameters, Express.js Error Handling, Middlewares in Express ... - Post Class",
+        "course_hash": "fvsx6xh5lpvp",
+        "question_hash": "wpw8m211umxl",
+        "question_title": "Express.js Custom Middleware for Automatic Order Total Calculation",
+        "earned_points": 20,
+        "earnable_points": 40,
+        "attempt_status": 3
+      },
+      {
+        "assignment_hash": "wpa2llrkdyf5",
+        "assignment_title": "Working with Query Parameters, Express.js Error Handling, Middlewares in Express ... - Post Class",
+        "course_hash": "fvsx6xh5lpvp",
+        "question_hash": "i1z60xwvuf8s",
+        "question_title": "Attaching a Custom Property to the Request Object via Express Middleware",
+        "earned_points": 20,
+        "earnable_points": 40,
+        "attempt_status": 3
+      },
+      {
+        "assignment_hash": "wpa2llrkdyf5",
+        "assignment_title": "Working with Query Parameters, Express.js Error Handling, Middlewares in Express ... - Post Class",
+        "course_hash": "fvsx6xh5lpvp",
+        "question_hash": "3tsesbtx1jds",
+        "question_title": "Middleware for Query-Based User Validation in Express.js",
+        "earned_points": 30,
+        "earnable_points": 60,
+        "attempt_status": 3
+      },
+      {
+        "assignment_hash": "ntasi83uqo77",
+        "assignment_title": "Working with Query Parameters, Express.js Error Handling, Middlewares in Express ... - In Class",
+        "course_hash": "fvsx6xh5lpvp",
+        "question_hash": "2c7wam5iz76g",
+        "question_title": "Validation Middleware",
+        "earned_points": 10,
+        "earnable_points": 20,
+        "attempt_status": 3
+      },
+      {
+        "assignment_hash": "ntasi83uqo77",
+        "assignment_title": "Working with Query Parameters, Express.js Error Handling, Middlewares in Express ... - In Class",
+        "course_hash": "fvsx6xh5lpvp",
+        "question_hash": "7l68ne5pbq5z",
+        "question_title": "Middleware: express.json()",
+        "earned_points": 10,
+        "earnable_points": 20,
+        "attempt_status": 3
+      },
+      {
+        "assignment_hash": "ntasi83uqo77",
+        "assignment_title": "Working with Query Parameters, Express.js Error Handling, Middlewares in Express ... - In Class",
+        "course_hash": "fvsx6xh5lpvp",
+        "question_hash": "evjra9rgec24",
+        "question_title": "Fix the Frozen Middleware",
+        "earned_points": 10,
+        "earnable_points": 20,
+        "attempt_status": 3
+      },
+      {
+        "assignment_hash": "ntasi83uqo77",
+        "assignment_title": "Working with Query Parameters, Express.js Error Handling, Middlewares in Express ... - In Class",
+        "course_hash": "fvsx6xh5lpvp",
+        "question_hash": "6zkz61vzdjbh",
+        "question_title": "The Body Existence Guard",
+        "earned_points": 10,
+        "earnable_points": 20,
+        "attempt_status": 3
+      },
+      {
+        "assignment_hash": "58l0vid1mtsc",
+        "assignment_title": "Idempotency, Express JS, Express.js Request, Express.js Response, Static Routes, ... - Post Class",
+        "course_hash": "fvsx6xh5lpvp",
+        "question_hash": "ksfvc9zia2s0",
+        "question_title": "Dynamic Route Calculator",
+        "earned_points": 10,
+        "earnable_points": 20,
+        "attempt_status": 3
+      },
+      {
+        "assignment_hash": "58l0vid1mtsc",
+        "assignment_title": "Idempotency, Express JS, Express.js Request, Express.js Response, Static Routes, ... - Post Class",
+        "course_hash": "fvsx6xh5lpvp",
+        "question_hash": "tozabh5g03jh",
+        "question_title": "Simple Blog Post Validator API",
+        "earned_points": 20,
+        "earnable_points": 40,
+        "attempt_status": 3
+      },
+      {
+        "assignment_hash": "58l0vid1mtsc",
+        "assignment_title": "Idempotency, Express JS, Express.js Request, Express.js Response, Static Routes, ... - Post Class",
+        "course_hash": "fvsx6xh5lpvp",
+        "question_hash": "p4nzkszjw70h",
+        "question_title": "Express Asynchronous Concurrent Operations",
+        "earned_points": 20,
+        "earnable_points": 40,
+        "attempt_status": 3
+      },
+      {
+        "assignment_hash": "58l0vid1mtsc",
+        "assignment_title": "Idempotency, Express JS, Express.js Request, Express.js Response, Static Routes, ... - Post Class",
+        "course_hash": "fvsx6xh5lpvp",
+        "question_hash": "5nluy127lj0m",
+        "question_title": "Express Multi-Format Response",
+        "earned_points": 20,
+        "earnable_points": 40,
+        "attempt_status": 3
+      },
+      {
+        "assignment_hash": "o0gvn5h05p3q",
+        "assignment_title": "Idempotency, Express JS, Express.js Request, Express.js Response, Static Routes, ... - In Class",
+        "course_hash": "fvsx6xh5lpvp",
+        "question_hash": "kpra05lpl2ar",
+        "question_title": "Create an express server",
+        "earned_points": 10,
+        "earnable_points": 20,
+        "attempt_status": 3
+      },
+      {
+        "assignment_hash": "o0gvn5h05p3q",
+        "assignment_title": "Idempotency, Express JS, Express.js Request, Express.js Response, Static Routes, ... - In Class",
+        "course_hash": "fvsx6xh5lpvp",
+        "question_hash": "nsumss06qqou",
+        "question_title": "Movie Details API Endpoint",
+        "earned_points": 10,
+        "earnable_points": 20,
+        "attempt_status": 3
+      },
+      {
+        "assignment_hash": "js09wm31g7t0",
+        "assignment_title": "Data Transformation, Serialization, Node.js HTTP Routing, HTTP Methods, URL Comp ... - Post Class",
+        "course_hash": "fvsx6xh5lpvp",
+        "question_hash": "uwe4n3tyr52h",
+        "question_title": "User API Routing Challenge",
+        "earned_points": 10,
+        "earnable_points": 20,
+        "attempt_status": 3
+      },
+      {
+        "assignment_hash": "js09wm31g7t0",
+        "assignment_title": "Data Transformation, Serialization, Node.js HTTP Routing, HTTP Methods, URL Comp ... - Post Class",
+        "course_hash": "fvsx6xh5lpvp",
+        "question_hash": "l7kmyxrpkfc8",
+        "question_title": "HTTP methods",
+        "earned_points": 10,
+        "earnable_points": 20,
+        "attempt_status": 3
+      },
+      {
+        "assignment_hash": "js09wm31g7t0",
+        "assignment_title": "Data Transformation, Serialization, Node.js HTTP Routing, HTTP Methods, URL Comp ... - Post Class",
+        "course_hash": "fvsx6xh5lpvp",
+        "question_hash": "9j18zzjp2fh9",
+        "question_title": "Content-Type headers",
+        "earned_points": 10,
+        "earnable_points": 20,
+        "attempt_status": 3
+      },
+      {
+        "assignment_hash": "js09wm31g7t0",
+        "assignment_title": "Data Transformation, Serialization, Node.js HTTP Routing, HTTP Methods, URL Comp ... - Post Class",
+        "course_hash": "fvsx6xh5lpvp",
+        "question_hash": "grzun114c5v1",
+        "question_title": "Multi-Page Website Routing with Node.js",
+        "earned_points": 10,
+        "earnable_points": 20,
+        "attempt_status": 3
+      },
+      {
+        "assignment_hash": "js09wm31g7t0",
+        "assignment_title": "Data Transformation, Serialization, Node.js HTTP Routing, HTTP Methods, URL Comp ... - Post Class",
+        "course_hash": "fvsx6xh5lpvp",
+        "question_hash": "62bppdqjqo4d",
+        "question_title": "Basic Web Application Routing",
+        "earned_points": 10,
+        "earnable_points": 20,
+        "attempt_status": 3
+      },
+      {
+        "assignment_hash": "js09wm31g7t0",
+        "assignment_title": "Data Transformation, Serialization, Node.js HTTP Routing, HTTP Methods, URL Comp ... - Post Class",
+        "course_hash": "fvsx6xh5lpvp",
+        "question_hash": "1zj8q08xo4en",
+        "question_title": "POST request",
+        "earned_points": 10,
+        "earnable_points": 20,
+        "attempt_status": 3
+      },
+      {
+        "assignment_hash": "js09wm31g7t0",
+        "assignment_title": "Data Transformation, Serialization, Node.js HTTP Routing, HTTP Methods, URL Comp ... - Post Class",
+        "course_hash": "fvsx6xh5lpvp",
+        "question_hash": "j56niibncey2",
+        "question_title": "Http module",
+        "earned_points": 10,
+        "earnable_points": 20,
+        "attempt_status": 3
+      },
+      {
+        "assignment_hash": "js09wm31g7t0",
+        "assignment_title": "Data Transformation, Serialization, Node.js HTTP Routing, HTTP Methods, URL Comp ... - Post Class",
+        "course_hash": "fvsx6xh5lpvp",
+        "question_hash": "6xyk4f5gfdeu",
+        "question_title": "Stateless protocol",
+        "earned_points": 10,
+        "earnable_points": 20,
+        "attempt_status": 3
+      },
+      {
+        "assignment_hash": "js09wm31g7t0",
+        "assignment_title": "Data Transformation, Serialization, Node.js HTTP Routing, HTTP Methods, URL Comp ... - Post Class",
+        "course_hash": "fvsx6xh5lpvp",
+        "question_hash": "jcljmo2wwb75",
+        "question_title": "POST/PUT request",
+        "earned_points": 10,
+        "earnable_points": 20,
+        "attempt_status": 3
+      },
+      {
+        "assignment_hash": "js09wm31g7t0",
+        "assignment_title": "Data Transformation, Serialization, Node.js HTTP Routing, HTTP Methods, URL Comp ... - Post Class",
+        "course_hash": "fvsx6xh5lpvp",
+        "question_hash": "7erclpsmo15z",
+        "question_title": "Create a Server that Serves a File using fs and http",
+        "earned_points": 20,
+        "earnable_points": 40,
+        "attempt_status": 3
+      },
+      {
+        "assignment_hash": "js09wm31g7t0",
+        "assignment_title": "Data Transformation, Serialization, Node.js HTTP Routing, HTTP Methods, URL Comp ... - Post Class",
+        "course_hash": "fvsx6xh5lpvp",
+        "question_hash": "4lyq4hdxmhxc",
+        "question_title": "Fetching item with id",
+        "earned_points": 20,
+        "earnable_points": 40,
+        "attempt_status": 3
+      },
+      {
+        "assignment_hash": "js09wm31g7t0",
+        "assignment_title": "Data Transformation, Serialization, Node.js HTTP Routing, HTTP Methods, URL Comp ... - Post Class",
+        "course_hash": "fvsx6xh5lpvp",
+        "question_hash": "jkpkq2czjrv2",
+        "question_title": "Hit Counter for GET /visit",
+        "earned_points": 0,
+        "earnable_points": 40,
+        "attempt_status": 2
+      },
+      {
+        "assignment_hash": "u5cl70wc9x51",
+        "assignment_title": "Data Transformation, Serialization, Node.js HTTP Routing, HTTP Methods, URL Comp ... - In Class",
+        "course_hash": "fvsx6xh5lpvp",
+        "question_hash": "hipne4j634fk",
+        "question_title": "Dynamic Item Details Route",
+        "earned_points": 10,
+        "earnable_points": 20,
+        "attempt_status": 3
+      },
+      {
+        "assignment_hash": "t00bfxpkp1eq",
+        "assignment_title": "Client-Server Architecture, Servers, HTTP Protocol, HTTP Methods, HTTP Status Co ... - Post Class",
+        "course_hash": "fvsx6xh5lpvp",
+        "question_hash": "2i0f82bfvmtn",
+        "question_title": "The Canteen Analytics API",
+        "earned_points": 10,
+        "earnable_points": 20,
+        "attempt_status": 3
+      },
+      {
+        "assignment_hash": "t00bfxpkp1eq",
+        "assignment_title": "Client-Server Architecture, Servers, HTTP Protocol, HTTP Methods, HTTP Status Co ... - Post Class",
+        "course_hash": "fvsx6xh5lpvp",
+        "question_hash": "k249clp8uplk",
+        "question_title": "The Invisible Heading",
+        "earned_points": 10,
+        "earnable_points": 20,
+        "attempt_status": 3
+      },
+      {
+        "assignment_hash": "t00bfxpkp1eq",
+        "assignment_title": "Client-Server Architecture, Servers, HTTP Protocol, HTTP Methods, HTTP Status Co ... - Post Class",
+        "course_hash": "fvsx6xh5lpvp",
+        "question_hash": "cvvv1rpcnpzq",
+        "question_title": "Serve What You Read",
+        "earned_points": 10,
+        "earnable_points": 20,
+        "attempt_status": 3
+      },
+      {
+        "assignment_hash": "t00bfxpkp1eq",
+        "assignment_title": "Client-Server Architecture, Servers, HTTP Protocol, HTTP Methods, HTTP Status Co ... - Post Class",
+        "course_hash": "fvsx6xh5lpvp",
+        "question_hash": "85zh8khle6pm",
+        "question_title": "The Unserializable User",
+        "earned_points": 10,
+        "earnable_points": 20,
+        "attempt_status": 3
+      },
+      {
+        "assignment_hash": "t00bfxpkp1eq",
+        "assignment_title": "Client-Server Architecture, Servers, HTTP Protocol, HTTP Methods, HTTP Status Co ... - Post Class",
+        "course_hash": "fvsx6xh5lpvp",
+        "question_hash": "aptoszdhbok7",
+        "question_title": "The Canteen Item-Wise Analytics API",
+        "earned_points": 20,
+        "earnable_points": 40,
+        "attempt_status": 3
+      },
+      {
+        "assignment_hash": "wia60njxkzth",
+        "assignment_title": "Client-Server Architecture, Servers, HTTP Protocol, HTTP Methods, HTTP Status Co ... - In Class",
+        "course_hash": "fvsx6xh5lpvp",
+        "question_hash": "lpgdvtt9mqiq",
+        "question_title": "Node.js HTTP server",
+        "earned_points": 10,
+        "earnable_points": 20,
+        "attempt_status": 3
+      },
+      {
+        "assignment_hash": "9ip0whcd3esu",
+        "assignment_title": "EventEmitter, Event-Driven Programming, Observer Pattern, Event Methods, Streams ... - Post Class",
+        "course_hash": "fvsx6xh5lpvp",
+        "question_hash": "qtl61an80z68",
+        "question_title": "Building a Chat Room Alert System",
+        "earned_points": 10,
+        "earnable_points": 20,
+        "attempt_status": 3
+      },
+      {
+        "assignment_hash": "9ip0whcd3esu",
+        "assignment_title": "EventEmitter, Event-Driven Programming, Observer Pattern, Event Methods, Streams ... - Post Class",
+        "course_hash": "fvsx6xh5lpvp",
+        "question_hash": "ttraqimusi55",
+        "question_title": "The Simple Ticket System",
+        "earned_points": 10,
+        "earnable_points": 20,
+        "attempt_status": 3
+      },
+      {
+        "assignment_hash": "9ip0whcd3esu",
+        "assignment_title": "EventEmitter, Event-Driven Programming, Observer Pattern, Event Methods, Streams ... - Post Class",
+        "course_hash": "fvsx6xh5lpvp",
+        "question_hash": "h7vlnkuqnezg",
+        "question_title": "Reading a File Chunks Game",
+        "earned_points": 10,
+        "earnable_points": 20,
+        "attempt_status": 3
+      },
+      {
+        "assignment_hash": "9ip0whcd3esu",
+        "assignment_title": "EventEmitter, Event-Driven Programming, Observer Pattern, Event Methods, Streams ... - Post Class",
+        "course_hash": "fvsx6xh5lpvp",
+        "question_hash": "daaendzmp6sj",
+        "question_title": "Order Processing with Data Payloads",
+        "earned_points": 20,
+        "earnable_points": 40,
+        "attempt_status": 3
+      },
+      {
+        "assignment_hash": "4m35nrnpkslt",
+        "assignment_title": "EventEmitter, Event-Driven Programming, Observer Pattern, Event Methods, Streams ... - In Class",
+        "course_hash": "fvsx6xh5lpvp",
+        "question_hash": "ou0ytbjnxvfh",
+        "question_title": "The Food Delivery App",
+        "earned_points": 10,
+        "earnable_points": 20,
+        "attempt_status": 3
+      },
+      {
+        "assignment_hash": "4m35nrnpkslt",
+        "assignment_title": "EventEmitter, Event-Driven Programming, Observer Pattern, Event Methods, Streams ... - In Class",
+        "course_hash": "fvsx6xh5lpvp",
+        "question_hash": "2xzs9844fvj5",
+        "question_title": "The Missing Listener",
+        "earned_points": 10,
+        "earnable_points": 20,
+        "attempt_status": 3
+      },
+      {
+        "assignment_hash": "vnpyjnzprhlc",
+        "assignment_title": "Processes, threads & thread pool, Node.js Module System, Node.js Process Module, ... - Post Class",
+        "course_hash": "fvsx6xh5lpvp",
+        "question_hash": "of0ubffn79rh",
+        "question_title": "Node.js CLI Calculator",
+        "earned_points": 20,
+        "earnable_points": 40,
+        "attempt_status": 3
+      },
+      {
+        "assignment_hash": "vnpyjnzprhlc",
+        "assignment_title": "Processes, threads & thread pool, Node.js Module System, Node.js Process Module, ... - Post Class",
+        "course_hash": "fvsx6xh5lpvp",
+        "question_hash": "xgf2ihv04mlq",
+        "question_title": "Add two numbers passed as command-line input",
+        "earned_points": 20,
+        "earnable_points": 40,
+        "attempt_status": 3
+      },
+      {
+        "assignment_hash": "vnpyjnzprhlc",
+        "assignment_title": "Processes, threads & thread pool, Node.js Module System, Node.js Process Module, ... - Post Class",
+        "course_hash": "fvsx6xh5lpvp",
+        "question_hash": "0dvk1nqdiqjg",
+        "question_title": "Node.js module encapsulation",
+        "earned_points": 20,
+        "earnable_points": 40,
+        "attempt_status": 3
+      },
+      {
+        "assignment_hash": "vnpyjnzprhlc",
+        "assignment_title": "Processes, threads & thread pool, Node.js Module System, Node.js Process Module, ... - Post Class",
+        "course_hash": "fvsx6xh5lpvp",
+        "question_hash": "jc2q9iwr744s",
+        "question_title": "Todo Application - FS Module - Synchronous operations",
+        "earned_points": 0,
+        "earnable_points": 60,
+        "attempt_status": 2
+      },
+      {
+        "assignment_hash": "lr002hs8sl2u",
+        "assignment_title": "Processes, threads & thread pool, Node.js Module System, Node.js Process Module, ... - In Class",
+        "course_hash": "fvsx6xh5lpvp",
+        "question_hash": "0tkqux9wbh8w",
+        "question_title": "Build a Greeting Module",
+        "earned_points": 10,
+        "earnable_points": 20,
+        "attempt_status": 3
+      }
+    ]
+  },
+  "1wqneet9et8v": {
+    "title": "Newton School of Technology'25 (RU) - Data Engineering Lab 1 - E",
+    "total_q": 76,
+    "solved_q": 4,
+    "earned": 1110,
+    "earnable": 2140,
+    "unsolved": [
+      {
+        "assignment_hash": "ughmsnqeoqow",
+        "assignment_title": "$lookup, MongoDB Aggregation Pipeline - In Class",
+        "course_hash": "1wqneet9et8v",
+        "question_hash": "7w1fkzpstv7z",
+        "question_title": "Movies Rating Sorting Mongo DB",
+        "earned_points": 10,
+        "earnable_points": 20,
+        "attempt_status": 3
+      },
+      {
+        "assignment_hash": "ughmsnqeoqow",
+        "assignment_title": "$lookup, MongoDB Aggregation Pipeline - In Class",
+        "course_hash": "1wqneet9et8v",
+        "question_hash": "r21bdjlu9jsp",
+        "question_title": "Mongo DB Business sorting",
+        "earned_points": 10,
+        "earnable_points": 20,
+        "attempt_status": 3
+      },
+      {
+        "assignment_hash": "ughmsnqeoqow",
+        "assignment_title": "$lookup, MongoDB Aggregation Pipeline - In Class",
+        "course_hash": "1wqneet9et8v",
+        "question_hash": "vkjsdte275i9",
+        "question_title": "Total revenue for category",
+        "earned_points": 10,
+        "earnable_points": 20,
+        "attempt_status": 3
+      },
+      {
+        "assignment_hash": "ughmsnqeoqow",
+        "assignment_title": "$lookup, MongoDB Aggregation Pipeline - In Class",
+        "course_hash": "1wqneet9et8v",
+        "question_hash": "54xil65sxywl",
+        "question_title": "Customers and their Orders",
+        "earned_points": 10,
+        "earnable_points": 20,
+        "attempt_status": 3
+      },
+      {
+        "assignment_hash": "ughmsnqeoqow",
+        "assignment_title": "$lookup, MongoDB Aggregation Pipeline - In Class",
+        "course_hash": "1wqneet9et8v",
+        "question_hash": "mofzk9xeaqkg",
+        "question_title": "University Student Grouping Mongo DB",
+        "earned_points": 20,
+        "earnable_points": 40,
+        "attempt_status": 3
+      },
+      {
+        "assignment_hash": "ughmsnqeoqow",
+        "assignment_title": "$lookup, MongoDB Aggregation Pipeline - In Class",
+        "course_hash": "1wqneet9et8v",
+        "question_hash": "o1hcturds78q",
+        "question_title": "Analysing order using Mongo Group",
+        "earned_points": 20,
+        "earnable_points": 40,
+        "attempt_status": 3
+      },
+      {
+        "assignment_hash": "ughmsnqeoqow",
+        "assignment_title": "$lookup, MongoDB Aggregation Pipeline - In Class",
+        "course_hash": "1wqneet9et8v",
+        "question_hash": "e03s9nbdf97c",
+        "question_title": "Look Up Mongo stores",
+        "earned_points": 20,
+        "earnable_points": 40,
+        "attempt_status": 3
+      },
+      {
+        "assignment_hash": "zrkpfvclf1ew",
+        "assignment_title": "Referencing Documents, MongoDB Querying Related Documents, MongoDB Aggregation,  ... - In Class",
+        "course_hash": "1wqneet9et8v",
+        "question_hash": "mwteoglqqqum",
+        "question_title": "Ecom Aggregation",
+        "earned_points": 10,
+        "earnable_points": 20,
+        "attempt_status": 3
+      },
+      {
+        "assignment_hash": "zrkpfvclf1ew",
+        "assignment_title": "Referencing Documents, MongoDB Querying Related Documents, MongoDB Aggregation,  ... - In Class",
+        "course_hash": "1wqneet9et8v",
+        "question_hash": "za3ugwnaj557",
+        "question_title": "Users with Cities",
+        "earned_points": 10,
+        "earnable_points": 20,
+        "attempt_status": 3
+      },
+      {
+        "assignment_hash": "zrkpfvclf1ew",
+        "assignment_title": "Referencing Documents, MongoDB Querying Related Documents, MongoDB Aggregation,  ... - In Class",
+        "course_hash": "1wqneet9et8v",
+        "question_hash": "6z81oo8ych8k",
+        "question_title": "Orders Sum",
+        "earned_points": 0,
+        "earnable_points": 20,
+        "attempt_status": 2
+      },
+      {
+        "assignment_hash": "zrkpfvclf1ew",
+        "assignment_title": "Referencing Documents, MongoDB Querying Related Documents, MongoDB Aggregation,  ... - In Class",
+        "course_hash": "1wqneet9et8v",
+        "question_hash": "al8xawyco7ql",
+        "question_title": "Category Avg",
+        "earned_points": 10,
+        "earnable_points": 20,
+        "attempt_status": 3
+      },
+      {
+        "assignment_hash": "zrkpfvclf1ew",
+        "assignment_title": "Referencing Documents, MongoDB Querying Related Documents, MongoDB Aggregation,  ... - In Class",
+        "course_hash": "1wqneet9et8v",
+        "question_hash": "kthez6gc9flw",
+        "question_title": "Books and Borrow",
+        "earned_points": 30,
+        "earnable_points": 60,
+        "attempt_status": 3
+      },
+      {
+        "assignment_hash": "spkawov7bt67",
+        "assignment_title": "Embedded Documents, MongoDB Data Modeling, Array Field Query, Simple Field Query ... - In Class",
+        "course_hash": "1wqneet9et8v",
+        "question_hash": "xnkzop5zajhf",
+        "question_title": "User Collection Embedded",
+        "earned_points": 10,
+        "earnable_points": 20,
+        "attempt_status": 3
+      },
+      {
+        "assignment_hash": "spkawov7bt67",
+        "assignment_title": "Embedded Documents, MongoDB Data Modeling, Array Field Query, Simple Field Query ... - In Class",
+        "course_hash": "1wqneet9et8v",
+        "question_hash": "x5695tm16thx",
+        "question_title": "Doraemon Universe",
+        "earned_points": 10,
+        "earnable_points": 20,
+        "attempt_status": 3
+      },
+      {
+        "assignment_hash": "spkawov7bt67",
+        "assignment_title": "Embedded Documents, MongoDB Data Modeling, Array Field Query, Simple Field Query ... - In Class",
+        "course_hash": "1wqneet9et8v",
+        "question_hash": "ctvopso67vwm",
+        "question_title": "Hermione Granger HOGWARTS",
+        "earned_points": 20,
+        "earnable_points": 40,
+        "attempt_status": 3
+      },
+      {
+        "assignment_hash": "spkawov7bt67",
+        "assignment_title": "Embedded Documents, MongoDB Data Modeling, Array Field Query, Simple Field Query ... - In Class",
+        "course_hash": "1wqneet9et8v",
+        "question_hash": "4ljqztgnczl7",
+        "question_title": "Doremon Nobita Shizuka",
+        "earned_points": 30,
+        "earnable_points": 60,
+        "attempt_status": 3
+      },
+      {
+        "assignment_hash": "tql79ggo06v4",
+        "assignment_title": "MongoDB Tools, MongoDB Architecture, Collections & Documents, MongoDB CRUD Opera ... - In Class",
+        "course_hash": "1wqneet9et8v",
+        "question_hash": "k0fhrjjlei5u",
+        "question_title": "Use $nor to Filter Employees",
+        "earned_points": 10,
+        "earnable_points": 20,
+        "attempt_status": 3
+      },
+      {
+        "assignment_hash": "tql79ggo06v4",
+        "assignment_title": "MongoDB Tools, MongoDB Architecture, Collections & Documents, MongoDB CRUD Opera ... - In Class",
+        "course_hash": "1wqneet9et8v",
+        "question_hash": "1g5wz8hu1ykw",
+        "question_title": "Update Cricket Player Scores",
+        "earned_points": 10,
+        "earnable_points": 20,
+        "attempt_status": 3
+      },
+      {
+        "assignment_hash": "tql79ggo06v4",
+        "assignment_title": "MongoDB Tools, MongoDB Architecture, Collections & Documents, MongoDB CRUD Opera ... - In Class",
+        "course_hash": "1wqneet9et8v",
+        "question_hash": "xf7wlnirwz3j",
+        "question_title": "Find min and rename",
+        "earned_points": 20,
+        "earnable_points": 40,
+        "attempt_status": 3
+      },
+      {
+        "assignment_hash": "tql79ggo06v4",
+        "assignment_title": "MongoDB Tools, MongoDB Architecture, Collections & Documents, MongoDB CRUD Opera ... - In Class",
+        "course_hash": "1wqneet9et8v",
+        "question_hash": "tx8mfbevxksh",
+        "question_title": "Update Employee Experience and Salary",
+        "earned_points": 20,
+        "earnable_points": 40,
+        "attempt_status": 3
+      },
+      {
+        "assignment_hash": "tql79ggo06v4",
+        "assignment_title": "MongoDB Tools, MongoDB Architecture, Collections & Documents, MongoDB CRUD Opera ... - In Class",
+        "course_hash": "1wqneet9et8v",
+        "question_hash": "62o2lp64erwa",
+        "question_title": "Update Phone in MongoDB",
+        "earned_points": 20,
+        "earnable_points": 40,
+        "attempt_status": 3
+      },
+      {
+        "assignment_hash": "tql79ggo06v4",
+        "assignment_title": "MongoDB Tools, MongoDB Architecture, Collections & Documents, MongoDB CRUD Opera ... - In Class",
+        "course_hash": "1wqneet9et8v",
+        "question_hash": "oyzwcmu3ptrn",
+        "question_title": "Checking Field Existence and Age Conditions",
+        "earned_points": 20,
+        "earnable_points": 40,
+        "attempt_status": 3
+      },
+      {
+        "assignment_hash": "tql79ggo06v4",
+        "assignment_title": "MongoDB Tools, MongoDB Architecture, Collections & Documents, MongoDB CRUD Opera ... - In Class",
+        "course_hash": "1wqneet9et8v",
+        "question_hash": "yvjvinjuaxja",
+        "question_title": "Bulk Update Vehicle Availability",
+        "earned_points": 20,
+        "earnable_points": 40,
+        "attempt_status": 3
+      },
+      {
+        "assignment_hash": "tql79ggo06v4",
+        "assignment_title": "MongoDB Tools, MongoDB Architecture, Collections & Documents, MongoDB CRUD Opera ... - In Class",
+        "course_hash": "1wqneet9et8v",
+        "question_hash": "fbaw5btdi2qw",
+        "question_title": "Filter Users by Age and Tag Count",
+        "earned_points": 20,
+        "earnable_points": 40,
+        "attempt_status": 3
+      },
+      {
+        "assignment_hash": "h7hdymnznlfl",
+        "assignment_title": "Execution Plan Reading, Query Rewrite Tricks, CTE,  Indexing, Optimization Workf ... - In Class",
+        "course_hash": "1wqneet9et8v",
+        "question_hash": "taw74lx5vtfd",
+        "question_title": "Mongo Query: Find",
+        "earned_points": 10,
+        "earnable_points": 20,
+        "attempt_status": 3
+      },
+      {
+        "assignment_hash": "h7hdymnznlfl",
+        "assignment_title": "Execution Plan Reading, Query Rewrite Tricks, CTE,  Indexing, Optimization Workf ... - In Class",
+        "course_hash": "1wqneet9et8v",
+        "question_hash": "1efs8s2n9hao",
+        "question_title": "New Products in the shopDB",
+        "earned_points": 10,
+        "earnable_points": 20,
+        "attempt_status": 3
+      },
+      {
+        "assignment_hash": "h7hdymnznlfl",
+        "assignment_title": "Execution Plan Reading, Query Rewrite Tricks, CTE,  Indexing, Optimization Workf ... - In Class",
+        "course_hash": "1wqneet9et8v",
+        "question_hash": "luy5dexhtfyb",
+        "question_title": "Retrieve Eligible Students for Mentoring in universityDB",
+        "earned_points": 10,
+        "earnable_points": 20,
+        "attempt_status": 3
+      },
+      {
+        "assignment_hash": "h7hdymnznlfl",
+        "assignment_title": "Execution Plan Reading, Query Rewrite Tricks, CTE,  Indexing, Optimization Workf ... - In Class",
+        "course_hash": "1wqneet9et8v",
+        "question_hash": "l6yhn68bkufj",
+        "question_title": "Remove a Transferred Student from Your Batch",
+        "earned_points": 10,
+        "earnable_points": 20,
+        "attempt_status": 3
+      },
+      {
+        "assignment_hash": "h7hdymnznlfl",
+        "assignment_title": "Execution Plan Reading, Query Rewrite Tricks, CTE,  Indexing, Optimization Workf ... - In Class",
+        "course_hash": "1wqneet9et8v",
+        "question_hash": "qy2fcis2k1o3",
+        "question_title": "Weekly Meal Plan",
+        "earned_points": 10,
+        "earnable_points": 20,
+        "attempt_status": 3
+      },
+      {
+        "assignment_hash": "h7hdymnznlfl",
+        "assignment_title": "Execution Plan Reading, Query Rewrite Tricks, CTE,  Indexing, Optimization Workf ... - In Class",
+        "course_hash": "1wqneet9et8v",
+        "question_hash": "t5ptt8a08lzt",
+        "question_title": "Fitness Log",
+        "earned_points": 10,
+        "earnable_points": 20,
+        "attempt_status": 3
+      },
+      {
+        "assignment_hash": "h7hdymnznlfl",
+        "assignment_title": "Execution Plan Reading, Query Rewrite Tricks, CTE,  Indexing, Optimization Workf ... - In Class",
+        "course_hash": "1wqneet9et8v",
+        "question_hash": "v17ozyfmws4j",
+        "question_title": "Outfits for week",
+        "earned_points": 10,
+        "earnable_points": 20,
+        "attempt_status": 3
+      },
+      {
+        "assignment_hash": "h7hdymnznlfl",
+        "assignment_title": "Execution Plan Reading, Query Rewrite Tricks, CTE,  Indexing, Optimization Workf ... - In Class",
+        "course_hash": "1wqneet9et8v",
+        "question_hash": "kydrmj7g15u2",
+        "question_title": "Outfits Weekly",
+        "earned_points": 10,
+        "earnable_points": 20,
+        "attempt_status": 3
+      },
+      {
+        "assignment_hash": "lpiq3x4ho1nh",
+        "assignment_title": "Multiple Joins, SQL Set Operations, Set Operations, DBMS Design, Entity Relation ... - In Class",
+        "course_hash": "1wqneet9et8v",
+        "question_hash": "1i26cb4k1izp",
+        "question_title": "Common Students in Two Clubs",
+        "earned_points": 10,
+        "earnable_points": 20,
+        "attempt_status": 3
+      },
+      {
+        "assignment_hash": "eis5z4hij6w6",
+        "assignment_title": "Correlated Subqueries, SQL Joins, INNER JOIN, LEFT JOIN, SELF JOIN - In Class",
+        "course_hash": "1wqneet9et8v",
+        "question_hash": "4ygttfjbiyhq",
+        "question_title": "Customer Account Mapping",
+        "earned_points": 10,
+        "earnable_points": 20,
+        "attempt_status": 3
+      },
+      {
+        "assignment_hash": "eis5z4hij6w6",
+        "assignment_title": "Correlated Subqueries, SQL Joins, INNER JOIN, LEFT JOIN, SELF JOIN - In Class",
+        "course_hash": "1wqneet9et8v",
+        "question_hash": "yztzlw55mamg",
+        "question_title": "Limitation Demonstration and Correlated Fix",
+        "earned_points": 20,
+        "earnable_points": 40,
+        "attempt_status": 3
+      },
+      {
+        "assignment_hash": "eis5z4hij6w6",
+        "assignment_title": "Correlated Subqueries, SQL Joins, INNER JOIN, LEFT JOIN, SELF JOIN - In Class",
+        "course_hash": "1wqneet9et8v",
+        "question_hash": "s5j1zmu2l7c0",
+        "question_title": "Full Newton Bank Credit Risk Report",
+        "earned_points": 30,
+        "earnable_points": 60,
+        "attempt_status": 3
+      },
+      {
+        "assignment_hash": "4fd4t46h9n7l",
+        "assignment_title": "Window Functions and Applications, SQL Subqueries, Non-Correlated Subqueries - In Class",
+        "course_hash": "1wqneet9et8v",
+        "question_hash": "gsyianhs2vsl",
+        "question_title": "DDL and WHERE Subquery Pipeline",
+        "earned_points": 10,
+        "earnable_points": 20,
+        "attempt_status": 3
+      },
+      {
+        "assignment_hash": "4fd4t46h9n7l",
+        "assignment_title": "Window Functions and Applications, SQL Subqueries, Non-Correlated Subqueries - In Class",
+        "course_hash": "1wqneet9et8v",
+        "question_hash": "9a76ijo44iwi",
+        "question_title": "SELECT and FROM Subquery Practice",
+        "earned_points": 10,
+        "earnable_points": 20,
+        "attempt_status": 3
+      },
+      {
+        "assignment_hash": "4fd4t46h9n7l",
+        "assignment_title": "Window Functions and Applications, SQL Subqueries, Non-Correlated Subqueries - In Class",
+        "course_hash": "1wqneet9et8v",
+        "question_hash": "fwrv036vjzfe",
+        "question_title": "ACCOUNT_BALANCE_HISTORY",
+        "earned_points": 20,
+        "earnable_points": 40,
+        "attempt_status": 3
+      },
+      {
+        "assignment_hash": "4fd4t46h9n7l",
+        "assignment_title": "Window Functions and Applications, SQL Subqueries, Non-Correlated Subqueries - In Class",
+        "course_hash": "1wqneet9et8v",
+        "question_hash": "vatd90ugd7vx",
+        "question_title": "ACCOUNT_BALANCES",
+        "earned_points": 20,
+        "earnable_points": 40,
+        "attempt_status": 3
+      },
+      {
+        "assignment_hash": "4fd4t46h9n7l",
+        "assignment_title": "Window Functions and Applications, SQL Subqueries, Non-Correlated Subqueries - In Class",
+        "course_hash": "1wqneet9et8v",
+        "question_hash": "xgn28giqc3ml",
+        "question_title": "Multi-Clause: Scalar SELECT and Correlated WHERE",
+        "earned_points": 30,
+        "earnable_points": 60,
+        "attempt_status": 3
+      },
+      {
+        "assignment_hash": "z2s3nxszbvp9",
+        "assignment_title": "CASE Statements, SQL Window Functions, Introduction of Window Function - In Class",
+        "course_hash": "1wqneet9et8v",
+        "question_hash": "hf9xe5wbh7g8",
+        "question_title": "CUSTOMER_SPENDING",
+        "earned_points": 10,
+        "earnable_points": 20,
+        "attempt_status": 3
+      },
+      {
+        "assignment_hash": "z2s3nxszbvp9",
+        "assignment_title": "CASE Statements, SQL Window Functions, Introduction of Window Function - In Class",
+        "course_hash": "1wqneet9et8v",
+        "question_hash": "5be5qrau4k4b",
+        "question_title": "EMPLOYEE_PERFORMANCE",
+        "earned_points": 10,
+        "earnable_points": 20,
+        "attempt_status": 3
+      },
+      {
+        "assignment_hash": "z2s3nxszbvp9",
+        "assignment_title": "CASE Statements, SQL Window Functions, Introduction of Window Function - In Class",
+        "course_hash": "1wqneet9et8v",
+        "question_hash": "qddqoymgk2l9",
+        "question_title": "Employee leave requests",
+        "earned_points": 20,
+        "earnable_points": 40,
+        "attempt_status": 3
+      },
+      {
+        "assignment_hash": "z2s3nxszbvp9",
+        "assignment_title": "CASE Statements, SQL Window Functions, Introduction of Window Function - In Class",
+        "course_hash": "1wqneet9et8v",
+        "question_hash": "2k6mhrs9wt7f",
+        "question_title": "PLAYER_ACTIVITY",
+        "earned_points": 20,
+        "earnable_points": 40,
+        "attempt_status": 3
+      },
+      {
+        "assignment_hash": "74gaf7eez6dy",
+        "assignment_title": "Aggregate Functions, SQL Grouping, GROUP BY Clause, HAVING Clause, SQL Condition ... - In Class",
+        "course_hash": "1wqneet9et8v",
+        "question_hash": "3pnwo3yon585",
+        "question_title": "STUDENTS ANALYSIS",
+        "earned_points": 10,
+        "earnable_points": 20,
+        "attempt_status": 3
+      },
+      {
+        "assignment_hash": "74gaf7eez6dy",
+        "assignment_title": "Aggregate Functions, SQL Grouping, GROUP BY Clause, HAVING Clause, SQL Condition ... - In Class",
+        "course_hash": "1wqneet9et8v",
+        "question_hash": "i0j8rrm9ypxt",
+        "question_title": "PLAYER_STATS",
+        "earned_points": 10,
+        "earnable_points": 20,
+        "attempt_status": 3
+      },
+      {
+        "assignment_hash": "74gaf7eez6dy",
+        "assignment_title": "Aggregate Functions, SQL Grouping, GROUP BY Clause, HAVING Clause, SQL Condition ... - In Class",
+        "course_hash": "1wqneet9et8v",
+        "question_hash": "pkga82xl8m7r",
+        "question_title": "Revenue",
+        "earned_points": 10,
+        "earnable_points": 20,
+        "attempt_status": 3
+      },
+      {
+        "assignment_hash": "74gaf7eez6dy",
+        "assignment_title": "Aggregate Functions, SQL Grouping, GROUP BY Clause, HAVING Clause, SQL Condition ... - In Class",
+        "course_hash": "1wqneet9et8v",
+        "question_hash": "67w3ggkel4km",
+        "question_title": "Coalesce_Function",
+        "earned_points": 10,
+        "earnable_points": 20,
+        "attempt_status": 3
+      },
+      {
+        "assignment_hash": "u7qkvktf7izo",
+        "assignment_title": "SQL Functions, String Functions, Numeric Functions, Date Functions, NULL Handlin ... - In Class",
+        "course_hash": "1wqneet9et8v",
+        "question_hash": "70w56m02tn10",
+        "question_title": "Extract Email Domain",
+        "earned_points": 10,
+        "earnable_points": 20,
+        "attempt_status": 3
+      },
+      {
+        "assignment_hash": "u7qkvktf7izo",
+        "assignment_title": "SQL Functions, String Functions, Numeric Functions, Date Functions, NULL Handlin ... - In Class",
+        "course_hash": "1wqneet9et8v",
+        "question_hash": "hlwmj3xtyqzy",
+        "question_title": "Customer Data Cleaning_",
+        "earned_points": 10,
+        "earnable_points": 20,
+        "attempt_status": 3
+      },
+      {
+        "assignment_hash": "u7qkvktf7izo",
+        "assignment_title": "SQL Functions, String Functions, Numeric Functions, Date Functions, NULL Handlin ... - In Class",
+        "course_hash": "1wqneet9et8v",
+        "question_hash": "zkpsamevx1m9",
+        "question_title": "Product Rating Cleanup",
+        "earned_points": 10,
+        "earnable_points": 20,
+        "attempt_status": 3
+      },
+      {
+        "assignment_hash": "u7qkvktf7izo",
+        "assignment_title": "SQL Functions, String Functions, Numeric Functions, Date Functions, NULL Handlin ... - In Class",
+        "course_hash": "1wqneet9et8v",
+        "question_hash": "5p1gnzn84t75",
+        "question_title": "Recent Orders",
+        "earned_points": 10,
+        "earnable_points": 20,
+        "attempt_status": 3
+      },
+      {
+        "assignment_hash": "u7qkvktf7izo",
+        "assignment_title": "SQL Functions, String Functions, Numeric Functions, Date Functions, NULL Handlin ... - In Class",
+        "course_hash": "1wqneet9et8v",
+        "question_hash": "qtnxrokak761",
+        "question_title": "Orders Placed This Month",
+        "earned_points": 10,
+        "earnable_points": 20,
+        "attempt_status": 3
+      },
+      {
+        "assignment_hash": "u7qkvktf7izo",
+        "assignment_title": "SQL Functions, String Functions, Numeric Functions, Date Functions, NULL Handlin ... - In Class",
+        "course_hash": "1wqneet9et8v",
+        "question_hash": "k2vhkhlst7n8",
+        "question_title": "NULL-safe Reporting System",
+        "earned_points": 20,
+        "earnable_points": 40,
+        "attempt_status": 3
+      },
+      {
+        "assignment_hash": "u7qkvktf7izo",
+        "assignment_title": "SQL Functions, String Functions, Numeric Functions, Date Functions, NULL Handlin ... - In Class",
+        "course_hash": "1wqneet9et8v",
+        "question_hash": "2ejeu404lla7",
+        "question_title": "Advanced Customer Search Report",
+        "earned_points": 30,
+        "earnable_points": 60,
+        "attempt_status": 3
+      },
+      {
+        "assignment_hash": "azk3zmh99c44",
+        "assignment_title": "SELECT, WHERE, SQL Operators, LIKE & Wildcards, ORDER BY, LIMIT, SQL Functions - In Class",
+        "course_hash": "1wqneet9et8v",
+        "question_hash": "ciiexsfonozn",
+        "question_title": "Student Record Filtering",
+        "earned_points": 10,
+        "earnable_points": 20,
+        "attempt_status": 3
+      },
+      {
+        "assignment_hash": "azk3zmh99c44",
+        "assignment_title": "SELECT, WHERE, SQL Operators, LIKE & Wildcards, ORDER BY, LIMIT, SQL Functions - In Class",
+        "course_hash": "1wqneet9et8v",
+        "question_hash": "7y4xc6yy6cei",
+        "question_title": "Multi-Condition Search Dashboard",
+        "earned_points": 10,
+        "earnable_points": 20,
+        "attempt_status": 3
+      },
+      {
+        "assignment_hash": "azk3zmh99c44",
+        "assignment_title": "SELECT, WHERE, SQL Operators, LIKE & Wildcards, ORDER BY, LIMIT, SQL Functions - In Class",
+        "course_hash": "1wqneet9et8v",
+        "question_hash": "mql0mt8k2x17",
+        "question_title": "Unique City Extraction",
+        "earned_points": 10,
+        "earnable_points": 20,
+        "attempt_status": 3
+      },
+      {
+        "assignment_hash": "azk3zmh99c44",
+        "assignment_title": "SELECT, WHERE, SQL Operators, LIKE & Wildcards, ORDER BY, LIMIT, SQL Functions - In Class",
+        "course_hash": "1wqneet9et8v",
+        "question_hash": "qah4utb0ytar",
+        "question_title": "Customer Region Filtering",
+        "earned_points": 10,
+        "earnable_points": 20,
+        "attempt_status": 3
+      },
+      {
+        "assignment_hash": "azk3zmh99c44",
+        "assignment_title": "SELECT, WHERE, SQL Operators, LIKE & Wildcards, ORDER BY, LIMIT, SQL Functions - In Class",
+        "course_hash": "1wqneet9et8v",
+        "question_hash": "o37n731bbctm",
+        "question_title": "Product Search by Name",
+        "earned_points": 10,
+        "earnable_points": 20,
+        "attempt_status": 3
+      },
+      {
+        "assignment_hash": "azk3zmh99c44",
+        "assignment_title": "SELECT, WHERE, SQL Operators, LIKE & Wildcards, ORDER BY, LIMIT, SQL Functions - In Class",
+        "course_hash": "1wqneet9et8v",
+        "question_hash": "5bwp6s2he95z",
+        "question_title": "Basic Employee Retrieval",
+        "earned_points": 10,
+        "earnable_points": 20,
+        "attempt_status": 3
+      },
+      {
+        "assignment_hash": "azk3zmh99c44",
+        "assignment_title": "SELECT, WHERE, SQL Operators, LIKE & Wildcards, ORDER BY, LIMIT, SQL Functions - In Class",
+        "course_hash": "1wqneet9et8v",
+        "question_hash": "81exgfht3r92",
+        "question_title": "Admission Eligibility Checker",
+        "earned_points": 10,
+        "earnable_points": 20,
+        "attempt_status": 3
+      },
+      {
+        "assignment_hash": "azk3zmh99c44",
+        "assignment_title": "SELECT, WHERE, SQL Operators, LIKE & Wildcards, ORDER BY, LIMIT, SQL Functions - In Class",
+        "course_hash": "1wqneet9et8v",
+        "question_hash": "igk8845l1pu8",
+        "question_title": "Username Pattern Validation",
+        "earned_points": 20,
+        "earnable_points": 40,
+        "attempt_status": 3
+      },
+      {
+        "assignment_hash": "azk3zmh99c44",
+        "assignment_title": "SELECT, WHERE, SQL Operators, LIKE & Wildcards, ORDER BY, LIMIT, SQL Functions - In Class",
+        "course_hash": "1wqneet9et8v",
+        "question_hash": "mo502gdo19hc",
+        "question_title": "Amazon-Style Product Listing System",
+        "earned_points": 20,
+        "earnable_points": 40,
+        "attempt_status": 3
+      },
+      {
+        "assignment_hash": "azk3zmh99c44",
+        "assignment_title": "SELECT, WHERE, SQL Operators, LIKE & Wildcards, ORDER BY, LIMIT, SQL Functions - In Class",
+        "course_hash": "1wqneet9et8v",
+        "question_hash": "pa5vs6p49344",
+        "question_title": "Full Retrieval Workflow System",
+        "earned_points": 30,
+        "earnable_points": 60,
+        "attempt_status": 3
+      },
+      {
+        "assignment_hash": "m7ze9o5m6b0x",
+        "assignment_title": "SQL Querying Basics, Introduction to SQL, DDL, DML, TCL, DCL - In Class",
+        "course_hash": "1wqneet9et8v",
+        "question_hash": "2bf6bx6rsnsa",
+        "question_title": "Book_store",
+        "earned_points": 10,
+        "earnable_points": 20,
+        "attempt_status": 3
+      },
+      {
+        "assignment_hash": "m7ze9o5m6b0x",
+        "assignment_title": "SQL Querying Basics, Introduction to SQL, DDL, DML, TCL, DCL - In Class",
+        "course_hash": "1wqneet9et8v",
+        "question_hash": "cjseepit0k8h",
+        "question_title": "Student_results",
+        "earned_points": 10,
+        "earnable_points": 20,
+        "attempt_status": 3
+      },
+      {
+        "assignment_hash": "m7ze9o5m6b0x",
+        "assignment_title": "SQL Querying Basics, Introduction to SQL, DDL, DML, TCL, DCL - In Class",
+        "course_hash": "1wqneet9et8v",
+        "question_hash": "y89nrt7tg39z",
+        "question_title": "Define and populate a courses table",
+        "earned_points": 10,
+        "earnable_points": 20,
+        "attempt_status": 3
+      },
+      {
+        "assignment_hash": "m7ze9o5m6b0x",
+        "assignment_title": "SQL Querying Basics, Introduction to SQL, DDL, DML, TCL, DCL - In Class",
+        "course_hash": "1wqneet9et8v",
+        "question_hash": "nmy8s8dsqnm7",
+        "question_title": "Add a status column",
+        "earned_points": 10,
+        "earnable_points": 20,
+        "attempt_status": 3
+      },
+      {
+        "assignment_hash": "m7ze9o5m6b0x",
+        "assignment_title": "SQL Querying Basics, Introduction to SQL, DDL, DML, TCL, DCL - In Class",
+        "course_hash": "1wqneet9et8v",
+        "question_hash": "8vq79m506qr8",
+        "question_title": "Configure report-table permissions",
+        "earned_points": 10,
+        "earnable_points": 20,
+        "attempt_status": 3
+      },
+      {
+        "assignment_hash": "m7ze9o5m6b0x",
+        "assignment_title": "SQL Querying Basics, Introduction to SQL, DDL, DML, TCL, DCL - In Class",
+        "course_hash": "1wqneet9et8v",
+        "question_hash": "id9niemnrnpt",
+        "question_title": "Department bonus",
+        "earned_points": 10,
+        "earnable_points": 20,
+        "attempt_status": 3
+      }
+    ]
+  },
+  "slkd5rvcrs67": {
+    "title": "Newton School of Technology'25 (RU) - Advanced Programming Lab 1 - E",
+    "total_q": 52,
+    "solved_q": 11,
+    "earned": 360,
+    "earnable": 1800,
+    "unsolved": [
+      {
+        "assignment_hash": "vu9zxsw30410",
+        "assignment_title": "AP Revision Contest 2 Coding",
+        "course_hash": "slkd5rvcrs67",
+        "question_hash": "y9trgrf0rlei",
+        "question_title": "Secret Treasure API",
+        "earned_points": 0,
+        "earnable_points": 40,
+        "attempt_status": 2
+      },
+      {
+        "assignment_hash": "vu9zxsw30410",
+        "assignment_title": "AP Revision Contest 2 Coding",
+        "course_hash": "slkd5rvcrs67",
+        "question_hash": "xr99gwaygq27",
+        "question_title": "Apply Middleware to a Specific Route",
+        "earned_points": 0,
+        "earnable_points": 20,
+        "attempt_status": 1
+      },
+      {
+        "assignment_hash": "vu9zxsw30410",
+        "assignment_title": "AP Revision Contest 2 Coding",
+        "course_hash": "slkd5rvcrs67",
+        "question_hash": "03y5z9viuyqp",
+        "question_title": "Create the Devices Router",
+        "earned_points": 0,
+        "earnable_points": 40,
+        "attempt_status": 2
+      },
+      {
+        "assignment_hash": "15sy9lz71tji",
+        "assignment_title": "AP Revision Contest 1",
+        "course_hash": "slkd5rvcrs67",
+        "question_hash": "virrork9tl7p",
+        "question_title": "Get the File Extension",
+        "earned_points": 0,
+        "earnable_points": 20,
+        "attempt_status": 1
+      },
+      {
+        "assignment_hash": "15sy9lz71tji",
+        "assignment_title": "AP Revision Contest 1",
+        "course_hash": "slkd5rvcrs67",
+        "question_hash": "zpjc7tap8r9x",
+        "question_title": "File Detective",
+        "earned_points": 0,
+        "earnable_points": 20,
+        "attempt_status": 1
+      },
+      {
+        "assignment_hash": "15sy9lz71tji",
+        "assignment_title": "AP Revision Contest 1",
+        "course_hash": "slkd5rvcrs67",
+        "question_hash": "nq7db3cxnzqi",
+        "question_title": "Delayed Response",
+        "earned_points": 0,
+        "earnable_points": 40,
+        "attempt_status": 1
+      },
+      {
+        "assignment_hash": "15sy9lz71tji",
+        "assignment_title": "AP Revision Contest 1",
+        "course_hash": "slkd5rvcrs67",
+        "question_hash": "zqki64hkt8vz",
+        "question_title": "The Three-Strike Security System",
+        "earned_points": 0,
+        "earnable_points": 60,
+        "attempt_status": 1
+      },
+      {
+        "assignment_hash": "0pfv86brfmy9",
+        "assignment_title": "Event Emitter, Middleware and express.static - In Class",
+        "course_hash": "slkd5rvcrs67",
+        "question_hash": "08pvui3t1i03",
+        "question_title": "Express.static() + Active Timer Challenge",
+        "earned_points": 0,
+        "earnable_points": 40,
+        "attempt_status": 1
+      },
+      {
+        "assignment_hash": "0pfv86brfmy9",
+        "assignment_title": "Event Emitter, Middleware and express.static - In Class",
+        "course_hash": "slkd5rvcrs67",
+        "question_hash": "67ui9pnsmm6x",
+        "question_title": "Secure Movie Watchlist API",
+        "earned_points": 0,
+        "earnable_points": 60,
+        "attempt_status": 1
+      },
+      {
+        "assignment_hash": "0pfv86brfmy9",
+        "assignment_title": "Event Emitter, Middleware and express.static - In Class",
+        "course_hash": "slkd5rvcrs67",
+        "question_hash": "zqki64hkt8vz",
+        "question_title": "The Three-Strike Security System",
+        "earned_points": 0,
+        "earnable_points": 60,
+        "attempt_status": 1
+      },
+      {
+        "assignment_hash": "9qsxvzu8qgfn",
+        "assignment_title": "Express Router, REST API(s), Resource Based URL(s), API Versioning, REST Archite ... - In Class",
+        "course_hash": "slkd5rvcrs67",
+        "question_hash": "zzbq5d6cd3vq",
+        "question_title": "Courses CRUD Router \u2013 Read All Courses",
+        "earned_points": 0,
+        "earnable_points": 20,
+        "attempt_status": 1
+      },
+      {
+        "assignment_hash": "9qsxvzu8qgfn",
+        "assignment_title": "Express Router, REST API(s), Resource Based URL(s), API Versioning, REST Archite ... - In Class",
+        "course_hash": "slkd5rvcrs67",
+        "question_hash": "tqp1k5fy4ki8",
+        "question_title": "Courses CRUD Router \u2013 Add a New Course",
+        "earned_points": 0,
+        "earnable_points": 40,
+        "attempt_status": 1
+      },
+      {
+        "assignment_hash": "9qsxvzu8qgfn",
+        "assignment_title": "Express Router, REST API(s), Resource Based URL(s), API Versioning, REST Archite ... - In Class",
+        "course_hash": "slkd5rvcrs67",
+        "question_hash": "n79twcwsb27q",
+        "question_title": "Courses CRUD Router \u2013 Update a Course (PUT /:id)",
+        "earned_points": 0,
+        "earnable_points": 40,
+        "attempt_status": 1
+      },
+      {
+        "assignment_hash": "9qsxvzu8qgfn",
+        "assignment_title": "Express Router, REST API(s), Resource Based URL(s), API Versioning, REST Archite ... - In Class",
+        "course_hash": "slkd5rvcrs67",
+        "question_hash": "yv7nr4v2xtqi",
+        "question_title": "Courses CRUD Router - DELETE /:id",
+        "earned_points": 0,
+        "earnable_points": 40,
+        "attempt_status": 1
+      },
+      {
+        "assignment_hash": "sbx7egt32twv",
+        "assignment_title": "Middlewares in Express, next(), use(), Built-in Middleware, Route Level Middlewa ... - In Class",
+        "course_hash": "slkd5rvcrs67",
+        "question_hash": "mkika5tl706v",
+        "question_title": "Complete Movie API with Middleware Chaining",
+        "earned_points": 0,
+        "earnable_points": 40,
+        "attempt_status": 2
+      },
+      {
+        "assignment_hash": "i4cdfyln758f",
+        "assignment_title": "Express JS, Express.js Request, Express.js Response, Static Routes, Route Parame ... - In Class",
+        "course_hash": "slkd5rvcrs67",
+        "question_hash": "mbf9i9365373",
+        "question_title": "API Endpoint Implementation: Product Search and Filtering",
+        "earned_points": 0,
+        "earnable_points": 40,
+        "attempt_status": 1
+      },
+      {
+        "assignment_hash": "i4cdfyln758f",
+        "assignment_title": "Express JS, Express.js Request, Express.js Response, Static Routes, Route Parame ... - In Class",
+        "course_hash": "slkd5rvcrs67",
+        "question_hash": "sngg1flmqj9t",
+        "question_title": "Express Nested Resource Routing",
+        "earned_points": 0,
+        "earnable_points": 40,
+        "attempt_status": 1
+      },
+      {
+        "assignment_hash": "i4cdfyln758f",
+        "assignment_title": "Express JS, Express.js Request, Express.js Response, Static Routes, Route Parame ... - In Class",
+        "course_hash": "slkd5rvcrs67",
+        "question_hash": "gfp7ow32sge0",
+        "question_title": "Paginated Search API using GET",
+        "earned_points": 0,
+        "earnable_points": 40,
+        "attempt_status": 1
+      },
+      {
+        "assignment_hash": "tbojhi1d5ile",
+        "assignment_title": "Client-Server Architecture, Servers, HTTP Protocol, HTTP Methods, HTTP Status Co ... - In Class",
+        "course_hash": "slkd5rvcrs67",
+        "question_hash": "8r6lt38m41i9",
+        "question_title": "Multiple Response Issue",
+        "earned_points": 0,
+        "earnable_points": 20,
+        "attempt_status": 1
+      },
+      {
+        "assignment_hash": "tbojhi1d5ile",
+        "assignment_title": "Client-Server Architecture, Servers, HTTP Protocol, HTTP Methods, HTTP Status Co ... - In Class",
+        "course_hash": "slkd5rvcrs67",
+        "question_hash": "z7ag7demb38n",
+        "question_title": "Create a Node.js server",
+        "earned_points": 0,
+        "earnable_points": 40,
+        "attempt_status": 1
+      },
+      {
+        "assignment_hash": "tbojhi1d5ile",
+        "assignment_title": "Client-Server Architecture, Servers, HTTP Protocol, HTTP Methods, HTTP Status Co ... - In Class",
+        "course_hash": "slkd5rvcrs67",
+        "question_hash": "2x0lih0fhwuj",
+        "question_title": "Flash Sale Coupon",
+        "earned_points": 0,
+        "earnable_points": 40,
+        "attempt_status": 1
+      },
+      {
+        "assignment_hash": "za3h7nlpabmo",
+        "assignment_title": "EventEmitter, Event-Driven Programming, Observer Pattern, Event Methods, Streams ... - Post Class",
+        "course_hash": "slkd5rvcrs67",
+        "question_hash": "h7vlnkuqnezg",
+        "question_title": "Reading a File Chunks Game",
+        "earned_points": 0,
+        "earnable_points": 20,
+        "attempt_status": 2
+      },
+      {
+        "assignment_hash": "za3h7nlpabmo",
+        "assignment_title": "EventEmitter, Event-Driven Programming, Observer Pattern, Event Methods, Streams ... - Post Class",
+        "course_hash": "slkd5rvcrs67",
+        "question_hash": "m24k98opazxn",
+        "question_title": "Order Total Filter",
+        "earned_points": 0,
+        "earnable_points": 40,
+        "attempt_status": 1
+      },
+      {
+        "assignment_hash": "za3h7nlpabmo",
+        "assignment_title": "EventEmitter, Event-Driven Programming, Observer Pattern, Event Methods, Streams ... - Post Class",
+        "course_hash": "slkd5rvcrs67",
+        "question_hash": "ceyfapi7nm7g",
+        "question_title": "Design a Custom Chat Room",
+        "earned_points": 0,
+        "earnable_points": 40,
+        "attempt_status": 1
+      },
+      {
+        "assignment_hash": "ffgi9mqi33y6",
+        "assignment_title": "EventEmitter, Event-Driven Programming, Observer Pattern, Event Methods, Streams ... - In Class",
+        "course_hash": "slkd5rvcrs67",
+        "question_hash": "tiysze8pxcpf",
+        "question_title": "The Chat Hub: Setup & The Listener",
+        "earned_points": 0,
+        "earnable_points": 20,
+        "attempt_status": 1
+      },
+      {
+        "assignment_hash": "ffgi9mqi33y6",
+        "assignment_title": "EventEmitter, Event-Driven Programming, Observer Pattern, Event Methods, Streams ... - In Class",
+        "course_hash": "slkd5rvcrs67",
+        "question_hash": "fezhlxb8s4mg",
+        "question_title": "The Chat Hub: Capturing Terminal Input Once",
+        "earned_points": 0,
+        "earnable_points": 20,
+        "attempt_status": 1
+      },
+      {
+        "assignment_hash": "ffgi9mqi33y6",
+        "assignment_title": "EventEmitter, Event-Driven Programming, Observer Pattern, Event Methods, Streams ... - In Class",
+        "course_hash": "slkd5rvcrs67",
+        "question_hash": "h8slbv94jbxe",
+        "question_title": "The Broken Counter (Memory Leak)",
+        "earned_points": 0,
+        "earnable_points": 40,
+        "attempt_status": 1
+      },
+      {
+        "assignment_hash": "ffgi9mqi33y6",
+        "assignment_title": "EventEmitter, Event-Driven Programming, Observer Pattern, Event Methods, Streams ... - In Class",
+        "course_hash": "slkd5rvcrs67",
+        "question_hash": "2aejouua1rcd",
+        "question_title": "The Chat Hub: Wiring Input to the EventEmitter",
+        "earned_points": 0,
+        "earnable_points": 40,
+        "attempt_status": 1
+      },
+      {
+        "assignment_hash": "ffgi9mqi33y6",
+        "assignment_title": "EventEmitter, Event-Driven Programming, Observer Pattern, Event Methods, Streams ... - In Class",
+        "course_hash": "slkd5rvcrs67",
+        "question_hash": "hymby3xhtvkd",
+        "question_title": "The Chat Hub: Endless Loop & Exit Rule",
+        "earned_points": 0,
+        "earnable_points": 40,
+        "attempt_status": 1
+      },
+      {
+        "assignment_hash": "ffgi9mqi33y6",
+        "assignment_title": "EventEmitter, Event-Driven Programming, Observer Pattern, Event Methods, Streams ... - In Class",
+        "course_hash": "slkd5rvcrs67",
+        "question_hash": "zqki64hkt8vz",
+        "question_title": "The Three-Strike Security System",
+        "earned_points": 0,
+        "earnable_points": 60,
+        "attempt_status": 1
+      },
+      {
+        "assignment_hash": "wvselbxxdjkp",
+        "assignment_title": "Node.js Module System, Node.js Process Module, Node.js fs Module, Path module- n ... - In Class",
+        "course_hash": "slkd5rvcrs67",
+        "question_hash": "9ohixqsrkwsj",
+        "question_title": "Build Your Own REPL - II",
+        "earned_points": 0,
+        "earnable_points": 20,
+        "attempt_status": 1
+      },
+      {
+        "assignment_hash": "wvselbxxdjkp",
+        "assignment_title": "Node.js Module System, Node.js Process Module, Node.js fs Module, Path module- n ... - In Class",
+        "course_hash": "slkd5rvcrs67",
+        "question_hash": "dsm6z8oladzl",
+        "question_title": "Terminal-Based AI Chat Application",
+        "earned_points": 0,
+        "earnable_points": 40,
+        "attempt_status": 2
+      },
+      {
+        "assignment_hash": "wvselbxxdjkp",
+        "assignment_title": "Node.js Module System, Node.js Process Module, Node.js fs Module, Path module- n ... - In Class",
+        "course_hash": "slkd5rvcrs67",
+        "question_hash": "inp3ktx69njs",
+        "question_title": "Student Registration Log File",
+        "earned_points": 0,
+        "earnable_points": 40,
+        "attempt_status": 1
+      },
+      {
+        "assignment_hash": "jc2n220rvfay",
+        "assignment_title": "NodeJS Event Loop, V8 Engine, Libuv / async programming, Non-blocking I/O, Proce ... - In Class",
+        "course_hash": "slkd5rvcrs67",
+        "question_hash": "27j5g994pd1j",
+        "question_title": "The I/O Callback Challenge",
+        "earned_points": 0,
+        "earnable_points": 20,
+        "attempt_status": 1
+      },
+      {
+        "assignment_hash": "jc2n220rvfay",
+        "assignment_title": "NodeJS Event Loop, V8 Engine, Libuv / async programming, Non-blocking I/O, Proce ... - In Class",
+        "course_hash": "slkd5rvcrs67",
+        "question_hash": "4rfvx0077hix",
+        "question_title": "Sorting the Async Tasks",
+        "earned_points": 0,
+        "earnable_points": 20,
+        "attempt_status": 1
+      },
+      {
+        "assignment_hash": "jc2n220rvfay",
+        "assignment_title": "NodeJS Event Loop, V8 Engine, Libuv / async programming, Non-blocking I/O, Proce ... - In Class",
+        "course_hash": "slkd5rvcrs67",
+        "question_hash": "r0nk1lswkw9d",
+        "question_title": "Fix the Execution Order",
+        "earned_points": 0,
+        "earnable_points": 20,
+        "attempt_status": 1
+      },
+      {
+        "assignment_hash": "jc2n220rvfay",
+        "assignment_title": "NodeJS Event Loop, V8 Engine, Libuv / async programming, Non-blocking I/O, Proce ... - In Class",
+        "course_hash": "slkd5rvcrs67",
+        "question_hash": "ia2ndfrz7u8p",
+        "question_title": "The Engine Behind Node.js",
+        "earned_points": 0,
+        "earnable_points": 20,
+        "attempt_status": 1
+      },
+      {
+        "assignment_hash": "jc2n220rvfay",
+        "assignment_title": "NodeJS Event Loop, V8 Engine, Libuv / async programming, Non-blocking I/O, Proce ... - In Class",
+        "course_hash": "slkd5rvcrs67",
+        "question_hash": "lrgsytqltdj1",
+        "question_title": "The Hidden Workers of Node.js",
+        "earned_points": 0,
+        "earnable_points": 20,
+        "attempt_status": 1
+      },
+      {
+        "assignment_hash": "jc2n220rvfay",
+        "assignment_title": "NodeJS Event Loop, V8 Engine, Libuv / async programming, Non-blocking I/O, Proce ... - In Class",
+        "course_hash": "slkd5rvcrs67",
+        "question_hash": "x2vk7yia0bzw",
+        "question_title": "The Classic Async Order Test",
+        "earned_points": 0,
+        "earnable_points": 40,
+        "attempt_status": 1
+      },
+      {
+        "assignment_hash": "jc2n220rvfay",
+        "assignment_title": "NodeJS Event Loop, V8 Engine, Libuv / async programming, Non-blocking I/O, Proce ... - In Class",
+        "course_hash": "slkd5rvcrs67",
+        "question_hash": "nvnc9mix9vhh",
+        "question_title": "The Event Loop Components",
+        "earned_points": 0,
+        "earnable_points": 40,
+        "attempt_status": 1
+      },
+      {
+        "assignment_hash": "jc2n220rvfay",
+        "assignment_title": "NodeJS Event Loop, V8 Engine, Libuv / async programming, Non-blocking I/O, Proce ... - In Class",
+        "course_hash": "slkd5rvcrs67",
+        "question_hash": "2erxp2phodp0",
+        "question_title": "The Single-Threaded Paradox",
+        "earned_points": 0,
+        "earnable_points": 40,
+        "attempt_status": 1
+      }
+    ]
+  }
+}

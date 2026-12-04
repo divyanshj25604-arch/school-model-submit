@@ -1,0 +1,223 @@
+[8] Users with Cities | pgh=9q4rw11n7bg9 ===
+We have two collection
+Collection: users
+[
+{ "_id": 1, "name": "Riya", "city_id": 101 },
+{ "_id": 2, "name": "Arjun", "city_id": 102 },
+{ "_id": 3, "name": "Diya", "city_id": 101 }
+]
+Collection: cities
+[
+{ "_id": 101, "city": "Delhi", "state": "Delhi" },
+{ "_id": 102, "city": "Mumbai", "state": "Maharashtra" }
+]
+Write a MongoDB query to fetch all users along with the complete city information of where they live.
+OUTPUT:
+[
+  { "_id": 1, "customer": "Riya", "amount": 1200, "status": "Delivered" },
+  { "_id": 2, "customer": "Riya", "amount": 800, "status": "Pending" },
+  { "_id": 3, "customer": "Arjun", "amount": 1500, "status": "Delivered" },
+  { "_id": 4, "customer": "Diya",  "amount": 600, "status": "Cancelled" }
+]
+
+=== 
+[9] Orders Sum | pgh=4xx2577occp6 ===
+Sample Collection: orders
+[
+{ "_id": 1, "customer": "Riya", "amount": 1200, "status": "Delivered" },
+{ "_id": 2, "customer": "Riya", "amount": 800,  "status": "Pending" },
+{ "_id": 3, "customer": "Arjun","amount": 1500, "status": "Delivered" },
+{ "_id": 4, "customer": "Diya", "amount": 600,  "status": "Cancelled" }
+]
+Using MongoDB Aggregation Methods, write a query to calculate the following for each customer:
+Total amount spent
+Count of delivered orders
+Maximum order amount
+Sort the output by name of customer
+OUTPUT:
+
+
+=== 
+[11] Books and Borrow | pgh=q8zivlagwp24 ===
+You have two collections: students and books.
+Student document example:
+{
+"_id": ObjectId,
+"name": "Ron Weasley",
+"house": "Gryffindor",
+"borrowed_books": []
+}
+Book document example:
+{
+"_id": ObjectId,
+"title": "Hogwarts: A History",
+"available_copies": 3
+}
+Tasks:
+Insert Operation:
+Add a new student "Luna Lovegood" from "Ravenclaw".
+Add two books: "Quidditch Through the Ages" with available_copies=4 and "Fantastic Beasts" with available_copies=3.
+Reference Operation:
+Make "Luna Lovegood" borrow "Fantastic Beasts" by storing the book&rsquo;s _id in borrowed_books.
+Update Operation:
+When a student borrows a book, decrease available_copies by 1.
+Ouput all the changes in Student Collection and also need book title which is borrowed.
+OUTPUT:
+{
+    _id: ObjectId('690308ba2bf91d9f5ace5f47'),
+    name: 'Harry Potter',
+    house: 'Gryffindor',
+    borrowed_books: []
+  },
+  {
+    _id: ObjectId('690308ba2bf91d9f5ace5f48'),
+    name: 'Hermione Granger',
+    house: 'Gryffindor',
+    borrowed_books: []
+  },
+  {
+    _id: ObjectId('690308ba2bf91d9f5ace5f49'),
+    name: 'Ron Weasley',
+    house: 'Gryffindor',
+    borrowed_books: []
+  },
+  {
+    _id: ObjectId('690308ba2bf91d9f5ace5f4b'),
+    name: 'Luna Lovegood',
+    house: 'Ravenclaw',
+    borrowed_books: [ 'Fantastic Beasts' ]
+  }
+
+=== 
+[12] User Collection Embedded | pgh=1w37hftnlozq ===
+You are maintaining a users collection that stores each user&rsquo;s personal information. You want to store each user&rsquo;s address as an embedded document inside their record.
+Task:
+Insert a new user into the users collection with the following structure:
+name: "Ravi Sharma",
+email: "ravi@example.com",
+address: {
+street: "12 MG Road",
+city: "Pune",
+zip: "411001"
+}
+Use find command to show the data after inserting the above data for verfication of test case.
+OUTPUT:
+
+
+=== 
+[13] Doraemon Universe | pgh=qdxjwpjfug4w ===
+You are maintaining a characters collection for the Doraemon universe. Each character can have multiple gadgets. Use embedded documents to store the gadgets a character owns.
+Tasks:
+1. Insert the following character document:
+"name": "Doraemon",
+"type": "Robot Cat",
+"gadgets":
+"gadget_name": "Take-copter", "level": 5 ,
+"gadget_name": "Anywhere Door", "level": 4
+2. Write a query to find all characters who have the gadget Anywhere Door.
+3. Write a query to increase the level of the Take-copter gadget by 1.
+OUTPUT:
+
+
+=== 
+[15] Doremon Nobita Shizuka | pgh=qha7n8wu8bw5 ===
+You have a characters collection in the Doraemon universe. Each character has a name and a type (e.g., "Robot Cat", "Human").
+Tasks:
+1. Insert the following documents:
+"name": "Doraemon", "type": "Robot Cat"
+"name": "Nobita", "type": "Human"
+"name": "Shizuka", "type": "Human"
+2. Write a query to find all Human characters.
+3. Write a query to count how many Robot Cat characters exist.
+OUTPUT:
+{
+    _id: ObjectId('68ef2c5299c2e48e29ce5f50'),
+    name: 'Nobita',
+    type: 'Human'
+  },
+  {
+    _id: ObjectId('68ef2c5299c2e48e29ce5f51'),
+    name: 'Shizuka',
+    type: 'Human'
+  } 
+1
+
+=== 
+[25] New Products in the shopDB | pgh=p64ndctekrd2 ===
+You&rsquo;re working with the database shopDB, which contains a collection named products.
+Currently, each document in the products collection looks like this:
+{
+"name": "String",
+"price": Number,
+"inStock": Boolean
+}
+Recently, the store decided to start tracking product categories and supplier names for some new items. These new fields haven&rsquo;t been part of the old schema yet.
+Task: Insert the following two new product documents into the products collection using insertMany():
+Name: "Wireless Mouse", Price: 799, Category: "Electronics", Supplier: "GadgetMart"
+Name: "Cotton T-shirt", Price: 499, Category: "Apparel", Supplier: "FashionCo", inStock: true
+Display all the inserted data and sort the output by name in Ascending Order.
+OUTPUT:
+
+
+=== 
+[27] Remove a Transferred Student from Your Batch | pgh=4wm574xucykw ===
+You&rsquo;re managing a MongoDB collection named alan_turing_batch, which keeps records of student details. Each document in this collection includes the following fields:
+name: full name of the student
+favourite_subject: the subject the student enjoys the most
+last_score: score received in the last assessment
+reason_for_demotion: (if any) explanation for lowered performance or positio
+Recent Update:
+One of your batchmates, Martha Shrivastava, has been transferred to the charles_babbage_batch. To keep your current collection up-to-date, you need to remove her entry from the alan_turing_batch collection.
+What You Need to Do:
+Write a MongoDB query to delete the first matching document where the student's name is "Martha Shrivastava".
+OUTPUT:
+
+
+=== 
+[31] Outfits Weekly | pgh=zkrzvy8ppmfy ===
+You&rsquo;re maintaining a weekly_outfits collection. You want to plan outfits for Monday, Tuesday, and Wednesday at once.
+day: "Monday",
+attire: "Jeans and T-shirt",
+footwear: "Sneakers"
+day: "Tuesday",
+attire: "Kurta Pajama",
+footwear: "Kolhapuri sandals",
+special_about_today: "traditional day"
+day: "Wednesday",
+attire: "Formal Shirt and Trousers",
+footwear: "Loafers"
+In weekly_outfits collection , you inserted few documents based on given information. But in the code there are some errors and some missing information .
+Debug the code and find errors and replace placeholders in the given query.
+OUTPUT:
+
+
+=== 
+[32] Common Students in Two Clubs | pgh=yjmye2upnxxl ===
+A school maintains records of students participating in different clubs.
+The administration wants to find students who are members of both the Science Club and the Math Club.
+Write a SQL query to return the names of students who are present in both clubs .
+Table Schema
+Table: science_club
+Column Name
+Data Type
+Primary Key
+student_id
+INT
+YES
+student_name
+VARCHAR(100)
+NO
+Table: math_club
+Column Name
+Data Type
+Primary Key
+student_id
+INT
+YES
+student_name
+VARCHAR(100)
+NO
+OUTPUT:
+
+
+=== 

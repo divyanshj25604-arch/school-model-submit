@@ -1,0 +1,13 @@
+{
+  "name": "newton-school-mac-book-app",
+  "version": "1.1.9",
+  "description": "Athena",
+  "license": "MIT",
+  "author": {
+    "name": "Newton School Developers",
+    "email": "tech@newtonschool.co",
+    "url": "https://newtonschool.co"
+  },
+  "main": "./dist/main/main.js",
+  "dependencies": {}
+}

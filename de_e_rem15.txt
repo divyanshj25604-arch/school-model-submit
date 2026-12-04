@@ -1,0 +1,361 @@
+=== [Day 8] Not streaming anywhere | pgh=y9cm9at6wsjn ===
+CineVerse, a streaming catalogue, keeps its movies in the movies collection. The licensing team wants every released movie on at least one platform.
+Sample collection: movies
+{ _id: 1, title: "Kalki Rising", year: 2024, genres: ["Sci-Fi", "Action"], languages: ["Telugu", "Hindi"], rating: 7.8, votes: 120000, runtime: 181, cast: [{ name: "Arun Varma", role: "Lead" }, { name: "Meena Rao", role: "Lead" }, { name: "Kiran Dev", role: "Villain" }], awards: { wins: 3, nominations: 9 }, box_office: 1100, status: "released", streaming: ["Prime"] }
+{ _id: 2, title: "Monsoon Letters", year: 2019, genres: ["Drama", "Romance"], languages: ["Hindi"], rating: 8.1, votes: 45000, runtime: 128, cast: [{ name: "Meena Rao", role: "Lead" }, { name: "Sahil Kapoor", role: "Lead" }], awards: { wins: 5, nominations: 12 }, box_office: 85, status: "released", streaming: ["Netflix"] }
+{ _id: 3, title: "Byte Club", year: 2022, genres: ["Thriller", "Drama"], languages: ["English", "Hindi"], rating: 7.2, votes: 30000, runtime: 112, cast: [{ name: "Sahil Kapoor", role: "Lead" }, { name: "Tara Sen", role: "Support" }], awards: { wins: 0, nominations: 2 }, box_office: 40, status: "released", streaming: ["Netflix", "Prime"] }
+{ _id: 4, title: "Laugh Track", year: 2021, genres: ["Comedy"], languages: ["Hindi"], rating: 6.4, votes: 22000, runtime: 98, cast: [{ name: "Ravi Shetty", role: "Lead" }, { name: "Tara Sen", role: "Lead" }], awards: { wins: 0, nominations: 0 }, box_office: 60, status: "released", streaming: ["Hotstar"] }
+{ _id: 5, title: "Deep Orbit", year: 2025, genres: ["Sci-Fi", "Thriller"], languages: ["English"], rating: 8.4, votes: 90000, runtime: 142, cast: [{ name: "Nia Thomas", role: "Lead" }, { name: "Arun Varma", role: "Support" }], awards: { wins: 2, nominations: 7 }, box_office: 300, status: "released", streaming: ["Netflix"] }
+{ _id: 6, title: "Village Cricket", year: 2018, genres: ["Sports", "Drama"], languages: ["Hindi", "Marathi"], rating: 7.9, votes: 60000, runtime: 150, cast: [{ name: "Ravi Shetty", role: "Lead" }, { name: "Kiran Dev", role: "Support" }], awards: { wins: 4, nominations: 6 }, box_office: 210, status: "released", streaming: ["Prime"] }
+{ _id: 7, title: "Ghost Signal", year: 2023, genres: ["Horror"], languages: ["Tamil"], rating: 5.9, votes: 15000, runtime: 105, cast: [{ name: "Nia Thomas", role: "Lead" }], awards: { wins: 0, nominations: 1 }, status: "released", streaming: ["Hotstar"] }
+{ _id: 8, title: "Code Red Kitchen", year: 2020, genres: ["Comedy", "Drama"], languages: ["Malayalam"], rating: 8.0, votes: 38000, runtime: 118, cast: [{ name: "Ravi Shetty", role: "Lead" }, { name: "Meena Rao", role: "Support" }], awards: { wins: 1, nominations: 3 }, box_office: 35, status: "released", streaming: [] }
+{ _id: 9, title: "Iron Monsoon", year: 2026, genres: ["Action"], languages: ["Telugu"], votes: 0, runtime: 165, cast: [{ name: "Arun Varma", role: "Lead" }, { name: "Kiran Dev", role: "Villain" }], awards: { wins: 0, nominations: 0 }, status: "upcoming", streaming: [] }
+{ _id: 10, title: "Paper Planes", year: 2017, genres: ["Drama", "Family"], languages: ["Hindi", "English"], rating: 8.6, votes: 70000, runtime: 128, cast: [{ name: "Tara Sen", role: "Lead" }, { name: "Sahil Kapoor", role: "Support" }], awards: { wins: 6, nominations: 10 }, box_office: 120, status: "released", streaming: ["Netflix", "Prime"] }
+{ _id: 11, title: "Night Shift", year: 2024, genres: ["Thriller"], languages: ["Hindi"], rating: 6.9, votes: 18000, runtime: 124, cast: [{ name: "Kiran Dev", role: "Lead" }, { name: "Nia Thomas", role: "Support" }], awards: { wins: 0, nominations: 1 }, box_office: 25, status: "released", streaming: ["Prime"] }
+{ _id: 12, title: "Star Kids", year: 2023, genres: ["Family", "Comedy"], languages: ["English"], rating: 7.5, votes: 26000, runtime: 101, cast: [{ name: "Ravi Shetty", role: "Lead" }, { name: "Tara Sen", role: "Support" }], awards: { wins: 1, nominations: 2 }, box_office: 55, status: "released", streaming: ["Netflix", "Hotstar"] }
+Tasks
+Add "Prime" to the platforms of every released movie that is on no platform (empty streaming list), making sure no platform appears twice.
+Then show title and streaming of the movies released before 2021 (no _id), sorted by year, then title.
+OUTPUT:
+[
+  {
+    "title": "Paper Planes",
+    "streaming": [
+      "Netflix",
+      "Prime"
+    ]
+  },
+  {
+    "title": "Village Cricket",
+    "streaming": [
+      "Prime"
+    ]
+  },
+  {
+    "title": "Monsoon Letters",
+    "streaming": [
+      "Netflix"
+    ]
+  },
+  {
+    "title": "Code Red Kitchen",
+    "streaming": [
+      "Prime"
+    ]
+  }
+]
+
+=== Mongo Lookup | pgh=nz7u443k7ber ===
+Akash runs a small company and stores data in two collections:
+employees:
+[
+{ "_id": 1, "name": "Alice", "department_id": 101 },
+{ "_id": 2, "name": "Bob", "department_id": 102 },
+{ "_id": 3, "name": "Charlie", "department_id": 101 }
+]
+departments:
+[
+{ "_id": 101, "department_name": "Sales" },
+{ "_id": 102, "department_name": "Engineering" }
+]
+Akash wants to join these two collections so that each employee record also shows the department_name they belong to.
+Write a MongoDB aggregation query using $lookup to get a list of employees with their department names in the following format:
+[
+{ name: 'Alice', department_name: 'Sales' },
+{ name: 'Bob', department_name: 'Engineering' },
+{ name: 'Charlie', department_name: 'Sales' },
+]
+OUTPUT:
+[
+  { name: 'Alice', department_name: 'Sales' },
+  { name: 'Bob', department_name: 'Engineering' },
+  { name: 'Charlie', department_name: 'Sales' },
+  { name: 'David', department_name: 'Marketing' }
+]
+
+=== Department-Wise Salary Insights with Employee Count & Filtering | pgh=0izjsodhn1i1 ===
+Akash now wants more detailed insights into salaries across departments.
+Write a MongoDB aggregation query to:
+Group employees by their department.
+Calculate the total salary, average salary, and number of employees in each department.
+Only include departments where the total salary exceeds 3,00,000.
+Return the results sorted by total salary in descending order.
+employees Collection:
+[
+{ "_id": 1, "name": "Alice", "department_id": 101, "salary": 45000 },
+{ "_id": 2, "name": "Bob", "department_id": 102, "salary": 60000 },
+{ "_id": 3, "name": "Charlie", "department_id": 102, "salary": 55000 },
+{ "_id": 4, "name": "David", "department_id": 101, "salary": 50000 },
+]
+departments Collection:
+[
+{ "_id": 101, "department_name": "HR" },
+{ "_id": 102, "department_name": "IT" },
+{ "_id": 103, "department_name": "Finance" },
+{ "_id": 104, "department_name": "Marketing" }
+]
+OUTPUT:
+[
+  { "department": "IT", "total_salary": 487000, "average_salary": 69571.43, "employee_count": 7 },
+  { "department": "Finance", "total_salary": 446000, "average_salary": 74333.33, "employee_count": 6 }
+]
+
+=== Mongo Lookup with 3 Tables | pgh=5w1f3yb7vhqf ===
+Akash has expanded his company and now tracks not only employees and departments but also projects assigned to employees.
+employees:
+[
+{ "_id": 1, "name": "Alice", "department_id": 101 },
+{ "_id": 2, "name": "Bob", "department_id": 102 },
+{ "_id": 3, "name": "Charlie", "department_id": 101 }
+]
+departments:
+[
+{ "_id": 101, "department_name": "Sales" },
+{ "_id": 102, "department_name": "Engineering" }
+]
+projects:
+[
+{ "_id": 1001, "project_name": "Website Redesign", "employee_id": 1 },
+{ "_id": 1002, "project_name": "New CRM System", "employee_id": 2 },
+{ "_id": 1003, "project_name": "Lead Generation Campaign", "employee_id": 3 }
+]
+Write a MongoDB aggregation query using $lookup (nested) to get a list of employees with their department name and all projects assigned to them in the following format:
+[
+{ "name": "Alice", "department_name": "Sales", "projects": ["Website Redesign"] },
+{ "name": "Bob", "department_name": "Engineering", "projects": ["New CRM System"] },
+{ "name": "Charlie", "department_name": "Sales", "projects": ["Lead Generation Campaign"] }
+]
+OUTPUT:
+[
+  { "name": "Alice", "department_name": "Sales", "projects": ["Website Redesign"] },
+  { "name": "Bob", "department_name": "Engineering", "projects": ["New CRM System"] },
+  { "name": "Charlie", "department_name": "Sales", "projects": ["Lead Generation Campaign"] }
+]
+
+=== Orders embedding | pgh=geinousgyhbe ===
+You maintain a customers collection. Each customer can have multiple orders, and you decide to embed the orders directly within the customer document.
+Insert a new customer:
+name: "Anjali Verma",
+customer_id: "C101",
+orders: [
+{ order_id: "O5001", date: "2025-10-10", total: 1200 },
+{ order_id: "O5002", date: "2025-10-12", total: 800 }
+]
+Display customer document containing an array of embedded order documents.
+OUTPUT:
+
+
+=== Mongo Optional | pgh=aei3de3b9vnd ===
+You are working with a university database that tracks students, courses, and their scores. There are three collections:
+students
+{
+"_id": ObjectId,
+"student_id": Number,
+"name": String,
+"class": String
+}
+courses
+{
+"_id": ObjectId,
+"course_id": Number,
+"course_name": String,
+"credits": Number
+}
+scores
+{
+"_id": ObjectId,
+"student_id": Number,
+"course_id": Number,
+"score": Number,
+"semester": String
+}
+Find all students who have taken the course "MongoDB" and list their names.
+OUTPUT:
+[
+  {
+    "name": "Alice"
+  },
+  {
+    "name": "Bob"
+  },
+  {
+    "name": "David"
+  }
+]
+
+=== Mongo Aggr | pgh=j2s9ts2kryif ===
+You are working with a university database that tracks students, courses, and their scores. There are three collections:
+students
+{
+"_id": ObjectId,
+"student_id": Number,
+"name": String,
+"class": String
+}
+courses
+{
+"_id": ObjectId,
+"course_id": Number,
+"course_name": String,
+"credits": Number
+}
+scores
+{
+"_id": ObjectId,
+"student_id": Number,
+"course_id": Number,
+"score": Number,
+"semester": String
+}
+Write a MongoDB aggregation query to produce a report with the following details:
+Each student&rsquo;s name
+All the courses the student enrolled in during Fall 2025
+The score obtained in each course
+Sort the Output by Student name in asc.
+OUTPUT:
+
+
+=== RentEasy – Property Listings | pgh=zkict5oqye3s ===
+You&rsquo;re designing the schema for RentEasy, a house rental platform.
+Each property has multiple features and a landlord&rsquo;s basic info.
+Follow the following structure to insert the records:
+{
+"_id": 1,
+"title": "2BHK in Sector 21",
+"rent": 18000,
+"features": ["Furnished", "Balcony", "Parking"],
+"landlord": { "name": "Neha", "phone": "9999999999" }
+}
+Tasks:
+Insert sample property documents given above.
+Add "Gym Access" to the features array of one property using $addToSet.
+Increase the rent of all properties having "Balcony" by 10% using $mul.
+OUTPUT:
+
+
+=== GPA and department | pgh=zijo6ijuix0f ===
+You are managing a MongoDB collection named students that stores information about university students. Each student document contains the following fields:
+name (string)
+age (number)
+department (string)
+gpa (number)
+Write a MongoDB query to retrieve all students whose GPA is greater than or equal to 3.8 and whose department is "Biotechnology".
+OUTPUT:
+ObjectId will vary
+
+test> ... ... ... [
+  {
+    _id: ObjectId('687f5d41918f5e458f32a04a'),
+    name: 'Victor',
+    age: 22,
+    department: 'Biotechnology',
+    gpa: 3.8
+  },
+  {
+    _id: ObjectId('687f5d41918f5e458f32a058'),
+    name: 'Ian',
+    age: 25,
+    department: 'Biotechnology',
+    gpa: 3.88
+  }
+]
+
+=== Delete many Products | pgh=9yoc47bl4naz ===
+You are managing a products collection in MongoDB with documents like the following:
+{
+"name": "Laptop",
+"price": 60000,
+"category": "Electronics",
+"inStock": false
+}
+Write a MongoDB query using deleteMany() to delete all products where:
+The category is "Electronics"
+AND
+The item is not in stock (inStock: false).
+OUTPUT:
+
+
+=== Delete and Update Employees Based on Salary | pgh=f9hs4anzzlko ===
+You are given a MongoDB collection named employees. Each document in the collection has the following structure:
+{
+"_id": ObjectId,
+"name": String,
+"age": Number,
+"department": String,
+"salary": Number
+}
+Write two MongoDB queries:
+Delete all employees whose salary is less than 40,000.
+Update the salary of all remaining employees by increasing it by 5,000.
+OUTPUT:
+
+
+=== Fix Mistaken Student Record | pgh=6xpf0a4sb43z ===
+The students collection stores information about college students. Each document contains their name, year, and department. One day, the administration realised that a student named Riya, who is in the 3rd year and belongs to the Computer Science department, was mistakenly listed as being in the "3rd year" and should actually be in the 4th year.
+Task:
+Write a MongoDB query to update only the year of the student Riya from 3 to 4, but only if she is currently in the Computer Science department and listed as being in the 3rd year.
+After updating, write a query to display Riya&rsquo;s updated record from the database to verify the update.
+📄 Sample Document Schema:
+{
+name: "Riya",
+year: 3,
+department: "Computer Science"
+}
+OUTPUT:
+
+
+=== Add Today’s Dinner Menu to the Dining Hall Collection | pgh=k3bg5picrml9 ===
+You&rsquo;ve been given access to a MongoDB database that stores the daily menu for your college canteen &mdash; Pushpa Devi Dining Hall.
+Inside the database, there is already a collection named pushpa_devi_dining_hall. Each document in this collection represents one meal of the day and contains the following fields:
+meal_name: the name of the meal (like breakfast, lunch, dinner)
+starter: item served as the starter
+main_course: the main dish
+dessert: the sweet dish served after the meal
+drink: beverage provided with the meal
+✅ What You Need to Do:
+Insert the menu for the whole day in form of documents into the pushpa_devi_dining_hall collection to store the dinner menu.
+Use the following details: Just fill the details for the dinner document, rest are already filled.
+meal_name: "dinner"
+starter: "fruit salad"
+main_course: "mexican bread and humus"
+dessert: "tiramisu"
+drink: "diet coke"
+OUTPUT:
+
+
+=== Saturday’s Movie Night to Your Weekend Plans | pgh=r4ep2mebj60f ===
+You maintain a weekend_plans collection to log your weekend fun.
+Each document includes:
+day &ndash; name of the day
+activity &ndash; what you&rsquo;ll do
+location &ndash; where it&rsquo;ll happen
+🎬 Special Note for Saturday:
+You&rsquo;ve planned a movie night with friends.
+✅ What You Need to Do:
+Insert a new document into the weekend_plans collection:
+day: "Saturday",
+activity: "Movie night",
+location: "Cinepolis Mall",
+special_about_today: "friends gathering"
+Complete the output statement as well.
+OUTPUT:
+
+
+=== Home Routine | pgh=kgg4ecdfkwx5 ===
+You&rsquo;re organizing a home_routine collection to track weekly chores.
+Each document has:
+day &ndash; which day
+task &ndash; what needs to be done
+duration &ndash; estimated time in minutes
+🧹 Special Note for Sunday:
+It&rsquo;s your big cleaning day, so make it stand out.
+✅ What You Need to Do:
+Insert a new document into the home_routine collection:
+day: "Sunday",
+task: "Full house cleaning",
+duration: 120,
+special_about_today: "deep cleaning day"
+Complete the output Statement as well.
+OUTPUT:
+
+

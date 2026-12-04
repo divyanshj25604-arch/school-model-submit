@@ -1,0 +1,358 @@
+=== PGH: welwhjwwj4d8 | Q: c1tm7az6xqzv | Title: ACCOUNTS 4 ===
+ASG: SQL Subqueries, Non-Correlated Subqueries, Correlated Subqueries - Post Class
+DESCRIPTION:
+None
+OUTPUT:
+ account_id | customer_name | branch  | balance 
+------------+---------------+---------+---------
+        105 | Ishaan        | Delhi   |   70000
+        106 | Meera         | Chennai |   60000
+(2 rows)
+
+
+--------------------------------------------------
+=== PGH: h3ua4298x0ic | Q: 32f05k97m88v | Title: ACCOUNTS 5 ===
+ASG: SQL Subqueries, Non-Correlated Subqueries, Correlated Subqueries - Post Class
+DESCRIPTION:
+None
+OUTPUT:
+ branch | avg_balance 
+--------+-------------
+ Mumbai |    67500.00
+ Pune   |    65000.00
+ Delhi  |    65000.00
+(3 rows)
+
+
+
+--------------------------------------------------
+=== PGH: n0it5480h5yk | Q: 1fo8pyyvy62b | Title: BANK_ACCOUNTS 1 ===
+ASG: SQL Subqueries, Non-Correlated Subqueries, Correlated Subqueries - Post Class
+DESCRIPTION:
+None
+OUTPUT:
+ account_id | customer_name | branch | balance 
+------------+---------------+--------+---------
+        102 | Diya          | Pune   |   80000
+        103 | Vivaan        | Pune   |   70000
+        105 | Ishaan        | Mumbai |   90000
+(3 rows)
+
+
+--------------------------------------------------
+=== PGH: 0b38oxsq2a7f | Q: rvc9por5v68x | Title: Average balance ===
+ASG: SQL Subqueries, Non-Correlated Subqueries, Correlated Subqueries - Post Class
+DESCRIPTION:
+None
+OUTPUT:
+ account_id | customer_name | branch | balance  
+------------+---------------+--------+----------
+        102 | Diya          | Pune   | 80000.00
+        103 | Vivaan        | Pune   | 70000.00
+        105 | Ishaan        | Mumbai | 90000.00
+        108 | Riya          | Delhi  | 75000.00
+(4 rows)
+
+
+--------------------------------------------------
+=== PGH: 21p5c25tutf0 | Q: p6v3x51do6jj | Title: BANK_ACCOUNTS 2 ===
+ASG: SQL Subqueries, Non-Correlated Subqueries, Correlated Subqueries - Post Class
+DESCRIPTION:
+None
+OUTPUT:
+ account_id | customer_name | balance 
+------------+---------------+---------
+        101 | Aarav         |   50000
+        103 | Vivaan        |   45000
+        104 | Ananya        |   90000
+(3 rows)
+
+
+--------------------------------------------------
+=== PGH: j8vxqmn6isk4 | Q: 0rh737wal55u | Title: Top-3 Accounts per Branch ===
+ASG: SQL Window Functions, Introduction of Window Function, Window Functions and Appl ... - Post Class
+DESCRIPTION:
+None
+OUTPUT:
+ account_holder |  branch   |  balance  | rn 
+----------------+-----------+-----------+----
+ Priya Mehta    | Bangalore | 128000.00 |  1
+ Karan Patel    | Bangalore |  62000.00 |  2
+ Sneha Iyer     | Delhi     |   8900.00 |  1
+ Ravi Kumar     | Mumbai    | 310000.00 |  1
+ Divya Nair     | Mumbai    |  95000.00 |  2
+ Amit Sharma    | Mumbai    |  45200.00 |  3
+(6 rows)
+
+
+--------------------------------------------------
+=== PGH: pp8i7r036j2b | Q: 6g42v2n620wz | Title: Month-on-Month Balance Trend ===
+ASG: SQL Window Functions, Introduction of Window Function, Window Functions and Appl ... - Post Class
+DESCRIPTION:
+None
+OUTPUT:
+ account_holder | opened_date |  balance  | prev_balance | next_balance | balance_change 
+----------------+-------------+-----------+--------------+--------------+----------------
+ Ravi Kumar     | 2022-05-18  | 310000.00 |            0 |     62000.00 |      310000.00
+ Karan Patel    | 2022-09-21  |  62000.00 |    310000.00 |    128000.00 |     -248000.00
+ Priya Mehta    | 2022-11-05  | 128000.00 |     62000.00 |     45200.00 |       66000.00
+ Amit Sharma    | 2023-01-10  |  45200.00 |    128000.00 |     95000.00 |      -82800.00
+ Divya Nair     | 2023-07-30  |  95000.00 |     45200.00 |      8900.00 |       49800.00
+ Sneha Iyer     | 2024-02-14  |   8900.00 |     95000.00 |              |      -86100.00
+(6 rows)
+
+
+--------------------------------------------------
+=== PGH: ei7ha862ahnl | Q: 270kaexscx0a | Title: Newton Bank Duplicate Account Cleanup ===
+ASG: SQL Window Functions, Introduction of Window Function, Window Functions and Appl ... - Post Class
+DESCRIPTION:
+None
+OUTPUT:
+DELETE 2
+ account_id | account_holder |  branch   |  balance  
+------------+----------------+-----------+-----------
+        101 | Amit Sharma    | Mumbai    |  45200.00
+        106 | Divya Nair     | Mumbai    |  95000.00
+        105 | Karan Patel    | Bangalore |  62000.00
+        102 | Priya Mehta    | Bangalore | 128000.00
+        103 | Ravi Kumar     | Mumbai    | 310000.00
+        104 | Sneha Iyer     | Delhi     |   8900.00
+(6 rows)
+
+
+--------------------------------------------------
+=== PGH: qbpytr313ali | Q: 4wyv8u73s4lm | Title: Cumulative Balance Running Total ===
+ASG: SQL Window Functions, Introduction of Window Function, Window Functions and Appl ... - Post Class
+DESCRIPTION:
+None
+OUTPUT:
+The values shown are for reference only and may vary.
+
+
+ account_holder | opened_date |  balance  | running_total 
+----------------+-------------+-----------+---------------
+ Ravi Kumar     | 2022-05-18  | 310000.00 |     310000.00
+ Karan Patel    | 2022-09-21  |  62000.00 |     372000.00
+ Priya Mehta    | 2022-11-05  | 128000.00 |     500000.00
+
+
+
+--------------------------------------------------
+=== PGH: trypbb3xzv2d | Q: 2fxewrprmdci | Title: Account Balance Ranking System ===
+ASG: SQL Window Functions, Introduction of Window Function, Window Functions and Appl ... - In Class
+DESCRIPTION:
+None
+OUTPUT:
+ account_holder |  branch   |  balance  | row_num | rnk | dense_rnk 
+----------------+-----------+-----------+---------+-----+-----------
+ Ravi Kumar     | Mumbai    | 310000.00 |       1 |   1 |         1
+ Priya Mehta    | Bangalore | 128000.00 |       2 |   2 |         2
+ Divya Nair     | Mumbai    |  95000.00 |       3 |   3 |         3
+ Karan Patel    | Bangalore |  62000.00 |       4 |   4 |         4
+ Amit Sharma    | Mumbai    |  45200.00 |       5 |   5 |         5
+ Sneha Iyer     | Delhi     |   8900.00 |       6 |   6 |         6
+(6 rows)
+
+
+--------------------------------------------------
+=== PGH: 612zpg8nczeb | Q: p25nku71il4g | Title: Newton Bank: Window vs GROUP BY Contrast ===
+ASG: SQL Window Functions, Introduction of Window Function, Window Functions and Appl ... - In Class
+DESCRIPTION:
+None
+OUTPUT:
+ account_holder |  branch   |  balance  | branch_total 
+----------------+-----------+-----------+--------------
+ Priya Mehta    | Bangalore | 128000.00 |    190000.00
+ Karan Patel    | Bangalore |  62000.00 |    190000.00
+ Sneha Iyer     | Delhi     |   8900.00 |      8900.00
+ Ravi Kumar     | Mumbai    | 310000.00 |    450200.00
+ Divya Nair     | Mumbai    |  95000.00 |    450200.00
+ Amit Sharma    | Mumbai    |  45200.00 |    450200.00
+(6 rows)
+
+
+--------------------------------------------------
+=== PGH: mwn6tidel3r3 | Q: r3gst06oqrlq | Title: Balance Quartile Assignment ===
+ASG: SQL Window Functions, Introduction of Window Function, Window Functions and Appl ... - In Class
+DESCRIPTION:
+None
+OUTPUT:
+ account_holder |  branch   |  balance  | tile_all | tile_by_branch 
+----------------+-----------+-----------+----------+----------------
+ Ravi Kumar     | Mumbai    | 310000.00 |        1 |              1
+ Priya Mehta    | Bangalore | 128000.00 |        1 |              1
+ Divya Nair     | Mumbai    |  95000.00 |        2 |              2
+ Karan Patel    | Bangalore |  62000.00 |        2 |              2
+ Amit Sharma    | Mumbai    |  45200.00 |        3 |              3
+ Sneha Iyer     | Delhi     |   8900.00 |        4 |              1
+(6 rows)
+
+
+--------------------------------------------------
+=== PGH: 5a48b7gzaffz | Q: jm47i894peng | Title: Branch-Level Balance Ranking ===
+ASG: SQL Window Functions, Introduction of Window Function, Window Functions and Appl ... - In Class
+DESCRIPTION:
+None
+OUTPUT:
+ account_holder |  branch   |  balance  | branch_rank | branch_dense_rank 
+----------------+-----------+-----------+-------------+-------------------
+ Priya Mehta    | Bangalore | 128000.00 |           1 |                 1
+ Karan Patel    | Bangalore |  62000.00 |           2 |                 2
+ Sneha Iyer     | Delhi     |   8900.00 |           1 |                 1
+ Ravi Kumar     | Mumbai    | 310000.00 |           1 |                 1
+ Divya Nair     | Mumbai    |  95000.00 |           2 |                 2
+ Amit Sharma    | Mumbai    |  45200.00 |           3 |                 3
+(6 rows)
+
+
+--------------------------------------------------
+=== PGH: fui51ecgb9p4 | Q: llz2x7setqx6 | Title: Region Activity Breakdown ===
+ASG: SQL Grouping, SQL Conditional Logic, Aggregate Functions, GROUP BY Clause, HAVIN ... - Post Class
+DESCRIPTION:
+None
+OUTPUT:
+ region | player_count 
+--------+--------------
+ South  |            2
+ West   |            2
+ North  |            3
+(3 rows)
+
+ region | active_player_count 
+--------+---------------------
+ East   |                   1
+ North  |                   3
+ South  |                   1
+ West   |                   1
+(4 rows)
+
+
+--------------------------------------------------
+=== PGH: rtmnh2ybepgu | Q: bp80idps2bvv | Title: Account Tier Revenue Analysis ===
+ASG: SQL Grouping, SQL Conditional Logic, Aggregate Functions, GROUP BY Clause, HAVIN ... - Post Class
+DESCRIPTION:
+None
+OUTPUT:
+ account_tier | total_wallet_balance | avg_wallet_balance 
+--------------+----------------------+--------------------
+ Gold         |            180000.00 | 45000.000000000000
+(1 row)
+
+
+--------------------------------------------------
+=== PGH: 2qcskyvf6wms | Q: 5ms4ein4m93n | Title: Multi-Dimension Player Grid ===
+ASG: SQL Grouping, SQL Conditional Logic, Aggregate Functions, GROUP BY Clause, HAVIN ... - Post Class
+DESCRIPTION:
+None
+OUTPUT:
+ region | account_tier | player_count 
+--------+--------------+--------------
+ North  | Gold         |            2
+(1 row)
+
+
+--------------------------------------------------
+=== PGH: ord01ap0yo7b | Q: wk57zavjnuf7 | Title: GridStrike Cashback Eligibility Engine ===
+ASG: SQL Grouping, SQL Conditional Logic, Aggregate Functions, GROUP BY Clause, HAVIN ... - Post Class
+DESCRIPTION:
+None
+OUTPUT:
+ region | total_active_balance | eligibility_status 
+--------+----------------------+--------------------
+ East   |             22000.00 | Not Eligible
+ North  |            125000.00 | Eligible
+ South  |             30000.00 | Not Eligible
+ West   |             12000.00 | Not Eligible
+(4 rows)
+
+ region | total_active_balance | eligibility_status 
+--------+----------------------+--------------------
+ North  |            125000.00 | Eligible
+(1 row)
+
+
+--------------------------------------------------
+=== PGH: 0g1annys6490 | Q: pk1c7i2yw3x0 | Title: Loyalty Points Growth Calculator ===
+ASG: String Functions, Numeric Functions, Date Functions, NULL Handling - Post Class
+DESCRIPTION:
+None
+OUTPUT:
+ member_name  | projected_points 
+--------------+------------------
+ Aarav Sharma |             1260
+ Priya Verma  |             1736
+ Rahul Mehta  |             2810
+ Sneha Gupta  |             1311
+ Vikram Singh |             2396
+ Neha Kapoor  |             3063
+(6 rows)
+
+ member_name  | projected_points | variance 
+--------------+------------------+----------
+ Rahul Mehta  |             2810 |      210
+ Vikram Singh |             2396 |      196
+ Neha Kapoor  |             3063 |       63
+ Aarav Sharma |             1260 |       40
+ Priya Verma  |             1736 |       14
+ Sneha Gupta  |             1311 |       11
+(6 rows)
+
+
+--------------------------------------------------
+=== PGH: 2s5ks82lozku | Q: yq162wcelars | Title: Employee Directory Generator ===
+ASG: String Functions, Numeric Functions, Date Functions, NULL Handling - Post Class
+DESCRIPTION:
+None
+OUTPUT:
+  display_name  | emp_code | department 
+----------------+----------+------------
+ Brown, Olivia  | BRO104   | Finance
+ Davis, Noah    | DAV105   | HR
+ Johnson, Emma  | JOH102   | Marketing
+ Miller, Sophia | MIL106   | Operations
+ Smith, John    | SMI101   | Sales
+ Williams, Liam | WIL103   | IT
+(6 rows)
+
+
+--------------------------------------------------
+=== PGH: wc5gi9opzglf | Q: u20ypitehuhr | Title: Subscription Expiry Management ===
+ASG: String Functions, Numeric Functions, Date Functions, NULL Handling - Post Class
+DESCRIPTION:
+None
+OUTPUT:
+ sub_id | plan_name  |  end_date  |    renewal_label     
+--------+------------+------------+----------------------
+    101 | Basic      | 2026-06-05 | Renew by 05 Jun 2026
+    102 | Premium    | 2026-06-12 | Renew by 12 Jun 2026
+    103 | Enterprise | 2026-06-28 | Renew by 28 Jun 2026
+    106 | Basic      | 2026-06-30 | Renew by 30 Jun 2026
+(4 rows)
+
+
+--------------------------------------------------
+=== PGH: 2rruz4gc8ne6 | Q: 8hyh6gfenk0i | Title: Employee Data Analysis Q ===
+ASG: String Functions, Numeric Functions, Date Functions, NULL Handling - In Class
+DESCRIPTION:
+None
+OUTPUT:
+ employee_name | joining_year 
+---------------+--------------
+ Aarav         |         2023
+ Diya          |         2022
+ Vivaan        |         2024
+ Ananya        |         2023
+ Ishaan        |         2021
+(5 rows)
+
+ employee_name | joining_month 
+---------------+---------------
+ Aarav         |             1
+ Diya          |             6
+ Vivaan        |             3
+ Ananya        |            11
+ Ishaan        |             7
+(5 rows)
+
+
+--------------------------------------------------

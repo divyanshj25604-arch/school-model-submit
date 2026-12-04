@@ -1,0 +1,212 @@
+[
+  {
+    "asg_hash": "uk82gbsc1tqa",
+    "asg_title": "SQL Subqueries, Non-Correlated Subqueries, Correlated Subqueries - Post Class",
+    "q_hash": "c1tm7az6xqzv",
+    "pgh": "welwhjwwj4d8",
+    "title": "ACCOUNTS 4",
+    "description": null,
+    "output": " account_id | customer_name | branch  | balance \r\n------------+---------------+---------+---------\r\n        105 | Ishaan        | Delhi   |   70000\r\n        106 | Meera         | Chennai |   60000\r\n(2 rows)\r\n\r\n",
+    "input": ""
+  },
+  {
+    "asg_hash": "uk82gbsc1tqa",
+    "asg_title": "SQL Subqueries, Non-Correlated Subqueries, Correlated Subqueries - Post Class",
+    "q_hash": "32f05k97m88v",
+    "pgh": "h3ua4298x0ic",
+    "title": "ACCOUNTS 5",
+    "description": null,
+    "output": " branch | avg_balance \r\n--------+-------------\r\n Mumbai |    67500.00\r\n Pune   |    65000.00\r\n Delhi  |    65000.00\r\n(3 rows)\r\n\r\n\r\n",
+    "input": ""
+  },
+  {
+    "asg_hash": "uk82gbsc1tqa",
+    "asg_title": "SQL Subqueries, Non-Correlated Subqueries, Correlated Subqueries - Post Class",
+    "q_hash": "1fo8pyyvy62b",
+    "pgh": "n0it5480h5yk",
+    "title": "BANK_ACCOUNTS 1",
+    "description": null,
+    "output": " account_id | customer_name | branch | balance \r\n------------+---------------+--------+---------\r\n        102 | Diya          | Pune   |   80000\r\n        103 | Vivaan        | Pune   |   70000\r\n        105 | Ishaan        | Mumbai |   90000\r\n(3 rows)\r\n\r\n",
+    "input": ""
+  },
+  {
+    "asg_hash": "uk82gbsc1tqa",
+    "asg_title": "SQL Subqueries, Non-Correlated Subqueries, Correlated Subqueries - Post Class",
+    "q_hash": "rvc9por5v68x",
+    "pgh": "0b38oxsq2a7f",
+    "title": "Average balance",
+    "description": null,
+    "output": " account_id | customer_name | branch | balance  \r\n------------+---------------+--------+----------\r\n        102 | Diya          | Pune   | 80000.00\r\n        103 | Vivaan        | Pune   | 70000.00\r\n        105 | Ishaan        | Mumbai | 90000.00\r\n        108 | Riya          | Delhi  | 75000.00\r\n(4 rows)\r\n\r\n",
+    "input": ""
+  },
+  {
+    "asg_hash": "uk82gbsc1tqa",
+    "asg_title": "SQL Subqueries, Non-Correlated Subqueries, Correlated Subqueries - Post Class",
+    "q_hash": "p6v3x51do6jj",
+    "pgh": "21p5c25tutf0",
+    "title": "BANK_ACCOUNTS 2",
+    "description": null,
+    "output": " account_id | customer_name | balance \r\n------------+---------------+---------\r\n        101 | Aarav         |   50000\r\n        103 | Vivaan        |   45000\r\n        104 | Ananya        |   90000\r\n(3 rows)\r\n\r\n",
+    "input": ""
+  },
+  {
+    "asg_hash": "nwyh3k1cm0tx",
+    "asg_title": "SQL Window Functions, Introduction of Window Function, Window Functions and Appl ... - Post Class",
+    "q_hash": "0rh737wal55u",
+    "pgh": "j8vxqmn6isk4",
+    "title": "Top-3 Accounts per Branch",
+    "description": null,
+    "output": " account_holder |  branch   |  balance  | rn \r\n----------------+-----------+-----------+----\r\n Priya Mehta    | Bangalore | 128000.00 |  1\r\n Karan Patel    | Bangalore |  62000.00 |  2\r\n Sneha Iyer     | Delhi     |   8900.00 |  1\r\n Ravi Kumar     | Mumbai    | 310000.00 |  1\r\n Divya Nair     | Mumbai    |  95000.00 |  2\r\n Amit Sharma    | Mumbai    |  45200.00 |  3\r\n(6 rows)\r\n\r\n",
+    "input": ""
+  },
+  {
+    "asg_hash": "nwyh3k1cm0tx",
+    "asg_title": "SQL Window Functions, Introduction of Window Function, Window Functions and Appl ... - Post Class",
+    "q_hash": "6g42v2n620wz",
+    "pgh": "pp8i7r036j2b",
+    "title": "Month-on-Month Balance Trend",
+    "description": null,
+    "output": " account_holder | opened_date |  balance  | prev_balance | next_balance | balance_change \r\n----------------+-------------+-----------+--------------+--------------+----------------\r\n Ravi Kumar     | 2022-05-18  | 310000.00 |            0 |     62000.00 |      310000.00\r\n Karan Patel    | 2022-09-21  |  62000.00 |    310000.00 |    128000.00 |     -248000.00\r\n Priya Mehta    | 2022-11-05  | 128000.00 |     62000.00 |     45200.00 |       66000.00\r\n Amit Sharma    | 2023-01-10  |  45200.00 |    128000.00 |     95000.00 |      -82800.00\r\n Divya Nair     | 2023-07-30  |  95000.00 |     45200.00 |      8900.00 |       49800.00\r\n Sneha Iyer     | 2024-02-14  |   8900.00 |     95000.00 |              |      -86100.00\r\n(6 rows)\r\n\r\n",
+    "input": ""
+  },
+  {
+    "asg_hash": "nwyh3k1cm0tx",
+    "asg_title": "SQL Window Functions, Introduction of Window Function, Window Functions and Appl ... - Post Class",
+    "q_hash": "270kaexscx0a",
+    "pgh": "ei7ha862ahnl",
+    "title": "Newton Bank Duplicate Account Cleanup",
+    "description": null,
+    "output": "DELETE 2\r\n account_id | account_holder |  branch   |  balance  \r\n------------+----------------+-----------+-----------\r\n        101 | Amit Sharma    | Mumbai    |  45200.00\r\n        106 | Divya Nair     | Mumbai    |  95000.00\r\n        105 | Karan Patel    | Bangalore |  62000.00\r\n        102 | Priya Mehta    | Bangalore | 128000.00\r\n        103 | Ravi Kumar     | Mumbai    | 310000.00\r\n        104 | Sneha Iyer     | Delhi     |   8900.00\r\n(6 rows)\r\n\r\n",
+    "input": ""
+  },
+  {
+    "asg_hash": "nwyh3k1cm0tx",
+    "asg_title": "SQL Window Functions, Introduction of Window Function, Window Functions and Appl ... - Post Class",
+    "q_hash": "4wyv8u73s4lm",
+    "pgh": "qbpytr313ali",
+    "title": "Cumulative Balance Running Total",
+    "description": null,
+    "output": "The values shown are for reference only and may vary.\r\n\r\n\r\n account_holder | opened_date |  balance  | running_total \r\n----------------+-------------+-----------+---------------\r\n Ravi Kumar     | 2022-05-18  | 310000.00 |     310000.00\r\n Karan Patel    | 2022-09-21  |  62000.00 |     372000.00\r\n Priya Mehta    | 2022-11-05  | 128000.00 |     500000.00\r\n\r\n\r\n",
+    "input": ""
+  },
+  {
+    "asg_hash": "litr7firhnwp",
+    "asg_title": "SQL Window Functions, Introduction of Window Function, Window Functions and Appl ... - In Class",
+    "q_hash": "2fxewrprmdci",
+    "pgh": "trypbb3xzv2d",
+    "title": "Account Balance Ranking System",
+    "description": null,
+    "output": " account_holder |  branch   |  balance  | row_num | rnk | dense_rnk \r\n----------------+-----------+-----------+---------+-----+-----------\r\n Ravi Kumar     | Mumbai    | 310000.00 |       1 |   1 |         1\r\n Priya Mehta    | Bangalore | 128000.00 |       2 |   2 |         2\r\n Divya Nair     | Mumbai    |  95000.00 |       3 |   3 |         3\r\n Karan Patel    | Bangalore |  62000.00 |       4 |   4 |         4\r\n Amit Sharma    | Mumbai    |  45200.00 |       5 |   5 |         5\r\n Sneha Iyer     | Delhi     |   8900.00 |       6 |   6 |         6\r\n(6 rows)\r\n\r\n",
+    "input": ""
+  },
+  {
+    "asg_hash": "litr7firhnwp",
+    "asg_title": "SQL Window Functions, Introduction of Window Function, Window Functions and Appl ... - In Class",
+    "q_hash": "p25nku71il4g",
+    "pgh": "612zpg8nczeb",
+    "title": "Newton Bank: Window vs GROUP BY Contrast",
+    "description": null,
+    "output": " account_holder |  branch   |  balance  | branch_total \r\n----------------+-----------+-----------+--------------\r\n Priya Mehta    | Bangalore | 128000.00 |    190000.00\r\n Karan Patel    | Bangalore |  62000.00 |    190000.00\r\n Sneha Iyer     | Delhi     |   8900.00 |      8900.00\r\n Ravi Kumar     | Mumbai    | 310000.00 |    450200.00\r\n Divya Nair     | Mumbai    |  95000.00 |    450200.00\r\n Amit Sharma    | Mumbai    |  45200.00 |    450200.00\r\n(6 rows)\r\n\r\n",
+    "input": ""
+  },
+  {
+    "asg_hash": "litr7firhnwp",
+    "asg_title": "SQL Window Functions, Introduction of Window Function, Window Functions and Appl ... - In Class",
+    "q_hash": "r3gst06oqrlq",
+    "pgh": "mwn6tidel3r3",
+    "title": "Balance Quartile Assignment",
+    "description": null,
+    "output": " account_holder |  branch   |  balance  | tile_all | tile_by_branch \r\n----------------+-----------+-----------+----------+----------------\r\n Ravi Kumar     | Mumbai    | 310000.00 |        1 |              1\r\n Priya Mehta    | Bangalore | 128000.00 |        1 |              1\r\n Divya Nair     | Mumbai    |  95000.00 |        2 |              2\r\n Karan Patel    | Bangalore |  62000.00 |        2 |              2\r\n Amit Sharma    | Mumbai    |  45200.00 |        3 |              3\r\n Sneha Iyer     | Delhi     |   8900.00 |        4 |              1\r\n(6 rows)\r\n\r\n",
+    "input": ""
+  },
+  {
+    "asg_hash": "litr7firhnwp",
+    "asg_title": "SQL Window Functions, Introduction of Window Function, Window Functions and Appl ... - In Class",
+    "q_hash": "jm47i894peng",
+    "pgh": "5a48b7gzaffz",
+    "title": "Branch-Level Balance Ranking",
+    "description": null,
+    "output": " account_holder |  branch   |  balance  | branch_rank | branch_dense_rank \r\n----------------+-----------+-----------+-------------+-------------------\r\n Priya Mehta    | Bangalore | 128000.00 |           1 |                 1\r\n Karan Patel    | Bangalore |  62000.00 |           2 |                 2\r\n Sneha Iyer     | Delhi     |   8900.00 |           1 |                 1\r\n Ravi Kumar     | Mumbai    | 310000.00 |           1 |                 1\r\n Divya Nair     | Mumbai    |  95000.00 |           2 |                 2\r\n Amit Sharma    | Mumbai    |  45200.00 |           3 |                 3\r\n(6 rows)\r\n\r\n",
+    "input": ""
+  },
+  {
+    "asg_hash": "x5sgytio5mfv",
+    "asg_title": "SQL Grouping, SQL Conditional Logic, Aggregate Functions, GROUP BY Clause, HAVIN ... - Post Class",
+    "q_hash": "llz2x7setqx6",
+    "pgh": "fui51ecgb9p4",
+    "title": "Region Activity Breakdown",
+    "description": null,
+    "output": " region | player_count \r\n--------+--------------\r\n South  |            2\r\n West   |            2\r\n North  |            3\r\n(3 rows)\r\n\r\n region | active_player_count \r\n--------+---------------------\r\n East   |                   1\r\n North  |                   3\r\n South  |                   1\r\n West   |                   1\r\n(4 rows)\r\n\r\n",
+    "input": ""
+  },
+  {
+    "asg_hash": "x5sgytio5mfv",
+    "asg_title": "SQL Grouping, SQL Conditional Logic, Aggregate Functions, GROUP BY Clause, HAVIN ... - Post Class",
+    "q_hash": "bp80idps2bvv",
+    "pgh": "rtmnh2ybepgu",
+    "title": "Account Tier Revenue Analysis",
+    "description": null,
+    "output": " account_tier | total_wallet_balance | avg_wallet_balance \r\n--------------+----------------------+--------------------\r\n Gold         |            180000.00 | 45000.000000000000\r\n(1 row)\r\n\r\n",
+    "input": ""
+  },
+  {
+    "asg_hash": "x5sgytio5mfv",
+    "asg_title": "SQL Grouping, SQL Conditional Logic, Aggregate Functions, GROUP BY Clause, HAVIN ... - Post Class",
+    "q_hash": "5ms4ein4m93n",
+    "pgh": "2qcskyvf6wms",
+    "title": "Multi-Dimension Player Grid",
+    "description": null,
+    "output": " region | account_tier | player_count \r\n--------+--------------+--------------\r\n North  | Gold         |            2\r\n(1 row)\r\n\r\n",
+    "input": ""
+  },
+  {
+    "asg_hash": "x5sgytio5mfv",
+    "asg_title": "SQL Grouping, SQL Conditional Logic, Aggregate Functions, GROUP BY Clause, HAVIN ... - Post Class",
+    "q_hash": "wk57zavjnuf7",
+    "pgh": "ord01ap0yo7b",
+    "title": "GridStrike Cashback Eligibility Engine",
+    "description": null,
+    "output": " region | total_active_balance | eligibility_status \r\n--------+----------------------+--------------------\r\n East   |             22000.00 | Not Eligible\r\n North  |            125000.00 | Eligible\r\n South  |             30000.00 | Not Eligible\r\n West   |             12000.00 | Not Eligible\r\n(4 rows)\r\n\r\n region | total_active_balance | eligibility_status \r\n--------+----------------------+--------------------\r\n North  |            125000.00 | Eligible\r\n(1 row)\r\n\r\n",
+    "input": ""
+  },
+  {
+    "asg_hash": "k9tvroyil0ew",
+    "asg_title": "String Functions, Numeric Functions, Date Functions, NULL Handling - Post Class",
+    "q_hash": "pk1c7i2yw3x0",
+    "pgh": "0g1annys6490",
+    "title": "Loyalty Points Growth Calculator",
+    "description": null,
+    "output": " member_name  | projected_points \r\n--------------+------------------\r\n Aarav Sharma |             1260\r\n Priya Verma  |             1736\r\n Rahul Mehta  |             2810\r\n Sneha Gupta  |             1311\r\n Vikram Singh |             2396\r\n Neha Kapoor  |             3063\r\n(6 rows)\r\n\r\n member_name  | projected_points | variance \r\n--------------+------------------+----------\r\n Rahul Mehta  |             2810 |      210\r\n Vikram Singh |             2396 |      196\r\n Neha Kapoor  |             3063 |       63\r\n Aarav Sharma |             1260 |       40\r\n Priya Verma  |             1736 |       14\r\n Sneha Gupta  |             1311 |       11\r\n(6 rows)\r\n\r\n",
+    "input": ""
+  },
+  {
+    "asg_hash": "k9tvroyil0ew",
+    "asg_title": "String Functions, Numeric Functions, Date Functions, NULL Handling - Post Class",
+    "q_hash": "yq162wcelars",
+    "pgh": "2s5ks82lozku",
+    "title": "Employee Directory Generator",
+    "description": null,
+    "output": "  display_name  | emp_code | department \r\n----------------+----------+------------\r\n Brown, Olivia  | BRO104   | Finance\r\n Davis, Noah    | DAV105   | HR\r\n Johnson, Emma  | JOH102   | Marketing\r\n Miller, Sophia | MIL106   | Operations\r\n Smith, John    | SMI101   | Sales\r\n Williams, Liam | WIL103   | IT\r\n(6 rows)\r\n\r\n",
+    "input": ""
+  },
+  {
+    "asg_hash": "k9tvroyil0ew",
+    "asg_title": "String Functions, Numeric Functions, Date Functions, NULL Handling - Post Class",
+    "q_hash": "u20ypitehuhr",
+    "pgh": "wc5gi9opzglf",
+    "title": "Subscription Expiry Management",
+    "description": null,
+    "output": " sub_id | plan_name  |  end_date  |    renewal_label     \r\n--------+------------+------------+----------------------\r\n    101 | Basic      | 2026-06-05 | Renew by 05 Jun 2026\r\n    102 | Premium    | 2026-06-12 | Renew by 12 Jun 2026\r\n    103 | Enterprise | 2026-06-28 | Renew by 28 Jun 2026\r\n    106 | Basic      | 2026-06-30 | Renew by 30 Jun 2026\r\n(4 rows)\r\n\r\n",
+    "input": ""
+  },
+  {
+    "asg_hash": "f5i3digpp4o5",
+    "asg_title": "String Functions, Numeric Functions, Date Functions, NULL Handling - In Class",
+    "q_hash": "8hyh6gfenk0i",
+    "pgh": "2rruz4gc8ne6",
+    "title": "Employee Data Analysis Q",
+    "description": null,
+    "output": " employee_name | joining_year \r\n---------------+--------------\r\n Aarav         |         2023\r\n Diya          |         2022\r\n Vivaan        |         2024\r\n Ananya        |         2023\r\n Ishaan        |         2021\r\n(5 rows)\r\n\r\n employee_name | joining_month \r\n---------------+---------------\r\n Aarav         |             1\r\n Diya          |             6\r\n Vivaan        |             3\r\n Ananya        |            11\r\n Ishaan        |             7\r\n(5 rows)\r\n\r\n",
+    "input": ""
+  }
+]

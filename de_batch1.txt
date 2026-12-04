@@ -1,0 +1,125 @@
+=== [0] [Day 1] Cancellation rate by city | pgh=7xzj8b4ff295 | type=database ===
+
+EXPECTED OUTPUT:
+
+
+=== [1] [Day 1] Logins per user | pgh=uirbs14btx1f | type=database ===
+
+EXPECTED OUTPUT:
+
+
+=== [2] [Day 1] Active days per user | pgh=gowzxtik52n8 | type=database ===
+
+EXPECTED OUTPUT:
+
+
+=== [3] [Day 1] Tips and clean-up in the rides table | pgh=stw9001xftvp | type=database ===
+
+EXPECTED OUTPUT:
+
+
+=== [4] [Day 1] Clean the email list | pgh=bujwbsmlzdwd | type=database ===
+
+EXPECTED OUTPUT:
+
+
+=== [5] [Day 1] Fest event picker | pgh=7uzljrk489mt | type=database ===
+
+EXPECTED OUTPUT:
+
+
+=== [6] [Day 1] Netflix standouts | pgh=t56n2xq7qc7q | type=database ===
+
+EXPECTED OUTPUT:
+
+
+=== [7] [Day 1] Order status counts | pgh=o04kj706dn3j | type=database ===
+
+EXPECTED OUTPUT:
+
+
+=== [8] [Day 2] Canteen regulars | pgh=kn3yvwrmtanx | type=database ===
+
+EXPECTED OUTPUT:
+
+
+=== [9] [Day 2] Tenure buckets | pgh=3l2x71jfvmru | type=database ===
+
+EXPECTED OUTPUT:
+
+
+=== [10] [Day 2] Discounted sales | pgh=krjtcgtbzraq | type=database ===
+
+EXPECTED OUTPUT:
+
+
+=== [11] [Day 2] Grade distribution | pgh=21yv0yir85yd | type=database ===
+
+EXPECTED OUTPUT:
+
+
+=== [12] [Day 2] Mid-level hires | pgh=3anjdytnq7yi | type=database ===
+
+EXPECTED OUTPUT:
+
+
+=== [13] [Day 2] Mark an order delivered | pgh=k327xtklu89g | type=database ===
+
+EXPECTED OUTPUT:
+
+
+=== [14] [Day 2] Recent hits | pgh=bntblknaslmx | type=database ===
+
+EXPECTED OUTPUT:
+
+
+=== [15] [Day 2] Released Hindi movies | pgh=bngmy81cqx5i | type=database ===
+
+EXPECTED OUTPUT:
+
+
+=== [16] [Day 3] Average order value by city | pgh=t1586vdcqez5 | type=database ===
+
+EXPECTED OUTPUT:
+
+
+=== [17] [Day 3] Customers with a perfect record | pgh=l0lth5bolq1b | type=database ===
+
+EXPECTED OUTPUT:
+
+
+=== [18] [Day 3] Beating the class average | pgh=9zoo4xb0ip6k | type=database ===
+
+EXPECTED OUTPUT:
+
+
+=== [19] [Day 3] Above their department average | pgh=3kp87zjigj6p | type=database ===
+
+EXPECTED OUTPUT:
+
+
+=== [20] [Day 3] Category revenue | pgh=lzwlqej0tg65 | type=database ===
+
+EXPECTED OUTPUT:
+
+
+=== [21] [Day 3] On Netflix and Prime | pgh=vhpgfv1jcca6 | type=database ===
+
+EXPECTED OUTPUT:
+
+
+=== [22] [Day 3] A light watch | pgh=5aouf76676qf | type=database ===
+
+EXPECTED OUTPUT:
+
+
+=== [23] [Day 3] Best genres | pgh=3c1gxpl382gx | type=database ===
+
+EXPECTED OUTPUT:
+
+
+=== [24] [Day 4] Departments with no employees | pgh=6sbasuni11py | type=database ===
+
+EXPECTED OUTPUT:
+
+

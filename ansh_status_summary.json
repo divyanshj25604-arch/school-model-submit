@@ -1,0 +1,34 @@
+{
+  "AP - D": {
+    "cid": "clbqs5nn2v57",
+    "sol": 95,
+    "tot": 104,
+    "pct": 91.34615384615384,
+    "target_90": 94,
+    "needed": 0
+  },
+  "AP Lab 2 - D": {
+    "cid": "xvm61g7z7ayt",
+    "sol": 42,
+    "tot": 51,
+    "pct": 82.35294117647058,
+    "target_90": 46,
+    "needed": 4
+  },
+  "DE - D": {
+    "cid": "iwifu91eaccy",
+    "sol": 67,
+    "tot": 74,
+    "pct": 90.54054054054053,
+    "target_90": 67,
+    "needed": 0
+  },
+  "DE Lab 2 - D": {
+    "cid": "03tas891y9kp",
+    "sol": 73,
+    "tot": 75,
+    "pct": 97.33333333333334,
+    "target_90": 68,
+    "needed": 0
+  }
+}

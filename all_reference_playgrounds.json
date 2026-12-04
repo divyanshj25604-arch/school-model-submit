@@ -1,0 +1,622 @@
+{
+  "question: write an express.js code snippet": {
+    "pgh": "jp5wotn2twqi",
+    "title": "Question: Write an Express.js code snippet",
+    "qid": null
+  },
+  "tjljjvkh07i5": {
+    "pgh": "lvpsgumqa3g8",
+    "title": "Create a separate router module",
+    "qid": "tjljjvkh07i5"
+  },
+  "create a separate router module": {
+    "pgh": "lvpsgumqa3g8",
+    "title": "Create a separate router module",
+    "qid": "tjljjvkh07i5"
+  },
+  "evjra9rgec24": {
+    "pgh": "e6bhvizxu5pz",
+    "title": "Fix the Frozen Middleware",
+    "qid": "evjra9rgec24"
+  },
+  "fix the frozen middleware": {
+    "pgh": "e6bhvizxu5pz",
+    "title": "Fix the Frozen Middleware",
+    "qid": "evjra9rgec24"
+  },
+  "6zkz61vzdjbh": {
+    "pgh": "aebma1vydxq3",
+    "title": "The Body Existence Guard",
+    "qid": "6zkz61vzdjbh"
+  },
+  "the body existence guard": {
+    "pgh": "aebma1vydxq3",
+    "title": "The Body Existence Guard",
+    "qid": "6zkz61vzdjbh"
+  },
+  "tozabh5g03jh": {
+    "pgh": "ft5rofv1cwv3",
+    "title": "Simple Blog Post Validator API",
+    "qid": "tozabh5g03jh"
+  },
+  "simple blog post validator api": {
+    "pgh": "ft5rofv1cwv3",
+    "title": "Simple Blog Post Validator API",
+    "qid": "tozabh5g03jh"
+  },
+  "p4nzkszjw70h": {
+    "pgh": "jqz46u3af4qa",
+    "title": "Express Asynchronous Concurrent Operations",
+    "qid": "p4nzkszjw70h"
+  },
+  "express asynchronous concurrent operations": {
+    "pgh": "jqz46u3af4qa",
+    "title": "Express Asynchronous Concurrent Operations",
+    "qid": "p4nzkszjw70h"
+  },
+  "5nluy127lj0m": {
+    "pgh": "2xk8gylmwwnq",
+    "title": "Express Multi-Format Response",
+    "qid": "5nluy127lj0m"
+  },
+  "express multi-format response": {
+    "pgh": "2xk8gylmwwnq",
+    "title": "Express Multi-Format Response",
+    "qid": "5nluy127lj0m"
+  },
+  "kpra05lpl2ar": {
+    "pgh": "gkwyf7axntml",
+    "title": "Create an express server",
+    "qid": "kpra05lpl2ar"
+  },
+  "create an express server": {
+    "pgh": "gkwyf7axntml",
+    "title": "Create an express server",
+    "qid": "kpra05lpl2ar"
+  },
+  "nsumss06qqou": {
+    "pgh": "evm9v972l5k6",
+    "title": "Movie Details API Endpoint",
+    "qid": "nsumss06qqou"
+  },
+  "movie details api endpoint": {
+    "pgh": "evm9v972l5k6",
+    "title": "Movie Details API Endpoint",
+    "qid": "nsumss06qqou"
+  },
+  "l7kmyxrpkfc8": {
+    "pgh": "w9nq60l9rmgj",
+    "title": "HTTP methods",
+    "qid": "l7kmyxrpkfc8"
+  },
+  "http methods": {
+    "pgh": "w9nq60l9rmgj",
+    "title": "HTTP methods",
+    "qid": "l7kmyxrpkfc8"
+  },
+  "9j18zzjp2fh9": {
+    "pgh": "r53ooa8cmyf7",
+    "title": "Content-Type headers",
+    "qid": "9j18zzjp2fh9"
+  },
+  "content-type headers": {
+    "pgh": "r53ooa8cmyf7",
+    "title": "Content-Type headers",
+    "qid": "9j18zzjp2fh9"
+  },
+  "1zj8q08xo4en": {
+    "pgh": "5kaen4jt5nnn",
+    "title": "POST request",
+    "qid": "1zj8q08xo4en"
+  },
+  "post request": {
+    "pgh": "5kaen4jt5nnn",
+    "title": "POST request",
+    "qid": "1zj8q08xo4en"
+  },
+  "j56niibncey2": {
+    "pgh": "1812tdv1ay8s",
+    "title": "Http module",
+    "qid": "j56niibncey2"
+  },
+  "http module": {
+    "pgh": "1812tdv1ay8s",
+    "title": "Http module",
+    "qid": "j56niibncey2"
+  },
+  "6xyk4f5gfdeu": {
+    "pgh": "cyrsr531np2k",
+    "title": "Stateless protocol",
+    "qid": "6xyk4f5gfdeu"
+  },
+  "stateless protocol": {
+    "pgh": "cyrsr531np2k",
+    "title": "Stateless protocol",
+    "qid": "6xyk4f5gfdeu"
+  },
+  "jcljmo2wwb75": {
+    "pgh": "z6wsov2cx5rq",
+    "title": "POST/PUT request",
+    "qid": "jcljmo2wwb75"
+  },
+  "post/put request": {
+    "pgh": "z6wsov2cx5rq",
+    "title": "POST/PUT request",
+    "qid": "jcljmo2wwb75"
+  },
+  "hipne4j634fk": {
+    "pgh": "l1us3nae9okb",
+    "title": "Dynamic Item Details Route",
+    "qid": "hipne4j634fk"
+  },
+  "dynamic item details route": {
+    "pgh": "l1us3nae9okb",
+    "title": "Dynamic Item Details Route",
+    "qid": "hipne4j634fk"
+  },
+  "4gxewsdxzzzp": {
+    "pgh": "dlyan2ej5iu8",
+    "title": "The Smart Vending Machine",
+    "qid": "4gxewsdxzzzp"
+  },
+  "the smart vending machine": {
+    "pgh": "dlyan2ej5iu8",
+    "title": "The Smart Vending Machine",
+    "qid": "4gxewsdxzzzp"
+  },
+  "kv2p2i5yarj4": {
+    "pgh": "xueze3qoriyb",
+    "title": "Smart IoT Home Hub, Encapsulated Device State Management (MVC)",
+    "qid": "kv2p2i5yarj4"
+  },
+  "smart iot home hub, encapsulated device state management (mvc)": {
+    "pgh": "xueze3qoriyb",
+    "title": "Smart IoT Home Hub, Encapsulated Device State Management (MVC)",
+    "qid": "kv2p2i5yarj4"
+  },
+  "yhxptx6u8e2b": {
+    "pgh": "ga7aezb7zia8",
+    "title": "Ride-Share Surge Pricing Engine (MVC)",
+    "qid": "yhxptx6u8e2b"
+  },
+  "mvc refactor, ride-share surge pricing engine": {
+    "pgh": "p4puizb64v5t",
+    "title": "MVC Refactor, Ride-Share Surge Pricing Engine",
+    "qid": "yhxptx6u8e2b"
+  },
+  "the i/o callback challenge (nodejs event loop)": {
+    "pgh": "ns26vci8kucr",
+    "title": "The I/O Callback Challenge (NodeJS Event Loop)",
+    "qid": null
+  },
+  "sorting the async tasks (nodejs event loop)": {
+    "pgh": "zr7imld1606r",
+    "title": "Sorting the Async Tasks (NodeJS Event Loop)",
+    "qid": null
+  },
+  "fix the execution order (nodejs event loop)": {
+    "pgh": "57dvlbr7yd59",
+    "title": "Fix the Execution Order (NodeJS Event Loop)",
+    "qid": null
+  },
+  "the engine behind node.js (nodejs event loop)": {
+    "pgh": "tkws48xzk1fv",
+    "title": "The Engine Behind Node.js (NodeJS Event Loop)",
+    "qid": null
+  },
+  "the hidden workers of node.js (nodejs event loop)": {
+    "pgh": "54mdt8wo9q52",
+    "title": "The Hidden Workers of Node.js (NodeJS Event Loop)",
+    "qid": null
+  },
+  "the classic async order test (nodejs event loop)": {
+    "pgh": "ppurl4je4kvf",
+    "title": "The Classic Async Order Test (NodeJS Event Loop)",
+    "qid": null
+  },
+  "the event loop components (nodejs event loop)": {
+    "pgh": "gub18yggw82f",
+    "title": "The Event Loop Components (NodeJS Event Loop)",
+    "qid": null
+  },
+  "the single-threaded paradox (nodejs event loop)": {
+    "pgh": "drb8bri5b8rj",
+    "title": "The Single-Threaded Paradox (NodeJS Event Loop)",
+    "qid": null
+  },
+  "ride-share surge pricing engine (mvc)": {
+    "pgh": "ga7aezb7zia8",
+    "title": "Ride-Share Surge Pricing Engine (MVC)",
+    "qid": "yhxptx6u8e2b"
+  },
+  "x66j28swr6xv": {
+    "pgh": "vr883rt3e324",
+    "title": "Seed a Task",
+    "qid": "x66j28swr6xv"
+  },
+  "seed a task": {
+    "pgh": "vr883rt3e324",
+    "title": "Seed a Task",
+    "qid": "x66j28swr6xv"
+  },
+  "x8iam7yvdd08": {
+    "pgh": "vua6w5clvtw8",
+    "title": "Fix a Broken HTTP Server",
+    "qid": "x8iam7yvdd08"
+  },
+  "fix a broken http server": {
+    "pgh": "vua6w5clvtw8",
+    "title": "Fix a Broken HTTP Server",
+    "qid": "x8iam7yvdd08"
+  },
+  "sl361l553o97": {
+    "pgh": "kuqnv6yx9sel",
+    "title": "Build a Basic HTTP Router",
+    "qid": "sl361l553o97"
+  },
+  "build a basic http router": {
+    "pgh": "kuqnv6yx9sel",
+    "title": "Build a Basic HTTP Router",
+    "qid": "sl361l553o97"
+  },
+  "jnp3agacipi5": {
+    "pgh": "lq77ispsoe8v",
+    "title": "Application Log Manager",
+    "qid": "jnp3agacipi5"
+  },
+  "application log manager": {
+    "pgh": "lq77ispsoe8v",
+    "title": "Application Log Manager",
+    "qid": "jnp3agacipi5"
+  },
+  "bk00zvaeoxfe": {
+    "pgh": "k3740zofpfu1",
+    "title": "Student Course Registration System",
+    "qid": "bk00zvaeoxfe"
+  },
+  "student course registration system": {
+    "pgh": "k3740zofpfu1",
+    "title": "Student Course Registration System",
+    "qid": "bk00zvaeoxfe"
+  },
+  "yawgcrrbai8a": {
+    "pgh": "j57po7ch60v1",
+    "title": "Student Activity Tracker",
+    "qid": "yawgcrrbai8a"
+  },
+  "student activity tracker": {
+    "pgh": "j57po7ch60v1",
+    "title": "Student Activity Tracker",
+    "qid": "yawgcrrbai8a"
+  },
+  "zofmg1q1u9qm": {
+    "pgh": "6s5jm4n1w18h",
+    "title": "Order Processing System with Modules, Events and Streams",
+    "qid": "zofmg1q1u9qm"
+  },
+  "order processing system with modules, events and streams": {
+    "pgh": "6s5jm4n1w18h",
+    "title": "Order Processing System with Modules, Events and Streams",
+    "qid": "zofmg1q1u9qm"
+  },
+  "794l71zec3im": {
+    "pgh": "x77xnezliv6t",
+    "title": "Implement Role-Based Access Control",
+    "qid": "794l71zec3im"
+  },
+  "implement role-based access control": {
+    "pgh": "x77xnezliv6t",
+    "title": "Implement Role-Based Access Control",
+    "qid": "794l71zec3im"
+  },
+  "uwe4n3tyr52h": {
+    "pgh": "mdjhfzwmd4vb",
+    "title": "User API Routing Challenge",
+    "qid": "uwe4n3tyr52h"
+  },
+  "user api routing challenge": {
+    "pgh": "mdjhfzwmd4vb",
+    "title": "User API Routing Challenge",
+    "qid": "uwe4n3tyr52h"
+  },
+  "62bppdqjqo4d": {
+    "pgh": "d4ztow95bmxy",
+    "title": "Basic Web Application Routing",
+    "qid": "62bppdqjqo4d"
+  },
+  "basic web application routing": {
+    "pgh": "d4ztow95bmxy",
+    "title": "Basic Web Application Routing",
+    "qid": "62bppdqjqo4d"
+  },
+  "7erclpsmo15z": {
+    "pgh": "p34qzb0l1isk",
+    "title": "Create a Server that Serves a File using fs and http",
+    "qid": "7erclpsmo15z"
+  },
+  "create a server that serves a file using fs and http": {
+    "pgh": "p34qzb0l1isk",
+    "title": "Create a Server that Serves a File using fs and http",
+    "qid": "7erclpsmo15z"
+  },
+  "4lyq4hdxmhxc": {
+    "pgh": "rfxr9gyzttoe",
+    "title": "Fetching item with id",
+    "qid": "4lyq4hdxmhxc"
+  },
+  "fetching item with id": {
+    "pgh": "rfxr9gyzttoe",
+    "title": "Fetching item with id",
+    "qid": "4lyq4hdxmhxc"
+  },
+  "k249clp8uplk": {
+    "pgh": "8r2k90cg5l2q",
+    "title": "The Invisible Heading",
+    "qid": "k249clp8uplk"
+  },
+  "the invisible heading": {
+    "pgh": "8r2k90cg5l2q",
+    "title": "The Invisible Heading",
+    "qid": "k249clp8uplk"
+  },
+  "cvvv1rpcnpzq": {
+    "pgh": "56c659uqbsd6",
+    "title": "Serve What You Read",
+    "qid": "cvvv1rpcnpzq"
+  },
+  "serve what you read": {
+    "pgh": "56c659uqbsd6",
+    "title": "Serve What You Read",
+    "qid": "cvvv1rpcnpzq"
+  },
+  "85zh8khle6pm": {
+    "pgh": "imnl9n4kc8pi",
+    "title": "The Unserializable User",
+    "qid": "85zh8khle6pm"
+  },
+  "the unserializable user": {
+    "pgh": "imnl9n4kc8pi",
+    "title": "The Unserializable User",
+    "qid": "85zh8khle6pm"
+  },
+  "aptoszdhbok7": {
+    "pgh": "z79cyllspjyx",
+    "title": "The Canteen Item-Wise Analytics API",
+    "qid": "aptoszdhbok7"
+  },
+  "the canteen item-wise analytics api": {
+    "pgh": "z79cyllspjyx",
+    "title": "The Canteen Item-Wise Analytics API",
+    "qid": "aptoszdhbok7"
+  },
+  "0mqw5b9fllr0": {
+    "pgh": "4bqqejquwaej",
+    "title": "The Global JSON Switch",
+    "qid": "0mqw5b9fllr0"
+  },
+  "the global json switch": {
+    "pgh": "4bqqejquwaej",
+    "title": "The Global JSON Switch",
+    "qid": "0mqw5b9fllr0"
+  },
+  "k82vidn2fx2y": {
+    "pgh": "4byvgx6xizxe",
+    "title": "Validation Middleware \u2014 Medium Level",
+    "qid": "k82vidn2fx2y"
+  },
+  "validation middleware \u2014 medium level": {
+    "pgh": "4byvgx6xizxe",
+    "title": "Validation Middleware \u2014 Medium Level",
+    "qid": "k82vidn2fx2y"
+  },
+  "b7qy939uvodz": {
+    "pgh": "o6sgmifohtt9",
+    "title": "Validate a POST /users route with descriptive error responses",
+    "qid": "b7qy939uvodz"
+  },
+  "validate a post /users route with descriptive error responses": {
+    "pgh": "o6sgmifohtt9",
+    "title": "Validate a POST /users route with descriptive error responses",
+    "qid": "b7qy939uvodz"
+  },
+  "wpw8m211umxl": {
+    "pgh": "bz63loz26t3x",
+    "title": "Express.js Custom Middleware for Automatic Order Total Calculation",
+    "qid": "wpw8m211umxl"
+  },
+  "express.js custom middleware for automatic order total calculation": {
+    "pgh": "bz63loz26t3x",
+    "title": "Express.js Custom Middleware for Automatic Order Total Calculation",
+    "qid": "wpw8m211umxl"
+  },
+  "pkup0sjbh9a7": {
+    "pgh": "pkup0sjbh9a7",
+    "title": "Attaching a Custom Property to the Request Object via Express Middleware",
+    "qid": "pkup0sjbh9a7"
+  },
+  "attaching a custom property to the request object via express middleware": {
+    "pgh": "pkup0sjbh9a7",
+    "title": "Attaching a Custom Property to the Request Object via Express Middleware",
+    "qid": "pkup0sjbh9a7"
+  },
+  "2v73hxb6bd7x": {
+    "pgh": "hj0lc9wnhbm4",
+    "title": "Create a HTTP route /about",
+    "qid": "2v73hxb6bd7x"
+  },
+  "create a http route /about": {
+    "pgh": "hj0lc9wnhbm4",
+    "title": "Create a HTTP route /about",
+    "qid": "2v73hxb6bd7x"
+  },
+  "c9b4g66gzk2z": {
+    "pgh": "2yf4t5mlj1wo",
+    "title": "Express Route (dynamic friends)",
+    "qid": "c9b4g66gzk2z"
+  },
+  "express route (dynamic friends)": {
+    "pgh": "2yf4t5mlj1wo",
+    "title": "Express Route (dynamic friends)",
+    "qid": "c9b4g66gzk2z"
+  },
+  "89wjy152hsw0": {
+    "pgh": "hj17pu5cevjp",
+    "title": "FIX The Route (route ordering)",
+    "qid": "89wjy152hsw0"
+  },
+  "fix the route (route ordering)": {
+    "pgh": "hj17pu5cevjp",
+    "title": "FIX The Route (route ordering)",
+    "qid": "89wjy152hsw0"
+  },
+  "xg4t19f7riig": {
+    "pgh": "9a4lpocj2om7",
+    "title": "Processing User Feedback (stream)",
+    "qid": "xg4t19f7riig"
+  },
+  "processing user feedback (stream)": {
+    "pgh": "9a4lpocj2om7",
+    "title": "Processing User Feedback (stream)",
+    "qid": "xg4t19f7riig"
+  },
+  "qtl61an80z68": {
+    "pgh": "sy526qlxp951",
+    "title": "Building a Chat Room Alert System",
+    "qid": "qtl61an80z68"
+  },
+  "building a chat room alert system": {
+    "pgh": "sy526qlxp951",
+    "title": "Building a Chat Room Alert System",
+    "qid": "qtl61an80z68"
+  },
+  "ttraqimusi55": {
+    "pgh": "b14zqcpt68pl",
+    "title": "The Simple Ticket System",
+    "qid": "ttraqimusi55"
+  },
+  "the simple ticket system": {
+    "pgh": "b14zqcpt68pl",
+    "title": "The Simple Ticket System",
+    "qid": "ttraqimusi55"
+  },
+  "daaendzmp6sj": {
+    "pgh": "tsvt8suwq8ph",
+    "title": "Order Processing with Data Payloads",
+    "qid": "daaendzmp6sj"
+  },
+  "order processing with data payloads": {
+    "pgh": "tsvt8suwq8ph",
+    "title": "Order Processing with Data Payloads",
+    "qid": "daaendzmp6sj"
+  },
+  "ou0ytbjnxvfh": {
+    "pgh": "ts7wfe5pl7dr",
+    "title": "The Food Delivery App",
+    "qid": "ou0ytbjnxvfh"
+  },
+  "the food delivery app": {
+    "pgh": "ts7wfe5pl7dr",
+    "title": "The Food Delivery App",
+    "qid": "ou0ytbjnxvfh"
+  },
+  "2xzs9844fvj5": {
+    "pgh": "kp9flh8rulat",
+    "title": "The Missing Listener",
+    "qid": "2xzs9844fvj5"
+  },
+  "the missing listener": {
+    "pgh": "kp9flh8rulat",
+    "title": "The Missing Listener",
+    "qid": "2xzs9844fvj5"
+  },
+  "0dvk1nqdiqjg": {
+    "pgh": "f98cwkv0ql48",
+    "title": "Node.js module encapsulation",
+    "qid": "0dvk1nqdiqjg"
+  },
+  "node.js module encapsulation": {
+    "pgh": "f98cwkv0ql48",
+    "title": "Node.js module encapsulation",
+    "qid": "0dvk1nqdiqjg"
+  },
+  "0tkqux9wbh8w": {
+    "pgh": "2bxz3riweecs",
+    "title": "Build a Greeting Module",
+    "qid": "0tkqux9wbh8w"
+  },
+  "build a greeting module": {
+    "pgh": "2bxz3riweecs",
+    "title": "Build a Greeting Module",
+    "qid": "0tkqux9wbh8w"
+  },
+  "lpgdvtt9mqiq": {
+    "pgh": "hwcs6gsn7792",
+    "title": "Node.js HTTP server",
+    "qid": "lpgdvtt9mqiq"
+  },
+  "node.js http server": {
+    "pgh": "hwcs6gsn7792",
+    "title": "Node.js HTTP server",
+    "qid": "lpgdvtt9mqiq"
+  },
+  "2asrefehzvfd": {
+    "pgh": "55pgm3nr328d",
+    "title": "Create Your First Router File",
+    "qid": "2asrefehzvfd"
+  },
+  "create your first router file": {
+    "pgh": "55pgm3nr328d",
+    "title": "Create Your First Router File",
+    "qid": "2asrefehzvfd"
+  },
+  "2c7wam5iz76g": {
+    "pgh": "vu29hpylgd02",
+    "title": "Validation Middleware (In Class)",
+    "qid": "2c7wam5iz76g"
+  },
+  "validation middleware (in class)": {
+    "pgh": "vu29hpylgd02",
+    "title": "Validation Middleware (In Class)",
+    "qid": "2c7wam5iz76g"
+  },
+  "re1q72lsgdhd": {
+    "pgh": "jjv0qmuelfrp",
+    "title": "Refactor to Service Pattern",
+    "qid": "re1q72lsgdhd"
+  },
+  "refactor to service pattern": {
+    "pgh": "jjv0qmuelfrp",
+    "title": "Refactor to Service Pattern",
+    "qid": "re1q72lsgdhd"
+  },
+  "r0faqtorle1x": {
+    "pgh": "u4qsqczaad8s",
+    "title": "Part 2: Attendance Logger using File System",
+    "qid": "r0faqtorle1x"
+  },
+  "part 2: attendance logger using file system": {
+    "pgh": "u4qsqczaad8s",
+    "title": "Part 2: Attendance Logger using File System",
+    "qid": "r0faqtorle1x"
+  },
+  "qbwht3pomyla": {
+    "pgh": "ywmri686xuz2",
+    "title": "Delete Product",
+    "qid": "qbwht3pomyla"
+  },
+  "delete product": {
+    "pgh": "ywmri686xuz2",
+    "title": "Delete Product",
+    "qid": "qbwht3pomyla"
+  },
+  "grzun114c5v1": {
+    "pgh": "7hueoaeg3ybp",
+    "title": "Multi-Page Website Routing with Node.js",
+    "qid": "grzun114c5v1"
+  },
+  "multi-page website routing with node.js": {
+    "pgh": "7hueoaeg3ybp",
+    "title": "Multi-Page Website Routing with Node.js",
+    "qid": "grzun114c5v1"
+  }
+}

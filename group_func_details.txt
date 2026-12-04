@@ -1,0 +1,659 @@
+################### PGH: fui51ecgb9p4 ###################
+=== Region Activity Breakdown (PGH: fui51ecgb9p4) ===
+Question Text:
+ <p data-end="165" data-start="69">The GridStrike operations team wants to understand player distribution across different regions.</p>
+
+<h3 data-end="176" data-section-id="79qixk" data-start="167">Tasks</h3>
+
+<ol data-end="455" data-start="178">
+	<li data-end="230" data-section-id="dkdz2u" data-start="178">Count the total number of players in each region.</li>
+	<li data-end="288" data-section-id="1adqx5" data-start="231">Display only regions that have at least <strong data-end="287" data-start="274">2 players</strong>.</li>
+	<li data-end="360" data-section-id="1loktny" data-start="289">Write a second query that counts only <strong data-end="340" data-start="330">Active</strong> players per region.</li>
+</ol>
+
+<pre>
+<code class="language-sql">-- Table schema
+
+CREATE TABLE players (
+    player_id INT PRIMARY KEY,
+    player_name VARCHAR(50),
+    region VARCHAR(30),
+    account_tier VARCHAR(20),
+    player_status VARCHAR(20),
+    wallet_balance DECIMAL(10,2)
+);</code></pre>
+<br />
+Current table:<br />
+<style type="text/css"><!--td {border: 1px solid #cccccc;}br {mso-data-placement:same-cell;}-->
+</style>
+<table border="1" cellpadding="0" cellspacing="0" data-sheets-baot="1" data-sheets-root="1" dir="ltr" xmlns="http://www.w3.org/1999/xhtml">
+	<colgroup>
+		<col width="100" />
+		<col width="100" />
+		<col width="100" />
+		<col width="100" />
+		<col width="100" />
+		<col width="100" />
+	</colgroup>
+	<tbody>
+		<tr>
+			<td><strong>player_id</strong></td>
+			<td><strong>player_name</strong></td>
+			<td><strong>region</strong></td>
+			<td><strong>account_tier</strong></td>
+			<td><strong>player_status</strong></td>
+			<td><strong>wallet_balance</strong></td>
+		</tr>
+		<tr>
+			<td>1</td>
+			<td>Arjun</td>
+			<td>North</td>
+			<td>Gold</td>
+			<td>Active</td>
+			<td>45000</td>
+		</tr>
+		<tr>
+			<td>2</td>
+			<td>Neha</td>
+			<td>North</td>
+			<td>Silver</td>
+			<td>Active</td>
+			<td>25000</td>
+		</tr>
+		<tr>
+			<td>3</td>
+			<td>Vikram</td>
+			<td>South</td>
+			<td>Gold</td>
+			<td>Inactive</td>
+			<td>50000</td>
+		</tr>
+		<tr>
+			<td>4</td>
+			<td>Priya</td>
+			<td>South</td>
+			<td>Gold</td>
+			<td>Active</td>
+			<td>30000</td>
+		</tr>
+		<tr>
+			<td>5</td>
+			<td>Rahul</td>
+			<td>West</td>
+			<td>Free</td>
+			<td>Active</td>
+			<td>12000</td>
+		</tr>
+		<tr>
+			<td>6</td>
+			<td>Karan</td>
+			<td>West</td>
+			<td>Silver</td>
+			<td>Inactive</td>
+			<td>15000</td>
+		</tr>
+		<tr>
+			<td>7</td>
+			<td>Meera</td>
+			<td>North</td>
+			<td>Gold</td>
+			<td>Active</td>
+			<td>55000</td>
+		</tr>
+		<tr>
+			<td>8</td>
+			<td>Ananya</td>
+			<td>East</td>
+			<td>Silver</td>
+			<td>Active</td>
+			<td>22000</td>
+		</tr>
+	</tbody>
+</table>
+Expected Output:
+  region | player_count 
+--------+--------------
+ South  |            2
+ West   |            2
+ North  |            3
+(3 rows)
+
+ region | active_player_count 
+--------+---------------------
+ East   |                   1
+ North  |                   3
+ South  |                   1
+ West   |                   1
+(4 rows)
+
+
+
+################### PGH: rtmnh2ybepgu ###################
+=== Account Tier Revenue Analysis (PGH: rtmnh2ybepgu) ===
+Question Text:
+ PixelForge Studios wants to analyze wallet balances across account tiers to identify high-value player segments.<br />
+<br />
+Table schema:
+<pre>
+CREATE TABLE players (
+    player_id      INT PRIMARY KEY,
+    player_name    VARCHAR(50),
+    region         VARCHAR(30),
+    account_tier   VARCHAR(20),
+    player_status  VARCHAR(20),
+    wallet_balance DECIMAL(10,2)
+);
+</pre>
+Current players table:
+
+<pre>
++-----------+-------------+--------+--------------+---------------+----------------+
+| player_id | player_name | region | account_tier | player_status | wallet_balance |
++-----------+-------------+--------+--------------+---------------+----------------+
+| 1         | Arjun       | North  | Gold         | Active        | 45000          |
+| 2         | Neha        | North  | Silver       | Active        | 25000          |
+| 3         | Vikram      | South  | Gold         | Inactive      | 50000          |
+| 4         | Priya       | South  | Gold         | Active        | 30000          |
+| 5         | Rahul       | West   | Free         | Active        | 12000          |
+| 6         | Karan       | West   | Silver       | Inactive      | 15000          |
+| 7         | Meera       | North  | Gold         | Active        | 55000          |
+| 8         | Ananya      | East   | Silver       | Active        | 22000          |
++-----------+-------------+--------+--------------+---------------+----------------+
+</pre>
+Tasks:<br />
+1. Calculate the total wallet balance per account tier.<br />
+2. Calculate the average wallet balance per account tier.<br />
+3. Show only account tiers whose total wallet balance exceeds ₹150,000.<br />
+4. Sort the result by total balance in descending order.
+Expected Output:
+  account_tier | total_wallet_balance | avg_wallet_balance 
+--------------+----------------------+--------------------
+ Gold         |            180000.00 | 45000.000000000000
+(1 row)
+
+
+
+################### PGH: 2qcskyvf6wms ###################
+=== Multi-Dimension Player Grid (PGH: 2qcskyvf6wms) ===
+Question Text:
+ The GridStrike Operations Dashboard uses a player segmentation grid to monitor player populations across regions and account tiers.<br />
+<br />
+Table schema:
+<pre>
+CREATE TABLE players (
+    player_id      INT PRIMARY KEY,
+    player_name    VARCHAR(50),
+    region         VARCHAR(30),
+    account_tier   VARCHAR(20),
+    player_status  VARCHAR(20),
+    wallet_balance DECIMAL(10,2)
+);
+</pre>
+Current players table:
+
+<pre>
++-----------+-------------+--------+--------------+---------------+----------------+
+| player_id | player_name | region | account_tier | player_status | wallet_balance |
++-----------+-------------+--------+--------------+---------------+----------------+
+| 1         | Arjun       | North  | Gold         | Active        | 45000          |
+| 2         | Neha        | North  | Silver       | Active        | 25000          |
+| 3         | Vikram      | South  | Gold         | Inactive      | 50000          |
+| 4         | Priya       | South  | Gold         | Active        | 30000          |
+| 5         | Rahul       | West   | Free         | Active        | 12000          |
+| 6         | Karan       | West   | Silver       | Inactive      | 15000          |
+| 7         | Meera       | North  | Gold         | Active        | 55000          |
+| 8         | Ananya      | East   | Silver       | Active        | 22000          |
++-----------+-------------+--------+--------------+---------------+----------------+
+</pre>
+Tasks:<br />
+1. Display region and account tier combinations.<br />
+2. Show the number of Active players in each combination.<br />
+3. Apply a HAVING filter to display only combinations containing more than 1 Active player.
+Expected Output:
+  region | account_tier | player_count 
+--------+--------------+--------------
+ North  | Gold         |            2
+(1 row)
+
+
+
+################### PGH: ord01ap0yo7b ###################
+=== GridStrike Cashback Eligibility Engine (PGH: ord01ap0yo7b) ===
+Question Text:
+ <p data-end="501" data-start="423">PixelForge wants to identify regions eligible for a special cashback campaign.</p>
+
+<p data-end="616" data-start="503">Any region whose <strong data-end="575" data-start="520">total Active-player wallet balance exceeds ₹100,000</strong> qualifies for a ₹500 cashback promotion.</p>
+
+<p data-end="692" data-start="618">Build a report that helps the operations team identify qualifying regions.</p>
+
+<h3 data-end="703" data-section-id="79qixk" data-start="694">Tasks</h3>
+
+<ol data-end="1184" data-start="705">
+	<li data-end="737" data-section-id="b1i3if" data-start="705">Consider only Active players.</li>
+	<li data-end="792" data-section-id="1p2in51" data-start="738">Calculate the total wallet balance for each region.</li>
+	<li data-end="960" data-section-id="1bfipt3" data-start="793">Create an <code data-end="826" data-start="806">eligibility_status</code> column using a CASE expression:
+	<ul data-end="960" data-start="862">
+		<li data-end="927" data-section-id="13tcrol" data-start="862"><code data-end="876" data-start="864">&#39;Eligible&#39;</code> when total Active wallet balance exceeds ₹100,000.</li>
+		<li data-end="960" data-section-id="e37pyy" data-start="931"><code data-end="949" data-start="933">&#39;Not Eligible&#39;</code> otherwise.</li>
+	</ul>
+	</li>
+	<li data-end="1014" data-section-id="1kk2yd4" data-start="961">Display all regions with their eligibility status.</li>
+	<li data-end="1075" data-section-id="1gapwmk" data-start="1015">Write a second query that displays only eligible regions.</li>
+</ol>
+&nbsp;&nbsp;
+
+<ol data-end="2682" data-start="2392">
+</ol>
+
+<pre>
+<code class="language-sql">-- Table schema
+
+CREATE TABLE players (
+    player_id INT PRIMARY KEY,
+    player_name VARCHAR(50),
+    region VARCHAR(30),
+    account_tier VARCHAR(20),
+    player_status VARCHAR(20),
+    wallet_balance DECIMAL(10,2)
+);</code></pre>
+<br />
+Current players table:<br />
+<style type="text/css"><!--td {border: 1px solid #cccccc;}br {mso-data-placement:same-cell;}-->
+</style>
+<table border="1" cellpadding="0" cellspacing="0" data-sheets-baot="1" data-sheets-root="1" dir="ltr" xmlns="http://www.w3.org/1999/xhtml">
+	<colgroup>
+		<col width="100" />
+		<col width="100" />
+		<col width="100" />
+		<col width="100" />
+		<col width="100" />
+		<col width="100" />
+	</colgroup>
+	<tbody>
+		<tr>
+			<td><strong>player_id</strong></td>
+			<td><strong>player_name</strong></td>
+			<td><strong>region</strong></td>
+			<td><strong>account_tier</strong></td>
+			<td><strong>player_status</strong></td>
+			<td><strong>wallet_balance</strong></td>
+		</tr>
+		<tr>
+			<td>1</td>
+			<td>Arjun</td>
+			<td>North</td>
+			<td>Gold</td>
+			<td>Active</td>
+			<td>45000</td>
+		</tr>
+		<tr>
+			<td>2</td>
+			<td>Neha</td>
+			<td>North</td>
+			<td>Silver</td>
+			<td>Active</td>
+			<td>25000</td>
+		</tr>
+		<tr>
+			<td>3</td>
+			<td>Vikram</td>
+			<td>South</td>
+			<td>Gold</td>
+			<td>Inactive</td>
+			<td>50000</td>
+		</tr>
+		<tr>
+			<td>4</td>
+			<td>Priya</td>
+			<td>South</td>
+			<td>Gold</td>
+			<td>Active</td>
+			<td>30000</td>
+		</tr>
+		<tr>
+			<td>5</td>
+			<td>Rahul</td>
+			<td>West</td>
+			<td>Free</td>
+			<td>Active</td>
+			<td>12000</td>
+		</tr>
+		<tr>
+			<td>6</td>
+			<td>Karan</td>
+			<td>West</td>
+			<td>Silver</td>
+			<td>Inactive</td>
+			<td>15000</td>
+		</tr>
+		<tr>
+			<td>7</td>
+			<td>Meera</td>
+			<td>North</td>
+			<td>Gold</td>
+			<td>Active</td>
+			<td>55000</td>
+		</tr>
+		<tr>
+			<td>8</td>
+			<td>Ananya</td>
+			<td>East</td>
+			<td>Silver</td>
+			<td>Active</td>
+			<td>22000</td>
+		</tr>
+	</tbody>
+</table>
+Expected Output:
+  region | total_active_balance | eligibility_status 
+--------+----------------------+--------------------
+ East   |             22000.00 | Not Eligible
+ North  |            125000.00 | Eligible
+ South  |             30000.00 | Not Eligible
+ West   |             12000.00 | Not Eligible
+(4 rows)
+
+ region | total_active_balance | eligibility_status 
+--------+----------------------+--------------------
+ North  |            125000.00 | Eligible
+(1 row)
+
+
+
+################### PGH: 0g1annys6490 ###################
+=== Loyalty Points Growth Calculator (PGH: 0g1annys6490) ===
+Question Text:
+ A retail chain awards loyalty points that grow at a compounded rate. The members table stores each customer&#39;s base points and their annual growth rate. You must calculate projected point balances and identify discrepancies.
+<pre>
+<code class="language-sql">-- Table schema
+
+CREATE TABLE members (
+  member_id    INT,
+  member_name  VARCHAR(100),
+  base_points  NUMERIC,
+  growth_rate  NUMERIC,   -- e.g. 0.08 for 8%
+  target_pts   NUMERIC    -- management's target estimate
+);</code></pre>
+<br />
+Members table:<br />
+<style type="text/css"><!--td {border: 1px solid #cccccc;}br {mso-data-placement:same-cell;}-->
+</style>
+<table border="1" cellpadding="0" cellspacing="0" data-sheets-baot="1" data-sheets-root="1" dir="ltr" xmlns="http://www.w3.org/1999/xhtml">
+	<colgroup>
+		<col width="100" />
+		<col width="100" />
+		<col width="100" />
+		<col width="100" />
+		<col width="100" />
+	</colgroup>
+	<tbody>
+		<tr>
+			<td><strong>member_id</strong></td>
+			<td><strong>member_name</strong></td>
+			<td><strong>base_points</strong></td>
+			<td><strong>growth_rate</strong></td>
+			<td><strong>target_pts</strong></td>
+		</tr>
+		<tr>
+			<td>101</td>
+			<td>Aarav Sharma</td>
+			<td>1000</td>
+			<td>0.08</td>
+			<td>1300</td>
+		</tr>
+		<tr>
+			<td>102</td>
+			<td>Priya Verma</td>
+			<td>1500</td>
+			<td>0.05</td>
+			<td>1750</td>
+		</tr>
+		<tr>
+			<td>103</td>
+			<td>Rahul Mehta</td>
+			<td>2000</td>
+			<td>0.12</td>
+			<td>2600</td>
+		</tr>
+		<tr>
+			<td>104</td>
+			<td>Sneha Gupta</td>
+			<td>1200</td>
+			<td>0.03</td>
+			<td>1300</td>
+		</tr>
+		<tr>
+			<td>105</td>
+			<td>Vikram Singh</td>
+			<td>1800</td>
+			<td>0.1</td>
+			<td>2200</td>
+		</tr>
+		<tr>
+			<td>106</td>
+			<td>Neha Kapoor</td>
+			<td>2500</td>
+			<td>0.07</td>
+			<td>3000</td>
+		</tr>
+	</tbody>
+</table>
+<br />
+Tasks:
+<ol>
+	<li>Write a query that shows each member&#39;s name and their projected points after 3 years of compounded growth using the formula:&nbsp;<code>base_points &times; (1 + growth_rate)^3</code>. Round the result to the nearest whole number. Label this column&nbsp;<code>projected_points</code>.</li>
+	<li>Extend the query to also show the absolute difference between the&nbsp;<code>projected_points</code>&nbsp;and&nbsp;<code>target_pts</code>. Use&nbsp;<code>ABS()</code>&nbsp;and label this column&nbsp;<code>variance</code>. Order results by&nbsp;<code>variance</code>&nbsp;descending so the biggest discrepancies appear first.</li>
+</ol>
+Expected Output:
+  member_name  | projected_points 
+--------------+------------------
+ Aarav Sharma |             1260
+ Priya Verma  |             1736
+ Rahul Mehta  |             2810
+ Sneha Gupta  |             1311
+ Vikram Singh |             2396
+ Neha Kapoor  |             3063
+(6 rows)
+
+ member_name  | projected_points | variance 
+--------------+------------------+----------
+ Rahul Mehta  |             2810 |      210
+ Vikram Singh |             2396 |      196
+ Neha Kapoor  |             3063 |       63
+ Aarav Sharma |             1260 |       40
+ Priya Verma  |             1736 |       14
+ Sneha Gupta  |             1311 |       11
+(6 rows)
+
+
+
+################### PGH: 2s5ks82lozku ###################
+=== Employee Directory Generator (PGH: 2s5ks82lozku) ===
+Question Text:
+ HR wants to generate a clean employee directory. Names may have inconsistent formatting and need standardised display names and short-form employee codes built from their data.<br />
+<br />
+Table schema:
+<pre>
+CREATE TABLE employees (
+    emp_id INT,
+    first_name VARCHAR(50),
+    last_name VARCHAR(50),
+    department VARCHAR(50)
+);
+</pre>
+Employees table:
+
+<pre>
++--------+------------+-----------+------------+
+| emp_id | first_name | last_name | department |
++--------+------------+-----------+------------+
+| 101    | John       | Smith     | Sales      |
+| 102    | Emma       | Johnson   | Marketing  |
+| 103    | Liam       | Williams  | IT         |
+| 104    | Olivia     | Brown     | Finance    |
+| 105    | Noah       | Davis     | HR         |
+| 106    | Sophia     | Miller    | Operations |
++--------+------------+-----------+------------+
+</pre>
+Tasks:<br />
+1. Build a display_name column that formats names as &quot;Lastname, Firstname&quot; (e.g., &#39;Sharma, Rohit&#39;). Use CONCAT().<br />
+2. Show an emp_code column by combining the first 3 characters of the last name (uppercase) with the emp_id. Example: &#39;SHA101&#39;. Use SUBSTRING() and CONCAT().<br />
+3. Order by last name and display the corresponding department name.
+Expected Output:
+   display_name  | emp_code | department 
+----------------+----------+------------
+ Brown, Olivia  | BRO104   | Finance
+ Davis, Noah    | DAV105   | HR
+ Johnson, Emma  | JOH102   | Marketing
+ Miller, Sophia | MIL106   | Operations
+ Smith, John    | SMI101   | Sales
+ Williams, Liam | WIL103   | IT
+(6 rows)
+
+
+
+################### PGH: wc5gi9opzglf ###################
+=== Subscription Expiry Management (PGH: wc5gi9opzglf) ===
+Question Text:
+ A SaaS company needs to identify subscriptions expiring this month and generate renewal reminder labels formatted for their notification system.<br />
+&nbsp;
+<pre>
+<code class="language-sql">-- Table schema
+
+CREATE TABLE subscriptions (
+  sub_id       INT,
+  customer_id  INT,
+  plan_name    VARCHAR(50),
+  start_date   DATE,
+  end_date     DATE
+);</code></pre>
+<br />
+Subscriptions table:<br />
+<style type="text/css"><!--td {border: 1px solid #cccccc;}br {mso-data-placement:same-cell;}-->
+</style>
+<table border="1" cellpadding="0" cellspacing="0" data-sheets-baot="1" data-sheets-root="1" dir="ltr" xmlns="http://www.w3.org/1999/xhtml">
+	<colgroup>
+		<col width="100" />
+		<col width="100" />
+		<col width="100" />
+		<col width="100" />
+		<col width="100" />
+	</colgroup>
+	<tbody>
+		<tr>
+			<td><strong>sub_id</strong></td>
+			<td><strong>customer_id</strong></td>
+			<td><strong>plan_name</strong></td>
+			<td><strong>start_date</strong></td>
+			<td><strong>end_date</strong></td>
+		</tr>
+		<tr>
+			<td>101</td>
+			<td>1001</td>
+			<td>Basic</td>
+			<td>2026-01-15</td>
+			<td>2026-06-05</td>
+		</tr>
+		<tr>
+			<td>102</td>
+			<td>1002</td>
+			<td>Premium</td>
+			<td>2026-02-10</td>
+			<td>2026-06-12</td>
+		</tr>
+		<tr>
+			<td>103</td>
+			<td>1003</td>
+			<td>Enterprise</td>
+			<td>2026-03-01</td>
+			<td>2026-06-28</td>
+		</tr>
+		<tr>
+			<td>104</td>
+			<td>1004</td>
+			<td>Basic</td>
+			<td>2026-04-15</td>
+			<td>2026-05-30</td>
+		</tr>
+		<tr>
+			<td>105</td>
+			<td>1005</td>
+			<td>Premium</td>
+			<td>2026-05-01</td>
+			<td>2026-07-10</td>
+		</tr>
+		<tr>
+			<td>106</td>
+			<td>1006</td>
+			<td>Basic</td>
+			<td>2026-05-20</td>
+			<td>2026-06-30</td>
+		</tr>
+	</tbody>
+</table>
+<br />
+Tasks:
+<ol>
+	<li>Write a query that retrieves all subscriptions expiring within the calendar month containing DATE &#39;2026-06-15&#39;. Use DATE_TRUNC() to define the month boundary.</li>
+	<li>For each such subscription, display a renewal_label column formatted as: &#39;Renew by 31 Dec 2024&#39; using TO_CHAR().<br />
+	&nbsp;</li>
+</ol>
+Expected Output:
+  sub_id | plan_name  |  end_date  |    renewal_label     
+--------+------------+------------+----------------------
+    101 | Basic      | 2026-06-05 | Renew by 05 Jun 2026
+    102 | Premium    | 2026-06-12 | Renew by 12 Jun 2026
+    103 | Enterprise | 2026-06-28 | Renew by 28 Jun 2026
+    106 | Basic      | 2026-06-30 | Renew by 30 Jun 2026
+(4 rows)
+
+
+
+################### PGH: 2rruz4gc8ne6 ###################
+=== Employee Data Analysis Q (PGH: 2rruz4gc8ne6) ===
+Question Text:
+ An HR department maintains employee records including their joining dates. The management wants to analyze:<br />
+&nbsp; &nbsp;1. current system date and time<br />
+&nbsp; &nbsp;2. month-wise and year-wise joining patterns
+<h2 data-end="458" data-section-id="1qvjme1" data-start="441"><sub>EMPLOYEE TABLE -&nbsp;</sub></h2>
+
+<pre>
+<code>+-------------+--------------+---------------------+
+| employee_id | employee_name| joining_date       |
++-------------+--------------+---------------------+
+| 1           | Aarav        | 2023-01-15 10:30:00 |
+| 2           | Diya         | 2022-06-20 09:15:00 |
+| 3           | Vivaan       | 2024-03-10 14:45:00 |
+| 4           | Ananya       | 2023-11-05 08:20:00 |
+| 5           | Ishaan       | 2021-07-25 12:00:00 |
++-------------+--------------+---------------------+</code></pre>
+
+<h2 data-end="980" data-section-id="xl9q1n" data-start="972">Tasks</h2>
+
+<p data-end="1003" data-start="982">Write SQL queries to:</p>
+
+<ol data-end="1440" data-start="1005">
+	<li data-end="1293" data-section-id="yb2bs" data-start="1244">Display employee name along with joining year as joining_year.</li>
+	<li data-end="1440" data-section-id="1w71nzd" data-start="1381">Create a report showing employee name and joining month as joining_month.</li>
+</ol>
+Expected Output:
+  employee_name | joining_year 
+---------------+--------------
+ Aarav         |         2023
+ Diya          |         2022
+ Vivaan        |         2024
+ Ananya        |         2023
+ Ishaan        |         2021
+(5 rows)
+
+ employee_name | joining_month 
+---------------+---------------
+ Aarav         |             1
+ Diya          |             6
+ Vivaan        |             3
+ Ananya        |            11
+ Ishaan        |             7
+(5 rows)
+
+
+

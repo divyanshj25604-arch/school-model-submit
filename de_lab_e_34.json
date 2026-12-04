@@ -1,0 +1,206 @@
+[
+  {
+    "idx": 0,
+    "q_title": "Movies Rating Sorting Mongo DB",
+    "pgh": "uco2hf7y19ch",
+    "type": "database"
+  },
+  {
+    "idx": 1,
+    "q_title": "Mongo DB Business sorting",
+    "pgh": "2vnwvyy0u6yk",
+    "type": "database"
+  },
+  {
+    "idx": 2,
+    "q_title": "Total revenue for category",
+    "pgh": "tzxd9pijhr6f",
+    "type": "database"
+  },
+  {
+    "idx": 3,
+    "q_title": "Customers and their Orders",
+    "pgh": "jyruipt6a8m9",
+    "type": "database"
+  },
+  {
+    "idx": 4,
+    "q_title": "University Student Grouping Mongo DB",
+    "pgh": "4048uffvy15p",
+    "type": "database"
+  },
+  {
+    "idx": 5,
+    "q_title": "Analysing order using Mongo Group",
+    "pgh": "4vz4dpqdr1li",
+    "type": "database"
+  },
+  {
+    "idx": 6,
+    "q_title": "Look Up Mongo stores",
+    "pgh": "q4sy47mmfaoc",
+    "type": "database"
+  },
+  {
+    "idx": 7,
+    "q_title": "Ecom Aggregation",
+    "pgh": "dq7g5beboqt7",
+    "type": "database"
+  },
+  {
+    "idx": 8,
+    "q_title": "Users with Cities",
+    "pgh": "9q4rw11n7bg9",
+    "type": "database"
+  },
+  {
+    "idx": 9,
+    "q_title": "Orders Sum",
+    "pgh": "4xx2577occp6",
+    "type": "database"
+  },
+  {
+    "idx": 10,
+    "q_title": "Category Avg",
+    "pgh": "qct5hvivysr5",
+    "type": "database"
+  },
+  {
+    "idx": 11,
+    "q_title": "Books and Borrow",
+    "pgh": "q8zivlagwp24",
+    "type": "database"
+  },
+  {
+    "idx": 12,
+    "q_title": "User Collection Embedded",
+    "pgh": "1w37hftnlozq",
+    "type": "database"
+  },
+  {
+    "idx": 13,
+    "q_title": "Doraemon Universe",
+    "pgh": "qdxjwpjfug4w",
+    "type": "database"
+  },
+  {
+    "idx": 14,
+    "q_title": "Hermione Granger HOGWARTS",
+    "pgh": "0erw304uu5i2",
+    "type": "database"
+  },
+  {
+    "idx": 15,
+    "q_title": "Doremon Nobita Shizuka",
+    "pgh": "qha7n8wu8bw5",
+    "type": "database"
+  },
+  {
+    "idx": 16,
+    "q_title": "Use $nor to Filter Employees",
+    "pgh": "0eqyewmzy40x",
+    "type": "database"
+  },
+  {
+    "idx": 17,
+    "q_title": "Update Cricket Player Scores",
+    "pgh": "il5e2b26gdjt",
+    "type": "database"
+  },
+  {
+    "idx": 18,
+    "q_title": "Find min and rename",
+    "pgh": "99wl8q95u7fw",
+    "type": "database"
+  },
+  {
+    "idx": 19,
+    "q_title": "Update Employee Experience and Salary",
+    "pgh": "tyhj7s3gmahh",
+    "type": "database"
+  },
+  {
+    "idx": 20,
+    "q_title": "Update Phone in MongoDB",
+    "pgh": "2nynfal9fkyx",
+    "type": "database"
+  },
+  {
+    "idx": 21,
+    "q_title": "Checking Field Existence and Age Conditions",
+    "pgh": "srwmdg4sq5si",
+    "type": "database"
+  },
+  {
+    "idx": 22,
+    "q_title": "Bulk Update Vehicle Availability",
+    "pgh": "fpavxw5k7irg",
+    "type": "database"
+  },
+  {
+    "idx": 23,
+    "q_title": "Filter Users by Age and Tag Count",
+    "pgh": "est833vx3ntg",
+    "type": "database"
+  },
+  {
+    "idx": 24,
+    "q_title": "Mongo Query: Find",
+    "pgh": "ejdnag19s0yd",
+    "type": "database"
+  },
+  {
+    "idx": 25,
+    "q_title": "New Products in the shopDB",
+    "pgh": "p64ndctekrd2",
+    "type": "database"
+  },
+  {
+    "idx": 26,
+    "q_title": "Retrieve Eligible Students for Mentoring in universityDB",
+    "pgh": "b5i8j5hkpe81",
+    "type": "database"
+  },
+  {
+    "idx": 27,
+    "q_title": "Remove a Transferred Student from Your Batch",
+    "pgh": "4wm574xucykw",
+    "type": "database"
+  },
+  {
+    "idx": 28,
+    "q_title": "Weekly Meal Plan",
+    "pgh": "qmqlexmc3jfx",
+    "type": "database"
+  },
+  {
+    "idx": 29,
+    "q_title": "Fitness Log",
+    "pgh": "styi45lmam2b",
+    "type": "database"
+  },
+  {
+    "idx": 30,
+    "q_title": "Outfits for week",
+    "pgh": "c4mxj0j6zr0v",
+    "type": "database"
+  },
+  {
+    "idx": 31,
+    "q_title": "Outfits Weekly",
+    "pgh": "zkrzvy8ppmfy",
+    "type": "database"
+  },
+  {
+    "idx": 32,
+    "q_title": "Common Students in Two Clubs",
+    "pgh": "yjmye2upnxxl",
+    "type": "database"
+  },
+  {
+    "idx": 33,
+    "q_title": "Extract Email Domain",
+    "pgh": "hkb2x6m5oqp0",
+    "type": "database"
+  }
+]

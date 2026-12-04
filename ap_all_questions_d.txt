@@ -1,0 +1,203 @@
+=== AP - D (clbqs5nn2v57): 33 assignments ===
+  [81hn11d0xskq] AP Diwali Break Practice Questions (0/15 solved)
+     - qh: jnp3agacipi5 | Application Log Manager | status: 2, pts: 0
+     - qh: bk00zvaeoxfe | Student Course Registration System | status: 1, pts: 0
+     - qh: zofmg1q1u9qm | Order Processing System with Modules, Events and Streams | status: 1, pts: 0
+     - qh: 794l71zec3im | Implement Role-Based Access Control | status: 1, pts: 0
+     - qh: x8iam7yvdd08 | Fix a Broken HTTP Server | status: 1, pts: 0
+     - qh: sl361l553o97 | Build a Basic HTTP Router | status: 1, pts: 0
+     - qh: yawgcrrbai8a | Student Activity Tracker | status: 1, pts: 0
+     - qh: z5ax6omtknn9 | Build a Task Management API | status: 1, pts: 0
+     - qh: 9byi40irgwky | Build User Authentication APIs - Hashing | status: 1, pts: 0
+     - qh: 0npofrburbnj | Visit Counter | status: 1, pts: 0
+     - qh: gfmwudfgzsko | Login and Get a Token | status: 1, pts: 0
+     - qh: 3xb9q43bgr8b | Don’t Make Me Log In Again | status: 1, pts: 0
+     - qh: kbkteo2bk90k | The URL Shortener | status: 1, pts: 0
+     - qh: hc173mvx71rl | Netflix — The Last Episode Problem | status: 1, pts: 0
+     - qh: 6kqfy2bjq5bq | Production Coding - Challenge Senior Engineer's Incident | status: 1, pts: 0
+  [879vu7rmwa8o] Token Based Authentication, JSON Web Tokens, Authentication Middleware, Modern A ... - Post Class (0/2 solved)
+     - qh: b5541s60rxi2 | Middleware Token | status: 1, pts: 0
+     - qh: v941h3xp96o4 | Login api with protected middleware | status: 1, pts: 0
+  [xyyspdv8nf81] Token Based Authentication, JSON Web Tokens, Authentication Middleware, Modern A ... - In Class (0/1 solved)
+     - qh: gfmwudfgzsko | Login and Get a Token | status: 1, pts: 0
+  [hyv53swh6q5y] Authentication Persistence, Cookies, Session Based Authentication - Post Class (0/2 solved)
+     - qh: 7lrpavwwf9an | Cookie Parser | status: 1, pts: 0
+     - qh: 0npofrburbnj | Visit Counter | status: 1, pts: 0
+  [4np50q03d7jz] Authentication Persistence, Cookies, Session Based Authentication - In Class (0/1 solved)
+     - qh: z4pmho9ravso | Implementing Theme Preferences Using Cookies in Express.js | status: 1, pts: 0
+  [9zhrkkfkffnh] Authentication, Why Authentication?, Authentication Factors, Authentication Stra ... - Post Class (0/4 solved)
+     - qh: tjgkgnq591sq | Basic User Authentication | status: 1, pts: 0
+     - qh: ty11qj8516ht | Secure Password Modification | status: 1, pts: 0
+     - qh: db0khivwsos1 | Secure Password Modification (No Reusing Previous Password) | status: 1, pts: 0
+     - qh: mbupyskuui5k | Secure Analytics Route Authentication | status: 1, pts: 0
+  [0zb7m7ovshxr] Authentication, Why Authentication?, Authentication Factors, Authentication Stra ... - In Class (0/2 solved)
+     - qh: l8eu09ip9bvf | Build User Authentication APIs | status: 1, pts: 0
+     - qh: 9byi40irgwky | Build User Authentication APIs - Hashing | status: 1, pts: 0
+  [x7725l0qpw89] Prisma Relation Sorting Operations, Prisma Database Relations - Post Class (0/2 solved)
+     - qh: n8wcghl9wflp | One-to-Many: Author and Books | status: 1, pts: 0
+     - qh: inmqwhx5qjra | Query Users with Their Posts | status: 1, pts: 0
+  [wipysutmbr12] Revision questions (0/2 solved)
+     - qh: enoouvlk1ob1 | Part 1: Student Check-In System (Event-Driven Route) | status: 1, pts: 0
+     - qh: r0faqtorle1x | Part 2: Attendance Logger using File System | status: 1, pts: 0
+  [1yb8689dvb5t] Prisma Seeding, Prisma Relation Filtering Operations, Prisma Relation Pagination ... - Post Class (0/2 solved)
+     - qh: yfb5dr63o4o2 | Prisma Seeding | status: 1, pts: 0
+     - qh: 6od3mmxziqd9 | Seeding - One-To-One Relationship | status: 1, pts: 0
+  [34af6o5um6he] Prisma Models, Prisma Migration, Advanced Prisma, Prisma CRUD - Post Class (0/2 solved)
+     - qh: lh7andybfm6f | Build a WebSeries Table Using Prisma | status: 1, pts: 0
+     - qh: jh94to8mpxj9 | Create a Prisma User Model for WebSeries | status: 1, pts: 0
+  [epwxhf1dswid] Prisma Models, Prisma Migration, Advanced Prisma - In Class (0/1 solved)
+     - qh: fgg83h10l9i7 | Migrations with Prisma | status: 1, pts: 0
+  [w6p56khqbajt] Connection Pooling, Prisma ORM, Prisma Schema - Post Class (0/1 solved)
+     - qh: snebnci1xrig | Create Product Inventory Model using Prisma | status: 1, pts: 0
+  [fnn0zhd98nh3] Database, Need for Databases, Database Driver, ORM(Object Relational Mapping) - Post Class (0/4 solved)
+     - qh: qbwht3pomyla | Delete Product | status: 1, pts: 0
+     - qh: iq5ypg37i8a4 | Create Products data | status: 1, pts: 0
+     - qh: 8tej0xi87aue | Product: update by id | status: 1, pts: 0
+     - qh: rhdvnkhd9gr4 | Get Product by ID. | status: 1, pts: 0
+  [ids0bi9wznwi] Database, Need for Databases, Database Driver, ORM(Object Relational Mapping) - In Class (0/1 solved)
+     - qh: g0wv3ynm6zlg | Get Products | status: 1, pts: 0
+  [zi1ywzo2s348] MVC Architecture, MVC Components, MVC in Express, Refactoring, MVC Folder Struct ... - Post Class (0/4 solved)
+     - qh: vojqzgtltqao | Refactoring a Monolithic Route Handler into the MVC Pattern | status: 1, pts: 0
+     - qh: 4gxewsdxzzzp | The Smart Vending Machine | status: 1, pts: 0
+     - qh: kv2p2i5yarj4 | Smart IoT Home Hub, Encapsulated Device State Management (MVC) | status: 1, pts: 0
+     - qh: yhxptx6u8e2b | MVC Refactor, Ride-Share Surge Pricing Engine | status: 1, pts: 0
+  [exrzfbvd7kcd] MVC Architecture, MVC Components, MVC in Express, Refactoring, MVC Folder Struct ... - In Class (0/1 solved)
+     - qh: re1q72lsgdhd | Refactor to Service Pattern | status: 1, pts: 0
+  [dc152oc5kz1n] Express Router - Post Class (0/1 solved)
+     - qh: 2ha9ax7g8w5u | Mounting a Router with a Versioned Base Path | status: 1, pts: 0
+  [x2uwtermia4u] Express Router, MVC Architecture - In Class (0/5 solved)
+     - qh: c9b4g66gzk2z | Express Route | status: 1, pts: 0
+     - qh: 2v73hxb6bd7x | Create a HTTP route /about | status: 1, pts: 0
+     - qh: 89wjy152hsw0 | FIX The Route | status: 1, pts: 0
+     - qh: xg4t19f7riig | Processing User Feedback | status: 1, pts: 0
+     - qh: pjgryimscwcf | Express GET Route | status: 1, pts: 0
+  [9mgf5nhnwkqu] REST API(s), Express JS, Resource Based URL(s), API Versioning, REST Architectur ... - Post Class (0/5 solved)
+     - qh: 2asrefehzvfd | Create Your First Router File | status: 1, pts: 0
+     - qh: jyxmz54j7x8b | Serving Static Files in Express using path.join() for Directory-Independent Paths | status: 1, pts: 0
+     - qh: 1s2m0jl9wmi2 | Mount the Router and Add Dynamic Deleting | status: 1, pts: 0
+     - qh: 03y5z9viuyqp | Create the Devices Router | status: 1, pts: 0
+     - qh: pmjbip0q2gxs | Fallback Page Router | status: 1, pts: 0
+  [aac8t8j3ehpj] Route Level Middleware, App Level Middleware, Middleware Chaining, Express Route ... - In Class (0/2 solved)
+     - qh: 9kezpo5knkkl | Write an Express.js code snippet | status: 1, pts: 0
+     - qh: tjljjvkh07i5 | Create a separate router module | status: 1, pts: 0
+  [sbw3dcia0l55] Express.js Error Handling, Middlewares in Express, next(), use(), Built-in Middl ... - Post Class (0/6 solved)
+     - qh: 0mqw5b9fllr0 | RememberChallenge 1: The Global JSON Switch | status: 1, pts: 0
+     - qh: k82vidn2fx2y | Validation Middleware — Medium Level | status: 1, pts: 0
+     - qh: b7qy939uvodz | Validate a POST /users route with descriptive error responses | status: 1, pts: 0
+     - qh: wpw8m211umxl | Express.js Custom Middleware for Automatic Order Total Calculation | status: 2, pts: 0
+     - qh: i1z60xwvuf8s | Attaching a Custom Property to the Request Object via Express Middleware | status: 1, pts: 0
+     - qh: 3tsesbtx1jds | Middleware for Query-Based User Validation in Express.js | status: 1, pts: 0
+  [vl7yjv41oi1d] Express.js Error Handling, Middlewares in Express, next(), use(), Built-in Middl ... - In Class (0/4 solved)
+     - qh: 2c7wam5iz76g | Validation Middleware | status: 1, pts: 0
+     - qh: 7l68ne5pbq5z | Middleware: express.json() | status: 2, pts: 0
+     - qh: evjra9rgec24 | Fix the Frozen Middleware | status: 1, pts: 0
+     - qh: 6zkz61vzdjbh | The Body Existence Guard | status: 1, pts: 0
+  [m40k7el06k61] Deserialization, Request Body, Idempotency, Express JS, Express.js Request, Node ... - Post Class (0/4 solved)
+     - qh: ksfvc9zia2s0 | Dynamic Route Calculator | status: 2, pts: 0
+     - qh: tozabh5g03jh | Simple Blog Post Validator API | status: 1, pts: 0
+     - qh: p4nzkszjw70h | Express Asynchronous Concurrent Operations | status: 1, pts: 0
+     - qh: 5nluy127lj0m | Express Multi-Format Response | status: 1, pts: 0
+  [b1ckhg1buu4u] Request Body, Deserialization, Idempotency, Express JS, Express.js Request - In Class (0/1 solved)
+     - qh: kpra05lpl2ar | Create an express server | status: 1, pts: 0
+  [aq4udqtl9m23] Data Transformation, Serialization, Node.js HTTP Routing, HTTP Methods, URL Comp ... - Post Class (0/12 solved)
+     - qh: uwe4n3tyr52h | User API Routing Challenge | status: 1, pts: 0
+     - qh: l7kmyxrpkfc8 | HTTP methods | status: 1, pts: 0
+     - qh: 9j18zzjp2fh9 | Content-Type headers | status: 1, pts: 0
+     - qh: grzun114c5v1 | Multi-Page Website Routing with Node.js | status: 1, pts: 0
+     - qh: 62bppdqjqo4d | Basic Web Application Routing | status: 1, pts: 0
+     - qh: 1zj8q08xo4en | POST request | status: 1, pts: 0
+     - qh: j56niibncey2 | Http module | status: 1, pts: 0
+     - qh: 6xyk4f5gfdeu | Stateless protocol | status: 1, pts: 0
+     - qh: jcljmo2wwb75 | POST/PUT request | status: 1, pts: 0
+     - qh: 7erclpsmo15z | Create a Server that Serves a File using fs and http | status: 1, pts: 0
+     - qh: 4lyq4hdxmhxc | Fetching item with id | status: 1, pts: 0
+     - qh: jkpkq2czjrv2 | Hit Counter for GET /visit | status: 1, pts: 0
+  [3yrfxo13fr1c] Data Transformation, Serialization, Node.js HTTP Routing, HTTP Methods, URL Comp ... - In Class (0/1 solved)
+     - qh: hipne4j634fk | Dynamic Item Details Route | status: 1, pts: 0
+  [65hgdpa0xwbz] Client-Server Architecture, Servers, HTTP Protocol, HTTP Methods, HTTP Status Co ... - Post Class (0/5 solved)
+     - qh: 2i0f82bfvmtn | The Canteen Analytics API | status: 2, pts: 0
+     - qh: k249clp8uplk | The Invisible Heading | status: 1, pts: 0
+     - qh: cvvv1rpcnpzq | Serve What You Read | status: 1, pts: 0
+     - qh: 85zh8khle6pm | The Unserializable User | status: 1, pts: 0
+     - qh: aptoszdhbok7 | The Canteen Item-Wise Analytics API | status: 1, pts: 0
+  [8i3lklfazlvy] Client-Server Architecture, Servers, HTTP Protocol, HTTP Methods, HTTP Status Co ... - In Class (0/1 solved)
+     - qh: lpgdvtt9mqiq | Node.js HTTP server | status: 2, pts: 0
+  [mumby07k2wmv] EventEmitter, Event-Driven Programming, Observer Pattern, Event Methods, Streams ... - Post Class (0/4 solved)
+     - qh: qtl61an80z68 | Building a Chat Room Alert System | status: 1, pts: 0
+     - qh: ttraqimusi55 | The Simple Ticket System | status: 1, pts: 0
+     - qh: h7vlnkuqnezg | Reading a File Chunks Game | status: 1, pts: 0
+     - qh: daaendzmp6sj | Order Processing with Data Payloads | status: 1, pts: 0
+  [suci5zw7s2g3] EventEmitter, Event-Driven Programming, Observer Pattern, Event Methods, Streams ... - In Class (0/1 solved)
+     - qh: ou0ytbjnxvfh | The Food Delivery App | status: 1, pts: 0
+  [5zlz5h8a6frq] Processes, threads & thread pool, Node.js Module System, Node.js Process Module, ... - Post Class (0/4 solved)
+     - qh: of0ubffn79rh | Node.js CLI Calculator | status: 1, pts: 0
+     - qh: xgf2ihv04mlq | Add two numbers passed as command-line input | status: 1, pts: 0
+     - qh: 0dvk1nqdiqjg | Node.js module encapsulation | status: 1, pts: 0
+     - qh: jc2q9iwr744s | Todo Application - FS Module - Synchronous operations | status: 1, pts: 0
+  [fgi0eho7huhr] Processes, threads & thread pool, Node.js Module System, Node.js Process Module, ... - In Class (0/1 solved)
+     - qh: 0tkqux9wbh8w | Build a Greeting Module | status: 1, pts: 0
+=== AP Lab 2 - D (xvm61g7z7ayt): 13 assignments ===
+  [qz6wibqcgb15] AP Revision Contest 2 Coding (0/3 solved)
+     - qh: y9trgrf0rlei | Secret Treasure API | status: 1, pts: 0
+     - qh: xr99gwaygq27 | Apply Middleware to a Specific Route | status: 1, pts: 0
+     - qh: 03y5z9viuyqp | Create the Devices Router | status: 1, pts: 0
+  [z47v3prmylyo] AP Revision Contest 1 (0/4 solved)
+     - qh: zqki64hkt8vz | The Three-Strike Security System | status: 1, pts: 0
+     - qh: virrork9tl7p | Get the File Extension | status: 1, pts: 0
+     - qh: zpjc7tap8r9x | File Detective | status: 1, pts: 0
+     - qh: nq7db3cxnzqi | Delayed Response | status: 1, pts: 0
+  [1ka3pds2eu7i] Event Emitter, Middleware and express.static - In Class (0/3 solved)
+     - qh: 08pvui3t1i03 | Express.static() + Active Timer Challenge | status: 1, pts: 0
+     - qh: 67ui9pnsmm6x | Secure Movie Watchlist API | status: 1, pts: 0
+     - qh: zqki64hkt8vz | The Three-Strike Security System | status: 1, pts: 0
+  [z5g83fan5oix] Express Router, REST API(s), Resource Based URL(s), API Versioning, REST Archite ... - In Class (3/3 solved)
+     - qh: zzbq5d6cd3vq | Courses CRUD Router – Read All Courses | status: 3, pts: 20
+     - qh: tqp1k5fy4ki8 | Courses CRUD Router – Add a New Course | status: 3, pts: 40
+     - qh: n79twcwsb27q | Courses CRUD Router – Update a Course (PUT /:id) | status: 3, pts: 40
+  [ejyupv3qqmau] Middlewares in Express, next(), use(), Built-in Middleware, Route Level Middlewa ... - In Class (0/3 solved)
+     - qh: ifn3del7neua | Smart E-Commerce Cart Manager | status: 1, pts: 0
+     - qh: 67ui9pnsmm6x | Secure Movie Watchlist API | status: 1, pts: 0
+     - qh: mkika5tl706v | Complete Movie API with Middleware Chaining | status: 1, pts: 0
+  [m325jtpoqj35] Express JS, Express.js Request, Express.js Response, Static Routes, Route Parame ... - In Class (0/3 solved)
+     - qh: gfp7ow32sge0 | Paginated Search API using GET | status: 1, pts: 0
+     - qh: mbf9i9365373 | API Endpoint Implementation: Product Search and Filtering | status: 1, pts: 0
+     - qh: sngg1flmqj9t | Express Nested Resource Routing | status: 1, pts: 0
+  [jwpj0o7memwb] Node.js HTTP Routing, HTTP Methods, URL Components, API Headers, Request Body, D ... - In Class (0/3 solved)
+     - qh: w734sau1goq4 | Module to manage a collection of books | status: 1, pts: 0
+     - qh: syqjdio1qfb7 | Modern AI chat applications | status: 1, pts: 0
+     - qh: x0f0pdvn1dun | Make a Post Request | status: 1, pts: 0
+  [qb2xzz99k6jr] Client-Server Architecture, Servers, HTTP Protocol, HTTP Methods, HTTP Status Co ... - In Class (0/4 solved)
+     - qh: 8r6lt38m41i9 | Multiple Response Issue | status: 2, pts: 0
+     - qh: gyy9b4nmnfat | Create Your Server | status: 1, pts: 0
+     - qh: z7ag7demb38n | Create a Node.js server | status: 1, pts: 0
+     - qh: 2x0lih0fhwuj | Flash Sale Coupon | status: 2, pts: 0
+  [3qaroue1bknl] EventEmitter, Event-Driven Programming, Observer Pattern, Event Methods, Streams ... - Post Class (0/3 solved)
+     - qh: h7vlnkuqnezg | Reading a File Chunks Game | status: 1, pts: 0
+     - qh: m24k98opazxn | Order Total Filter | status: 2, pts: 0
+     - qh: ceyfapi7nm7g | Design a Custom Chat Room | status: 1, pts: 0
+  [bcjwjq0bw80h] EventEmitter, Event-Driven Programming, Observer Pattern, Event Methods, Streams ... - In Class (0/6 solved)
+     - qh: tiysze8pxcpf | The Chat Hub: Setup & The Listener | status: 1, pts: 0
+     - qh: fezhlxb8s4mg | The Chat Hub: Capturing Terminal Input Once | status: 1, pts: 0
+     - qh: 2aejouua1rcd | The Chat Hub: Wiring Input to the EventEmitter | status: 1, pts: 0
+     - qh: hymby3xhtvkd | The Chat Hub: Endless Loop & Exit Rule | status: 1, pts: 0
+     - qh: h8slbv94jbxe | The Broken Counter (Memory Leak) | status: 1, pts: 0
+     - qh: zqki64hkt8vz | The Three-Strike Security System | status: 1, pts: 0
+  [8erjstwnwhhy] Node.js Module System, Node.js Process Module, Node.js fs Module, Path module- n ... - In Class (0/4 solved)
+     - qh: 5erxxr865y3c | Build Your Own REPL - I | status: 2, pts: 0
+     - qh: 9ohixqsrkwsj | Build Your Own REPL - II | status: 1, pts: 0
+     - qh: dsm6z8oladzl | Terminal-Based AI Chat Application | status: 1, pts: 0
+     - qh: inp3ktx69njs | Student Registration Log File | status: 2, pts: 0
+  [1pc28ht09sbx] NodeJS Event Loop, V8 Engine, Libuv / async programming, Non-blocking I/O, Proce ... - In Class (0/8 solved)
+     - qh: 27j5g994pd1j | The I/O Callback Challenge | status: 1, pts: 0
+     - qh: 4rfvx0077hix | Sorting the Async Tasks | status: 1, pts: 0
+     - qh: r0nk1lswkw9d | Fix the Execution Order | status: 1, pts: 0
+     - qh: ia2ndfrz7u8p | The Engine Behind Node.js | status: 1, pts: 0
+     - qh: lrgsytqltdj1 | The Hidden Workers of Node.js | status: 2, pts: 0
+     - qh: x2vk7yia0bzw | The Classic Async Order Test | status: 1, pts: 0
+     - qh: nvnc9mix9vhh | The Event Loop Components | status: 1, pts: 0
+     - qh: 2erxp2phodp0 | The Single-Threaded Paradox | status: 1, pts: 0
+  [ko6mrtqt7dcv] Backend-Development, Backend-Development Introduction, Client-Server Architectur ... - In Class (4/4 solved)
+     - qh: kx93mth6w6dj | Print in Order | status: 3, pts: 20
+     - qh: mxobbzlrocqf | Debug and Fix | status: 3, pts: 20
+     - qh: vdtm4610h48r | Promise Without Then Catch | status: 3, pts: 40
+     - qh: 9g34idei08pz | Build a Retry Wrapper | status: 3, pts: 60

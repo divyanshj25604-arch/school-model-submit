@@ -1,0 +1,206 @@
+[
+  {
+    "asg_hash": "ughmsnqeoqow",
+    "asg_title": "$lookup, MongoDB Aggregation Pipeline - In Class",
+    "q_hash": "7w1fkzpstv7z",
+    "q_title": "Movies Rating Sorting Mongo DB"
+  },
+  {
+    "asg_hash": "ughmsnqeoqow",
+    "asg_title": "$lookup, MongoDB Aggregation Pipeline - In Class",
+    "q_hash": "r21bdjlu9jsp",
+    "q_title": "Mongo DB Business sorting"
+  },
+  {
+    "asg_hash": "ughmsnqeoqow",
+    "asg_title": "$lookup, MongoDB Aggregation Pipeline - In Class",
+    "q_hash": "vkjsdte275i9",
+    "q_title": "Total revenue for category"
+  },
+  {
+    "asg_hash": "ughmsnqeoqow",
+    "asg_title": "$lookup, MongoDB Aggregation Pipeline - In Class",
+    "q_hash": "54xil65sxywl",
+    "q_title": "Customers and their Orders"
+  },
+  {
+    "asg_hash": "ughmsnqeoqow",
+    "asg_title": "$lookup, MongoDB Aggregation Pipeline - In Class",
+    "q_hash": "mofzk9xeaqkg",
+    "q_title": "University Student Grouping Mongo DB"
+  },
+  {
+    "asg_hash": "ughmsnqeoqow",
+    "asg_title": "$lookup, MongoDB Aggregation Pipeline - In Class",
+    "q_hash": "o1hcturds78q",
+    "q_title": "Analysing order using Mongo Group"
+  },
+  {
+    "asg_hash": "ughmsnqeoqow",
+    "asg_title": "$lookup, MongoDB Aggregation Pipeline - In Class",
+    "q_hash": "e03s9nbdf97c",
+    "q_title": "Look Up Mongo stores"
+  },
+  {
+    "asg_hash": "zrkpfvclf1ew",
+    "asg_title": "Referencing Documents, MongoDB Querying Related Documents, MongoDB Aggregation,  ... - In Class",
+    "q_hash": "mwteoglqqqum",
+    "q_title": "Ecom Aggregation"
+  },
+  {
+    "asg_hash": "zrkpfvclf1ew",
+    "asg_title": "Referencing Documents, MongoDB Querying Related Documents, MongoDB Aggregation,  ... - In Class",
+    "q_hash": "za3ugwnaj557",
+    "q_title": "Users with Cities"
+  },
+  {
+    "asg_hash": "zrkpfvclf1ew",
+    "asg_title": "Referencing Documents, MongoDB Querying Related Documents, MongoDB Aggregation,  ... - In Class",
+    "q_hash": "6z81oo8ych8k",
+    "q_title": "Orders Sum"
+  },
+  {
+    "asg_hash": "zrkpfvclf1ew",
+    "asg_title": "Referencing Documents, MongoDB Querying Related Documents, MongoDB Aggregation,  ... - In Class",
+    "q_hash": "al8xawyco7ql",
+    "q_title": "Category Avg"
+  },
+  {
+    "asg_hash": "zrkpfvclf1ew",
+    "asg_title": "Referencing Documents, MongoDB Querying Related Documents, MongoDB Aggregation,  ... - In Class",
+    "q_hash": "kthez6gc9flw",
+    "q_title": "Books and Borrow"
+  },
+  {
+    "asg_hash": "spkawov7bt67",
+    "asg_title": "Embedded Documents, MongoDB Data Modeling, Array Field Query, Simple Field Query ... - In Class",
+    "q_hash": "xnkzop5zajhf",
+    "q_title": "User Collection Embedded"
+  },
+  {
+    "asg_hash": "spkawov7bt67",
+    "asg_title": "Embedded Documents, MongoDB Data Modeling, Array Field Query, Simple Field Query ... - In Class",
+    "q_hash": "x5695tm16thx",
+    "q_title": "Doraemon Universe"
+  },
+  {
+    "asg_hash": "spkawov7bt67",
+    "asg_title": "Embedded Documents, MongoDB Data Modeling, Array Field Query, Simple Field Query ... - In Class",
+    "q_hash": "ctvopso67vwm",
+    "q_title": "Hermione Granger HOGWARTS"
+  },
+  {
+    "asg_hash": "spkawov7bt67",
+    "asg_title": "Embedded Documents, MongoDB Data Modeling, Array Field Query, Simple Field Query ... - In Class",
+    "q_hash": "4ljqztgnczl7",
+    "q_title": "Doremon Nobita Shizuka"
+  },
+  {
+    "asg_hash": "tql79ggo06v4",
+    "asg_title": "MongoDB Tools, MongoDB Architecture, Collections & Documents, MongoDB CRUD Opera ... - In Class",
+    "q_hash": "k0fhrjjlei5u",
+    "q_title": "Use $nor to Filter Employees"
+  },
+  {
+    "asg_hash": "tql79ggo06v4",
+    "asg_title": "MongoDB Tools, MongoDB Architecture, Collections & Documents, MongoDB CRUD Opera ... - In Class",
+    "q_hash": "1g5wz8hu1ykw",
+    "q_title": "Update Cricket Player Scores"
+  },
+  {
+    "asg_hash": "tql79ggo06v4",
+    "asg_title": "MongoDB Tools, MongoDB Architecture, Collections & Documents, MongoDB CRUD Opera ... - In Class",
+    "q_hash": "xf7wlnirwz3j",
+    "q_title": "Find min and rename"
+  },
+  {
+    "asg_hash": "tql79ggo06v4",
+    "asg_title": "MongoDB Tools, MongoDB Architecture, Collections & Documents, MongoDB CRUD Opera ... - In Class",
+    "q_hash": "tx8mfbevxksh",
+    "q_title": "Update Employee Experience and Salary"
+  },
+  {
+    "asg_hash": "tql79ggo06v4",
+    "asg_title": "MongoDB Tools, MongoDB Architecture, Collections & Documents, MongoDB CRUD Opera ... - In Class",
+    "q_hash": "62o2lp64erwa",
+    "q_title": "Update Phone in MongoDB"
+  },
+  {
+    "asg_hash": "tql79ggo06v4",
+    "asg_title": "MongoDB Tools, MongoDB Architecture, Collections & Documents, MongoDB CRUD Opera ... - In Class",
+    "q_hash": "oyzwcmu3ptrn",
+    "q_title": "Checking Field Existence and Age Conditions"
+  },
+  {
+    "asg_hash": "tql79ggo06v4",
+    "asg_title": "MongoDB Tools, MongoDB Architecture, Collections & Documents, MongoDB CRUD Opera ... - In Class",
+    "q_hash": "yvjvinjuaxja",
+    "q_title": "Bulk Update Vehicle Availability"
+  },
+  {
+    "asg_hash": "tql79ggo06v4",
+    "asg_title": "MongoDB Tools, MongoDB Architecture, Collections & Documents, MongoDB CRUD Opera ... - In Class",
+    "q_hash": "fbaw5btdi2qw",
+    "q_title": "Filter Users by Age and Tag Count"
+  },
+  {
+    "asg_hash": "h7hdymnznlfl",
+    "asg_title": "Execution Plan Reading, Query Rewrite Tricks, CTE,  Indexing, Optimization Workf ... - In Class",
+    "q_hash": "taw74lx5vtfd",
+    "q_title": "Mongo Query: Find"
+  },
+  {
+    "asg_hash": "h7hdymnznlfl",
+    "asg_title": "Execution Plan Reading, Query Rewrite Tricks, CTE,  Indexing, Optimization Workf ... - In Class",
+    "q_hash": "1efs8s2n9hao",
+    "q_title": "New Products in the shopDB"
+  },
+  {
+    "asg_hash": "h7hdymnznlfl",
+    "asg_title": "Execution Plan Reading, Query Rewrite Tricks, CTE,  Indexing, Optimization Workf ... - In Class",
+    "q_hash": "luy5dexhtfyb",
+    "q_title": "Retrieve Eligible Students for Mentoring in universityDB"
+  },
+  {
+    "asg_hash": "h7hdymnznlfl",
+    "asg_title": "Execution Plan Reading, Query Rewrite Tricks, CTE,  Indexing, Optimization Workf ... - In Class",
+    "q_hash": "l6yhn68bkufj",
+    "q_title": "Remove a Transferred Student from Your Batch"
+  },
+  {
+    "asg_hash": "h7hdymnznlfl",
+    "asg_title": "Execution Plan Reading, Query Rewrite Tricks, CTE,  Indexing, Optimization Workf ... - In Class",
+    "q_hash": "qy2fcis2k1o3",
+    "q_title": "Weekly Meal Plan"
+  },
+  {
+    "asg_hash": "h7hdymnznlfl",
+    "asg_title": "Execution Plan Reading, Query Rewrite Tricks, CTE,  Indexing, Optimization Workf ... - In Class",
+    "q_hash": "t5ptt8a08lzt",
+    "q_title": "Fitness Log"
+  },
+  {
+    "asg_hash": "h7hdymnznlfl",
+    "asg_title": "Execution Plan Reading, Query Rewrite Tricks, CTE,  Indexing, Optimization Workf ... - In Class",
+    "q_hash": "v17ozyfmws4j",
+    "q_title": "Outfits for week"
+  },
+  {
+    "asg_hash": "h7hdymnznlfl",
+    "asg_title": "Execution Plan Reading, Query Rewrite Tricks, CTE,  Indexing, Optimization Workf ... - In Class",
+    "q_hash": "kydrmj7g15u2",
+    "q_title": "Outfits Weekly"
+  },
+  {
+    "asg_hash": "lpiq3x4ho1nh",
+    "asg_title": "Multiple Joins, SQL Set Operations, Set Operations, DBMS Design, Entity Relation ... - In Class",
+    "q_hash": "1i26cb4k1izp",
+    "q_title": "Common Students in Two Clubs"
+  },
+  {
+    "asg_hash": "u7qkvktf7izo",
+    "asg_title": "SQL Functions, String Functions, Numeric Functions, Date Functions, NULL Handlin ... - In Class",
+    "q_hash": "70w56m02tn10",
+    "q_title": "Extract Email Domain"
+  }
+]

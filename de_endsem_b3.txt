@@ -1,0 +1,1449 @@
+=== [55] [Day 7] New inspection for Tandoor Tales | pgh=w17v1fokt5zh ===
+FoodTrail, a restaurant-discovery app, keeps its listings in the restaurants collection (with embedded grades and delivery). A new inspection report has come in: Tandoor Tales scored 89 with grade "A" in 2026. Its rating was also saved as text by mistake.
+Sample collection: restaurants
+{ _id: 1, name: "Spice Route", cuisines: ["North Indian", "Mughlai"], city: "Delhi", area: "Connaught Place", rating: 4.4, cost_for_two: 1200, veg_only: false, open_late: true, grades: [{ year: 2024, score: 93, grade: "A" }, { year: 2025, score: 84, grade: "B" }], tags: ["family", "rooftop"], delivery: { available: true, min_order: 300 } }
+{ _id: 2, name: "Dosa Junction", cuisines: ["South Indian"], city: "Bengaluru", area: "Indiranagar", rating: 4.6, cost_for_two: 400, veg_only: true, open_late: false, grades: [{ year: 2024, score: 82, grade: "B" }, { year: 2025, score: 90, grade: "A" }], tags: ["breakfast", "budget"], delivery: { available: true, min_order: 150 } }
+{ _id: 3, name: "Wok Express", cuisines: ["Chinese"], city: "Delhi", area: "Saket", rating: 3.8, cost_for_two: 700, veg_only: false, open_late: true, grades: [{ year: 2024, score: 65, grade: "C" }, { year: 2025, score: 72, grade: "B" }], tags: ["budget", "late-night"], delivery: { available: true, min_order: 200 } }
+{ _id: 4, name: "Coastal Curry", cuisines: ["Seafood", "South Indian"], city: "Mumbai", area: "Bandra", rating: 4.5, cost_for_two: 1500, veg_only: false, open_late: false, grades: [{ year: 2023, score: 79, grade: "B" }, { year: 2025, score: 94, grade: "A" }], tags: ["family"], delivery: { available: false, min_order: 0 } }
+{ _id: 5, name: "Green Bowl", cuisines: ["Healthy", "Continental"], city: "Bengaluru", area: "Koramangala", rating: 4.2, cost_for_two: 900, veg_only: true, open_late: false, grades: [{ year: 2025, score: 85, grade: "A" }], tags: ["vegan", "budget"], delivery: { available: true, min_order: 250 } }
+{ _id: 6, name: "Biryani Bros", cuisines: ["Mughlai", "Biryani"], city: "Mumbai", area: "Andheri", rating: 4.1, cost_for_two: 600, veg_only: false, open_late: true, grades: [{ year: 2024, score: 58, grade: "C" }, { year: 2025, score: 61, grade: "C" }], tags: ["late-night", "budget"], delivery: { available: true, min_order: 100 } }
+{ _id: 7, name: "Pasta Piazza", cuisines: ["Italian", "Continental"], city: "Mumbai", area: "Bandra", rating: 4.7, cost_for_two: 2000, veg_only: false, open_late: false, grades: [{ year: 2024, score: 92, grade: "A" }, { year: 2025, score: 96, grade: "A" }], tags: ["romantic", "rooftop"], delivery: { available: false, min_order: 0 } }
+{ _id: 8, name: "Chaat Corner", cuisines: ["Street Food"], city: "Delhi", area: "Chandni Chowk", rating: 4.3, cost_for_two: 300, veg_only: true, grades: [{ year: 2024, score: 70, grade: "B" }, { year: 2025, score: 55, grade: "C" }], tags: ["budget"], delivery: { available: true, min_order: 100 } }
+{ _id: 9, name: "Tandoor Tales", cuisines: ["North Indian"], city: "Bengaluru", area: "Indiranagar", rating: "3.9", cost_for_two: 1100, veg_only: false, open_late: false, grades: [], tags: ["family"], delivery: { available: true, min_order: 400 } }
+{ _id: 10, name: "Sushi Sora", cuisines: ["Japanese"], city: "Mumbai", area: "Lower Parel", cost_for_two: 2500, veg_only: false, open_late: false, grades: [], tags: [], delivery: { available: false, min_order: 0 } }
+Tasks
+	In one update, add this grade to Tandoor Tales' grades and set its rating to the number 3.9.
+	Then show the restaurants that have at least one grade "A": name, rating and inspections (the number of grades) (no _id), sorted by inspections, highest first, then name.
+OUTPUT:
+[
+  {
+    "rating": 4.5,
+    "inspections": 2,
+    "name": "Coastal Curry"
+  },
+  {
+    "rating": 4.6,
+    "inspections": 2,
+    "name": "Dosa Junction"
+  },
+  {
+    "rating": 4.7,
+    "inspections": 2,
+    "name": "Pasta Piazza"
+  },
+  {
+    "rating": 4.4,
+    "inspections": 2,
+    "name": "Spice Route"
+  },
+  {
+    "rating": 4.2,
+    "inspections": 1,
+    "name": "Green Bowl"
+  },
+  {
+    "rating": 3.9,
+    "inspections": 1,
+    "name": "Tandoor Tales"
+  }
+]
+
+=== [56] [Day 8] Revenue per customer | pgh=lve9thq7sn2q ===
+ShopKart, an online store, keeps customers, products, orders and order_items (one row per product in an order).
+Sample table: customers
+ customer_id |  name  |   city    | signup_date | referred_by 
+-------------+--------+-----------+-------------+-------------
+           1 | Aditi  | Delhi     | 2026-01-05  |        NULL
+           2 | Bharat | Mumbai    | 2026-01-20  |           1
+           3 | Chitra | Pune      | 2026-02-02  |           1
+           4 | Deepak | Delhi     | 2026-02-14  |        NULL
+           5 | Esha   | Bengaluru | 2026-03-01  |           2
+           6 | Farhan | Mumbai    | 2026-03-10  |        NULL
+           7 | Gita   | Pune      | 2026-04-22  |           4
+           8 | Hari   | Delhi     | 2026-05-05  |        NULL
+Sample table: products
+ product_id |   product_name    |  category   | price 
+------------+-------------------+-------------+-------
+        101 | Wireless Mouse    | Electronics |   799
+        102 | USB-C Hub         | Electronics |  2499
+        103 | Notebook Pack     | Stationery  |   299
+        104 | Gel Pens          | Stationery  |   149
+        105 | Water Bottle      | Home        |   599
+        106 | Desk Lamp         | Home        |  1299
+        107 | Bluetooth Speaker | Electronics |  3499
+Sample table: orders
+ order_id | customer_id | order_date |  status   
+----------+-------------+------------+-----------
+     1001 |           1 | 2026-01-10 | Delivered
+     1002 |           2 | 2026-01-25 | Delivered
+     1003 |           1 | 2026-02-03 | Delivered
+     1004 |           3 | 2026-02-10 | Cancelled
+     1005 |           4 | 2026-02-15 | Delivered
+     1006 |           2 | 2026-03-05 | Delivered
+     1007 |           5 | 2026-03-08 | Delivered
+     1008 |           1 | 2026-03-20 | Returned
+     1009 |           6 | 2026-03-22 | Delivered
+     1010 |           3 | 2026-04-02 | Delivered
+     1011 |           2 | 2026-04-18 | Delivered
+     1012 |           4 | 2026-05-09 | Delivered
+     1013 |           1 | 2026-05-30 | Delivered
+     1014 |           5 | 2026-06-11 | Shipped
+Sample table: order_items
+ order_id | product_id | qty | unit_price 
+----------+------------+-----+------------
+     1001 |        101 |   2 |        799
+     1001 |        103 |   5 |        299
+     1002 |        102 |   1 |       2499
+     1003 |        104 |  10 |        149
+     1003 |        105 |   1 |        599
+     1004 |        106 |   1 |       1299
+     1005 |        101 |   1 |        749
+     1005 |        102 |   1 |       2399
+     1006 |        105 |   2 |        599
+     1007 |        103 |   3 |        299
+     1007 |        104 |   4 |        149
+     1007 |        106 |   1 |       1299
+     1008 |        102 |   1 |       2499
+     1009 |        101 |   1 |        799
+     1010 |        106 |   2 |       1199
+     1011 |        101 |   3 |        799
+     1011 |        105 |   1 |        599
+     1012 |        102 |   2 |       2499
+     1013 |        103 |   2 |        299
+     1013 |        106 |   1 |       1299
+     1014 |        105 |   4 |        549
+The code in the editor was written by an AI assistant. It runs, but its result is wrong. Fix it so that it does the following:
+Tasks
+	An order's revenue is the total of qty * unit_price over its items.
+	Count only Delivered orders.
+	Return name, delivered_orders (number of delivered orders) and revenue for each customer with at least one delivered order.
+	Sort by revenue (highest first), then name.
+OUTPUT:
++--------+------------------+---------+
+| name   | delivered_orders | revenue |
++--------+------------------+---------+
+| Deepak |                2 |    8146 |
+| Aditi  |                3 |    7079 |
+| Bharat |                3 |    6693 |
+| Esha   |                1 |    2792 |
+| Chitra |                1 |    2398 |
+| Farhan |                1 |     799 |
++--------+------------------+---------+
+
+=== [57] [Day 8] 3-ride moving average fare | pgh=fkqdkualjfat ===
+ZipRide, a cab app, stores its drivers and every ride in rides.
+Sample table: drivers
+ driver_id |  name  |  city  | joined_on  
+-----------+--------+--------+------------
+         1 | Manoj  | Delhi  | 2025-06-01
+         2 | Sunita | Delhi  | 2025-09-15
+         3 | Kabir  | Mumbai | 2025-03-10
+         4 | Lata   | Mumbai | 2026-01-05
+         5 | Yusuf  | Pune   | 2026-08-20
+Sample table: rides
+ ride_id | driver_id | rider_id | ride_date  |  city  | distance_km | fare |  status   | rating 
+---------+-----------+----------+------------+--------+-------------+------+-----------+--------
+       1 |         1 |       11 | 2026-10-01 | Delhi  |        12.5 |  310 | Completed |      5
+       2 |         1 |       12 | 2026-10-01 | Delhi  |         5.0 |  140 | Completed |      4
+       3 |         2 |       11 | 2026-10-02 | Delhi  |         8.0 |  220 | Cancelled |   NULL
+       4 |         2 |       13 | 2026-10-02 | Delhi  |        20.0 |  520 | Completed |      5
+       5 |         3 |       14 | 2026-10-03 | Mumbai |        15.0 |  450 | Completed |      3
+       6 |         3 |       15 | 2026-10-03 | Mumbai |         3.5 |  110 | Completed |      4
+       7 |         4 |       14 | 2026-10-04 | Mumbai |         9.0 |  260 | Completed |   NULL
+       8 |         1 |       11 | 2026-10-05 | Delhi  |         7.0 |  200 | Completed |      5
+       9 |         2 |       12 | 2026-10-06 | Delhi  |        11.0 |  300 | Cancelled |   NULL
+      10 |         4 |       16 | 2026-10-06 | Mumbai |        25.0 |  700 | Completed |      4
+      11 |         3 |       14 | 2026-10-07 | Mumbai |         6.0 |  180 | Completed |      5
+      12 |         1 |       13 | 2026-10-08 | Delhi  |        14.0 |  380 | Completed |      4
+      13 |         2 |       11 | 2026-10-08 | Delhi  |         4.0 |  120 | Completed |      2
+      14 |         4 |       14 | 2026-10-09 | Mumbai |        10.0 |  290 | Completed |      5
+      15 |         1 |       11 | 2026-10-09 | Delhi  |        16.0 |  450 | Completed |      5
+The code in the editor was written by an AI assistant. It runs, but its result is wrong. Fix it so that it does the following:
+Tasks
+	For each driver's completed rides in date order (ride_id breaks ties), return the driver's name, ride_id, ride_date, fare and moving_avg_fare: the average fare of this ride and up to 2 rides before it (2 decimals).
+	Sort by name, ride_date, ride_id.
+OUTPUT:
++--------+---------+------------+------+-----------------+
+| name   | ride_id | ride_date  | fare | moving_avg_fare |
++--------+---------+------------+------+-----------------+
+| Kabir  |       5 | 2026-10-03 |  450 |          450.00 |
+| Kabir  |       6 | 2026-10-03 |  110 |          280.00 |
+| Kabir  |      11 | 2026-10-07 |  180 |          246.67 |
+| Lata   |       7 | 2026-10-04 |  260 |          260.00 |
+| Lata   |      10 | 2026-10-06 |  700 |          480.00 |
+| Lata   |      14 | 2026-10-09 |  290 |          416.67 |
+| Manoj  |       1 | 2026-10-01 |  310 |          310.00 |
+| Manoj  |       2 | 2026-10-01 |  140 |          225.00 |
+| Manoj  |       8 | 2026-10-05 |  200 |          216.67 |
+| Manoj  |      12 | 2026-10-08 |  380 |          240.00 |
+| Manoj  |      15 | 2026-10-09 |  450 |          343.33 |
+| Sunita |       4 | 2026-10-02 |  520 |          520.00 |
+| Sunita |      13 | 2026-10-08 |  120 |          320.00 |
++--------+---------+------------+------+-----------------+
+
+=== [58] [Day 8] Managers with a team | pgh=g8ji2f7sx4gh ===
+Nimbus Tech keeps its staff data in employees (each row has the person's manager_id) and departments. HR is reviewing managers before appraisals.
+Sample table: departments
+ dept_id |  dept_name  | location  
+---------+-------------+-----------
+       1 | Engineering | Bengaluru
+       2 | Data        | Gurugram
+       3 | Sales       | Mumbai
+       4 | HR          | Delhi
+       5 | Legal       | Delhi
+Sample table: employees
+ emp_id |     name     | dept_id | manager_id | salary | hire_date  |       email       |   city    
+--------+--------------+---------+------------+--------+------------+-------------------+-----------
+      1 | Asha Rao     |       1 |       NULL | 250000 | 2018-03-12 | asha@nimbus.in    | Bengaluru
+      2 | Vikram Shah  |       1 |          1 | 180000 | 2019-07-01 | vikram@nimbus.in  | Bengaluru
+      3 | Neha Joshi   |       1 |          2 | 120000 | 2021-01-15 | neha@nimbus.in    | Pune
+      4 | Rohan Das    |       1 |          2 | 120000 | 2022-06-20 | rohan@nimbus.in   | Bengaluru
+      5 | Priya Nair   |       2 |          1 | 200000 | 2019-02-11 | priya@nimbus.in   | Gurugram
+      6 | Arjun Mehta  |       2 |          5 | 150000 | 2020-09-01 | arjun@nimbus.in   | Delhi
+      7 | Kavya Menon  |       2 |          5 |  95000 | 2023-12-15 | KAVYA@nimbus.in   | Gurugram
+      8 | Sameer Khan  |       3 |          1 | 140000 | 2018-11-19 | sameer@nimbus.in  | Mumbai
+      9 | Isha Verma   |       3 |          8 |  70000 | 2021-08-23 | isha@nimbus.in    | Mumbai
+     10 | Rahul Iyer   |       3 |          8 |  70000 | 2024-01-08 | NULL              | Pune
+     11 | Meera Pillai |       4 |          1 |  90000 | 2020-05-14 | meera@nimbus.in   | Delhi
+     12 | Tanvi Kapoor |    NULL |         11 |  60000 | 2025-02-01 | tanvi@nimbus.in   | Delhi
+     13 | Karan Gill   |       2 |          6 | 160000 | 2025-06-16 |   Kavya@Nimbus.in | Gurugram
+     14 | Divya Sinha  |       1 |          2 | 185000 | 2023-10-02 | divya@nimbus.in   | Bengaluru
+Tasks
+	For every manager with at least one direct report, show manager (the manager's name), direct_reports, team_avg_salary (average salary of their direct reports, 0 decimals) and earns_most ('Yes' if the manager earns more than every one of their direct reports, otherwise 'No').
+	Sort by direct_reports, highest first, then manager.
+OUTPUT:
++--------------+----------------+-----------------+------------+
+| manager      | direct_reports | team_avg_salary | earns_most |
++--------------+----------------+-----------------+------------+
+| Asha Rao     |              4 |          152500 | Yes        |
+| Vikram Shah  |              3 |          141667 | No         |
+| Priya Nair   |              2 |          122500 | Yes        |
+| Sameer Khan  |              2 |           70000 | Yes        |
+| Arjun Mehta  |              1 |          160000 | No         |
+| Meera Pillai |              1 |           60000 | Yes        |
++--------------+----------------+-----------------+------------+
+
+=== [59] [Day 8] Marks sheet | pgh=4zjh8mctppem ===
+An edtech company that manages a university's records keeps students, courses and enrollments (one row per student per course; marks is NULL when the student was absent). A class teacher wants a one-page marks sheet. The courses are C1 DBMS, C2 DSA, C3 Web Dev and C4 Maths.
+Sample table: students
+ student_id |  name  | section |  city  
+------------+--------+---------+--------
+          1 | Aarav  | A       | Delhi
+          2 | Bhavya | A       | Pune
+          3 | Chirag | B       | Delhi
+          4 | Diya   | B       | Mumbai
+          5 | Eshan  | C       | Pune
+          6 | Farah  | C       | Delhi
+          7 | Gaurav | A       | Mumbai
+Sample table: courses
+ course_id | course_name | credits 
+-----------+-------------+---------
+ C1        | DBMS        |       4
+ C2        | DSA         |       4
+ C3        | Web Dev     |       3
+ C4        | Maths       |       3
+Sample table: enrollments
+ student_id | course_id | marks 
+------------+-----------+-------
+          1 | C1        |    88
+          1 | C2        |    92
+          1 | C3        |    75
+          1 | C4        |    64
+          2 | C1        |    76
+          2 | C2        |    81
+          2 | C3        |    90
+          3 | C1        |    88
+          3 | C2        |    58
+          3 | C4        |    35
+          4 | C1        |    95
+          4 | C2        |    92
+          4 | C3        |  NULL
+          4 | C4        |    72
+          5 | C1        |    40
+          5 | C2        |    33
+          5 | C3        |    68
+          6 | C1        |    67
+          6 | C2        |    92
+          6 | C3        |    81
+          6 | C4        |    79
+Tasks
+	Produce one row per enrolled student with name, dbms, dsa, web_dev and maths (their marks in course C1, C2, C3 and C4; NULL if absent or not enrolled).
+	Sort by name.
+OUTPUT:
++--------+------+-----+---------+-------+
+| name   | dbms | dsa | web_dev | maths |
++--------+------+-----+---------+-------+
+| Aarav  |   88 |  92 |      75 |    64 |
+| Bhavya |   76 |  81 |      90 |       |
+| Chirag |   88 |  58 |         |    35 |
+| Diya   |   95 |  92 |         |    72 |
+| Eshan  |   40 |  33 |      68 |       |
+| Farah  |   67 |  92 |      81 |    79 |
++--------+------+-----+---------+-------+
+
+=== [60] [Day 8] Office cities vs home cities | pgh=bmfk5rcaduki ===
+Nimbus Tech keeps its staff data in employees (each row has the person's manager_id) and departments. Facilities is comparing where the offices are with where employees live.
+Sample table: departments
+ dept_id |  dept_name  | location  
+---------+-------------+-----------
+       1 | Engineering | Bengaluru
+       2 | Data        | Gurugram
+       3 | Sales       | Mumbai
+       4 | HR          | Delhi
+       5 | Legal       | Delhi
+Sample table: employees
+ emp_id |     name     | dept_id | manager_id | salary | hire_date  |       email       |   city    
+--------+--------------+---------+------------+--------+------------+-------------------+-----------
+      1 | Asha Rao     |       1 |       NULL | 250000 | 2018-03-12 | asha@nimbus.in    | Bengaluru
+      2 | Vikram Shah  |       1 |          1 | 180000 | 2019-07-01 | vikram@nimbus.in  | Bengaluru
+      3 | Neha Joshi   |       1 |          2 | 120000 | 2021-01-15 | neha@nimbus.in    | Pune
+      4 | Rohan Das    |       1 |          2 | 120000 | 2022-06-20 | rohan@nimbus.in   | Bengaluru
+      5 | Priya Nair   |       2 |          1 | 200000 | 2019-02-11 | priya@nimbus.in   | Gurugram
+      6 | Arjun Mehta  |       2 |          5 | 150000 | 2020-09-01 | arjun@nimbus.in   | Delhi
+      7 | Kavya Menon  |       2 |          5 |  95000 | 2023-12-15 | KAVYA@nimbus.in   | Gurugram
+      8 | Sameer Khan  |       3 |          1 | 140000 | 2018-11-19 | sameer@nimbus.in  | Mumbai
+      9 | Isha Verma   |       3 |          8 |  70000 | 2021-08-23 | isha@nimbus.in    | Mumbai
+     10 | Rahul Iyer   |       3 |          8 |  70000 | 2024-01-08 | NULL              | Pune
+     11 | Meera Pillai |       4 |          1 |  90000 | 2020-05-14 | meera@nimbus.in   | Delhi
+     12 | Tanvi Kapoor |    NULL |         11 |  60000 | 2025-02-01 | tanvi@nimbus.in   | Delhi
+     13 | Karan Gill   |       2 |          6 | 160000 | 2025-06-16 |   Kavya@Nimbus.in | Gurugram
+     14 | Divya Sinha  |       1 |          2 | 185000 | 2023-10-02 | divya@nimbus.in   | Bengaluru
+Tasks
+	For the cities that have both a department office (departments.location) and at least one employee living there (employees.city), show city, employees (employees living there) and offices (departments whose location is that city).
+	Sort by city.
+OUTPUT:
++-----------+-----------+---------+
+| city      | employees | offices |
++-----------+-----------+---------+
+| Bengaluru |         4 |       1 |
+| Delhi     |         3 |       2 |
+| Gurugram  |         3 |       1 |
+| Mumbai    |         2 |       1 |
++-----------+-----------+---------+
+
+=== [61] [Day 8] Missing box office | pgh=j8hfkstj675f ===
+CineVerse stores its catalogue in the movies collection. The finance team wants every movie that has no box_office field, or that is still upcoming.
+Sample collection: movies
+{ _id: 1, title: "Kalki Rising", year: 2024, genres: ["Sci-Fi", "Action"], languages: ["Telugu", "Hindi"], rating: 7.8, votes: 120000, runtime: 181, cast: [{ name: "Arun Varma", role: "Lead" }, { name: "Meena Rao", role: "Lead" }, { name: "Kiran Dev", role: "Villain" }], awards: { wins: 3, nominations: 9 }, box_office: 1100, status: "released", streaming: ["Prime"] }
+{ _id: 2, title: "Monsoon Letters", year: 2019, genres: ["Drama", "Romance"], languages: ["Hindi"], rating: 8.1, votes: 45000, runtime: 128, cast: [{ name: "Meena Rao", role: "Lead" }, { name: "Sahil Kapoor", role: "Lead" }], awards: { wins: 5, nominations: 12 }, box_office: 85, status: "released", streaming: ["Netflix"] }
+{ _id: 3, title: "Byte Club", year: 2022, genres: ["Thriller", "Drama"], languages: ["English", "Hindi"], rating: 7.2, votes: 30000, runtime: 112, cast: [{ name: "Sahil Kapoor", role: "Lead" }, { name: "Tara Sen", role: "Support" }], awards: { wins: 0, nominations: 2 }, box_office: 40, status: "released", streaming: ["Netflix", "Prime"] }
+{ _id: 4, title: "Laugh Track", year: 2021, genres: ["Comedy"], languages: ["Hindi"], rating: 6.4, votes: 22000, runtime: 98, cast: [{ name: "Ravi Shetty", role: "Lead" }, { name: "Tara Sen", role: "Lead" }], awards: { wins: 0, nominations: 0 }, box_office: 60, status: "released", streaming: ["Hotstar"] }
+{ _id: 5, title: "Deep Orbit", year: 2025, genres: ["Sci-Fi", "Thriller"], languages: ["English"], rating: 8.4, votes: 90000, runtime: 142, cast: [{ name: "Nia Thomas", role: "Lead" }, { name: "Arun Varma", role: "Support" }], awards: { wins: 2, nominations: 7 }, box_office: 300, status: "released", streaming: ["Netflix"] }
+{ _id: 6, title: "Village Cricket", year: 2018, genres: ["Sports", "Drama"], languages: ["Hindi", "Marathi"], rating: 7.9, votes: 60000, runtime: 150, cast: [{ name: "Ravi Shetty", role: "Lead" }, { name: "Kiran Dev", role: "Support" }], awards: { wins: 4, nominations: 6 }, box_office: 210, status: "released", streaming: ["Prime"] }
+{ _id: 7, title: "Ghost Signal", year: 2023, genres: ["Horror"], languages: ["Tamil"], rating: 5.9, votes: 15000, runtime: 105, cast: [{ name: "Nia Thomas", role: "Lead" }], awards: { wins: 0, nominations: 1 }, status: "released", streaming: ["Hotstar"] }
+{ _id: 8, title: "Code Red Kitchen", year: 2020, genres: ["Comedy", "Drama"], languages: ["Malayalam"], rating: 8.0, votes: 38000, runtime: 118, cast: [{ name: "Ravi Shetty", role: "Lead" }, { name: "Meena Rao", role: "Support" }], awards: { wins: 1, nominations: 3 }, box_office: 35, status: "released", streaming: [] }
+{ _id: 9, title: "Iron Monsoon", year: 2026, genres: ["Action"], languages: ["Telugu"], votes: 0, runtime: 165, cast: [{ name: "Arun Varma", role: "Lead" }, { name: "Kiran Dev", role: "Villain" }], awards: { wins: 0, nominations: 0 }, status: "upcoming", streaming: [] }
+{ _id: 10, title: "Paper Planes", year: 2017, genres: ["Drama", "Family"], languages: ["Hindi", "English"], rating: 8.6, votes: 70000, runtime: 128, cast: [{ name: "Tara Sen", role: "Lead" }, { name: "Sahil Kapoor", role: "Support" }], awards: { wins: 6, nominations: 10 }, box_office: 120, status: "released", streaming: ["Netflix", "Prime"] }
+{ _id: 11, title: "Night Shift", year: 2024, genres: ["Thriller"], languages: ["Hindi"], rating: 6.9, votes: 18000, runtime: 124, cast: [{ name: "Kiran Dev", role: "Lead" }, { name: "Nia Thomas", role: "Support" }], awards: { wins: 0, nominations: 1 }, box_office: 25, status: "released", streaming: ["Prime"] }
+{ _id: 12, title: "Star Kids", year: 2023, genres: ["Family", "Comedy"], languages: ["English"], rating: 7.5, votes: 26000, runtime: 101, cast: [{ name: "Ravi Shetty", role: "Lead" }, { name: "Tara Sen", role: "Support" }], awards: { wins: 1, nominations: 2 }, box_office: 55, status: "released", streaming: ["Netflix", "Hotstar"] }
+Tasks
+	Show title, year and status (no _id).
+	Sort by title.
+OUTPUT:
+[
+  {
+    "title": "Ghost Signal",
+    "year": 2023,
+    "status": "released"
+  },
+  {
+    "title": "Iron Monsoon",
+    "year": 2026,
+    "status": "upcoming"
+  }
+]
+
+=== [62] [Day 8] Not so budget anymore | pgh=zjz0jseza716 ===
+FoodTrail, a restaurant-discovery app, keeps its listings in the restaurants collection (with embedded grades and delivery). The app's 'budget' tag has become misleading.
+Sample collection: restaurants
+{ _id: 1, name: "Spice Route", cuisines: ["North Indian", "Mughlai"], city: "Delhi", area: "Connaught Place", rating: 4.4, cost_for_two: 1200, veg_only: false, open_late: true, grades: [{ year: 2024, score: 93, grade: "A" }, { year: 2025, score: 84, grade: "B" }], tags: ["family", "rooftop"], delivery: { available: true, min_order: 300 } }
+{ _id: 2, name: "Dosa Junction", cuisines: ["South Indian"], city: "Bengaluru", area: "Indiranagar", rating: 4.6, cost_for_two: 400, veg_only: true, open_late: false, grades: [{ year: 2024, score: 82, grade: "B" }, { year: 2025, score: 90, grade: "A" }], tags: ["breakfast", "budget"], delivery: { available: true, min_order: 150 } }
+{ _id: 3, name: "Wok Express", cuisines: ["Chinese"], city: "Delhi", area: "Saket", rating: 3.8, cost_for_two: 700, veg_only: false, open_late: true, grades: [{ year: 2024, score: 65, grade: "C" }, { year: 2025, score: 72, grade: "B" }], tags: ["budget", "late-night"], delivery: { available: true, min_order: 200 } }
+{ _id: 4, name: "Coastal Curry", cuisines: ["Seafood", "South Indian"], city: "Mumbai", area: "Bandra", rating: 4.5, cost_for_two: 1500, veg_only: false, open_late: false, grades: [{ year: 2023, score: 79, grade: "B" }, { year: 2025, score: 94, grade: "A" }], tags: ["family"], delivery: { available: false, min_order: 0 } }
+{ _id: 5, name: "Green Bowl", cuisines: ["Healthy", "Continental"], city: "Bengaluru", area: "Koramangala", rating: 4.2, cost_for_two: 900, veg_only: true, open_late: false, grades: [{ year: 2025, score: 85, grade: "A" }], tags: ["vegan", "budget"], delivery: { available: true, min_order: 250 } }
+{ _id: 6, name: "Biryani Bros", cuisines: ["Mughlai", "Biryani"], city: "Mumbai", area: "Andheri", rating: 4.1, cost_for_two: 600, veg_only: false, open_late: true, grades: [{ year: 2024, score: 58, grade: "C" }, { year: 2025, score: 61, grade: "C" }], tags: ["late-night", "budget"], delivery: { available: true, min_order: 100 } }
+{ _id: 7, name: "Pasta Piazza", cuisines: ["Italian", "Continental"], city: "Mumbai", area: "Bandra", rating: 4.7, cost_for_two: 2000, veg_only: false, open_late: false, grades: [{ year: 2024, score: 92, grade: "A" }, { year: 2025, score: 96, grade: "A" }], tags: ["romantic", "rooftop"], delivery: { available: false, min_order: 0 } }
+{ _id: 8, name: "Chaat Corner", cuisines: ["Street Food"], city: "Delhi", area: "Chandni Chowk", rating: 4.3, cost_for_two: 300, veg_only: true, grades: [{ year: 2024, score: 70, grade: "B" }, { year: 2025, score: 55, grade: "C" }], tags: ["budget"], delivery: { available: true, min_order: 100 } }
+{ _id: 9, name: "Tandoor Tales", cuisines: ["North Indian"], city: "Bengaluru", area: "Indiranagar", rating: "3.9", cost_for_two: 1100, veg_only: false, open_late: false, grades: [], tags: ["family"], delivery: { available: true, min_order: 400 } }
+{ _id: 10, name: "Sushi Sora", cuisines: ["Japanese"], city: "Mumbai", area: "Lower Parel", cost_for_two: 2500, veg_only: false, open_late: false, grades: [], tags: [], delivery: { available: false, min_order: 0 } }
+Tasks
+	Remove the tag "budget" from every restaurant whose cost_for_two is more than 800.
+	Then show name, cost_for_two and tags of the restaurants that still have the "budget" tag (no _id), sorted by name.
+OUTPUT:
+[
+  {
+    "name": "Biryani Bros",
+    "cost_for_two": 600,
+    "tags": [
+      "late-night",
+      "budget"
+    ]
+  },
+  {
+    "name": "Chaat Corner",
+    "cost_for_two": 300,
+    "tags": [
+      "budget"
+    ]
+  },
+  {
+    "name": "Dosa Junction",
+    "cost_for_two": 400,
+    "tags": [
+      "breakfast",
+      "budget"
+    ]
+  },
+  {
+    "name": "Wok Express",
+    "cost_for_two": 700,
+    "tags": [
+      "budget",
+      "late-night"
+    ]
+  }
+]
+
+=== [63] [Day 8] Not streaming anywhere | pgh=0gavee3v0lac ===
+CineVerse, a streaming catalogue, keeps its movies in the movies collection. The licensing team wants every released movie on at least one platform.
+Sample collection: movies
+{ _id: 1, title: "Kalki Rising", year: 2024, genres: ["Sci-Fi", "Action"], languages: ["Telugu", "Hindi"], rating: 7.8, votes: 120000, runtime: 181, cast: [{ name: "Arun Varma", role: "Lead" }, { name: "Meena Rao", role: "Lead" }, { name: "Kiran Dev", role: "Villain" }], awards: { wins: 3, nominations: 9 }, box_office: 1100, status: "released", streaming: ["Prime"] }
+{ _id: 2, title: "Monsoon Letters", year: 2019, genres: ["Drama", "Romance"], languages: ["Hindi"], rating: 8.1, votes: 45000, runtime: 128, cast: [{ name: "Meena Rao", role: "Lead" }, { name: "Sahil Kapoor", role: "Lead" }], awards: { wins: 5, nominations: 12 }, box_office: 85, status: "released", streaming: ["Netflix"] }
+{ _id: 3, title: "Byte Club", year: 2022, genres: ["Thriller", "Drama"], languages: ["English", "Hindi"], rating: 7.2, votes: 30000, runtime: 112, cast: [{ name: "Sahil Kapoor", role: "Lead" }, { name: "Tara Sen", role: "Support" }], awards: { wins: 0, nominations: 2 }, box_office: 40, status: "released", streaming: ["Netflix", "Prime"] }
+{ _id: 4, title: "Laugh Track", year: 2021, genres: ["Comedy"], languages: ["Hindi"], rating: 6.4, votes: 22000, runtime: 98, cast: [{ name: "Ravi Shetty", role: "Lead" }, { name: "Tara Sen", role: "Lead" }], awards: { wins: 0, nominations: 0 }, box_office: 60, status: "released", streaming: ["Hotstar"] }
+{ _id: 5, title: "Deep Orbit", year: 2025, genres: ["Sci-Fi", "Thriller"], languages: ["English"], rating: 8.4, votes: 90000, runtime: 142, cast: [{ name: "Nia Thomas", role: "Lead" }, { name: "Arun Varma", role: "Support" }], awards: { wins: 2, nominations: 7 }, box_office: 300, status: "released", streaming: ["Netflix"] }
+{ _id: 6, title: "Village Cricket", year: 2018, genres: ["Sports", "Drama"], languages: ["Hindi", "Marathi"], rating: 7.9, votes: 60000, runtime: 150, cast: [{ name: "Ravi Shetty", role: "Lead" }, { name: "Kiran Dev", role: "Support" }], awards: { wins: 4, nominations: 6 }, box_office: 210, status: "released", streaming: ["Prime"] }
+{ _id: 7, title: "Ghost Signal", year: 2023, genres: ["Horror"], languages: ["Tamil"], rating: 5.9, votes: 15000, runtime: 105, cast: [{ name: "Nia Thomas", role: "Lead" }], awards: { wins: 0, nominations: 1 }, status: "released", streaming: ["Hotstar"] }
+{ _id: 8, title: "Code Red Kitchen", year: 2020, genres: ["Comedy", "Drama"], languages: ["Malayalam"], rating: 8.0, votes: 38000, runtime: 118, cast: [{ name: "Ravi Shetty", role: "Lead" }, { name: "Meena Rao", role: "Support" }], awards: { wins: 1, nominations: 3 }, box_office: 35, status: "released", streaming: [] }
+{ _id: 9, title: "Iron Monsoon", year: 2026, genres: ["Action"], languages: ["Telugu"], votes: 0, runtime: 165, cast: [{ name: "Arun Varma", role: "Lead" }, { name: "Kiran Dev", role: "Villain" }], awards: { wins: 0, nominations: 0 }, status: "upcoming", streaming: [] }
+{ _id: 10, title: "Paper Planes", year: 2017, genres: ["Drama", "Family"], languages: ["Hindi", "English"], rating: 8.6, votes: 70000, runtime: 128, cast: [{ name: "Tara Sen", role: "Lead" }, { name: "Sahil Kapoor", role: "Support" }], awards: { wins: 6, nominations: 10 }, box_office: 120, status: "released", streaming: ["Netflix", "Prime"] }
+{ _id: 11, title: "Night Shift", year: 2024, genres: ["Thriller"], languages: ["Hindi"], rating: 6.9, votes: 18000, runtime: 124, cast: [{ name: "Kiran Dev", role: "Lead" }, { name: "Nia Thomas", role: "Support" }], awards: { wins: 0, nominations: 1 }, box_office: 25, status: "released", streaming: ["Prime"] }
+{ _id: 12, title: "Star Kids", year: 2023, genres: ["Family", "Comedy"], languages: ["English"], rating: 7.5, votes: 26000, runtime: 101, cast: [{ name: "Ravi Shetty", role: "Lead" }, { name: "Tara Sen", role: "Support" }], awards: { wins: 1, nominations: 2 }, box_office: 55, status: "released", streaming: ["Netflix", "Hotstar"] }
+Tasks
+	Add "Prime" to the platforms of every released movie that is on no platform (empty streaming list), making sure no platform appears twice.
+	Then show title and streaming of the movies released before 2021 (no _id), sorted by year, then title.
+OUTPUT:
+[
+  {
+    "title": "Paper Planes",
+    "streaming": [
+      "Netflix",
+      "Prime"
+    ]
+  },
+  {
+    "title": "Village Cricket",
+    "streaming": [
+      "Prime"
+    ]
+  },
+  {
+    "title": "Monsoon Letters",
+    "streaming": [
+      "Netflix"
+    ]
+  },
+  {
+    "title": "Code Red Kitchen",
+    "streaming": [
+      "Prime"
+    ]
+  }
+]
+
+=== [64] [Day 9] Best sellers in each category | pgh=vavdo4f5gvwc ===
+ShopKart, an online store, keeps customers, products, orders and order_items (one row per product in an order).
+Sample table: customers
+ customer_id |  name  |   city    | signup_date | referred_by 
+-------------+--------+-----------+-------------+-------------
+           1 | Aditi  | Delhi     | 2026-01-05  |        NULL
+           2 | Bharat | Mumbai    | 2026-01-20  |           1
+           3 | Chitra | Pune      | 2026-02-02  |           1
+           4 | Deepak | Delhi     | 2026-02-14  |        NULL
+           5 | Esha   | Bengaluru | 2026-03-01  |           2
+           6 | Farhan | Mumbai    | 2026-03-10  |        NULL
+           7 | Gita   | Pune      | 2026-04-22  |           4
+           8 | Hari   | Delhi     | 2026-05-05  |        NULL
+Sample table: products
+ product_id |   product_name    |  category   | price 
+------------+-------------------+-------------+-------
+        101 | Wireless Mouse    | Electronics |   799
+        102 | USB-C Hub         | Electronics |  2499
+        103 | Notebook Pack     | Stationery  |   299
+        104 | Gel Pens          | Stationery  |   149
+        105 | Water Bottle      | Home        |   599
+        106 | Desk Lamp         | Home        |  1299
+        107 | Bluetooth Speaker | Electronics |  3499
+Sample table: orders
+ order_id | customer_id | order_date |  status   
+----------+-------------+------------+-----------
+     1001 |           1 | 2026-01-10 | Delivered
+     1002 |           2 | 2026-01-25 | Delivered
+     1003 |           1 | 2026-02-03 | Delivered
+     1004 |           3 | 2026-02-10 | Cancelled
+     1005 |           4 | 2026-02-15 | Delivered
+     1006 |           2 | 2026-03-05 | Delivered
+     1007 |           5 | 2026-03-08 | Delivered
+     1008 |           1 | 2026-03-20 | Returned
+     1009 |           6 | 2026-03-22 | Delivered
+     1010 |           3 | 2026-04-02 | Delivered
+     1011 |           2 | 2026-04-18 | Delivered
+     1012 |           4 | 2026-05-09 | Delivered
+     1013 |           1 | 2026-05-30 | Delivered
+     1014 |           5 | 2026-06-11 | Shipped
+Sample table: order_items
+ order_id | product_id | qty | unit_price 
+----------+------------+-----+------------
+     1001 |        101 |   2 |        799
+     1001 |        103 |   5 |        299
+     1002 |        102 |   1 |       2499
+     1003 |        104 |  10 |        149
+     1003 |        105 |   1 |        599
+     1004 |        106 |   1 |       1299
+     1005 |        101 |   1 |        749
+     1005 |        102 |   1 |       2399
+     1006 |        105 |   2 |        599
+     1007 |        103 |   3 |        299
+     1007 |        104 |   4 |        149
+     1007 |        106 |   1 |       1299
+     1008 |        102 |   1 |       2499
+     1009 |        101 |   1 |        799
+     1010 |        106 |   2 |       1199
+     1011 |        101 |   3 |        799
+     1011 |        105 |   1 |        599
+     1012 |        102 |   2 |       2499
+     1013 |        103 |   2 |        299
+     1013 |        106 |   1 |       1299
+     1014 |        105 |   4 |        549
+The code in the editor was written by an AI assistant. It runs, but its result is wrong. Fix it so that it does the following:
+Tasks
+	For Delivered orders, rank products inside each category by units sold (total qty across Delivered orders; highest first; ties share a rank, no gaps).
+	Return category, product_name, units_sold and sales_rank for ranks 1 and 2 only.
+	Sort by category, sales_rank, product_name.
+OUTPUT:
++-------------+----------------+------------+------------+
+| category    | product_name   | units_sold | sales_rank |
++-------------+----------------+------------+------------+
+| Electronics | Wireless Mouse |          7 |          1 |
+| Electronics | USB-C Hub      |          4 |          2 |
+| Home        | Desk Lamp      |          4 |          1 |
+| Home        | Water Bottle   |          4 |          1 |
+| Stationery  | Gel Pens       |         14 |          1 |
+| Stationery  | Notebook Pack  |         10 |          2 |
++-------------+----------------+------------+------------+
+
+=== [65] [Day 9] Customer conversion funnel | pgh=itqfpkk5o8ry ===
+ShopKart, an online store, keeps customers, products, orders and order_items (one row per product in an order).
+Sample table: customers
+ customer_id |  name  |   city    | signup_date | referred_by 
+-------------+--------+-----------+-------------+-------------
+           1 | Aditi  | Delhi     | 2026-01-05  |        NULL
+           2 | Bharat | Mumbai    | 2026-01-20  |           1
+           3 | Chitra | Pune      | 2026-02-02  |           1
+           4 | Deepak | Delhi     | 2026-02-14  |        NULL
+           5 | Esha   | Bengaluru | 2026-03-01  |           2
+           6 | Farhan | Mumbai    | 2026-03-10  |        NULL
+           7 | Gita   | Pune      | 2026-04-22  |           4
+           8 | Hari   | Delhi     | 2026-05-05  |        NULL
+Sample table: orders
+ order_id | customer_id | order_date |  status   
+----------+-------------+------------+-----------
+     1001 |           1 | 2026-01-10 | Delivered
+     1002 |           2 | 2026-01-25 | Delivered
+     1003 |           1 | 2026-02-03 | Delivered
+     1004 |           3 | 2026-02-10 | Cancelled
+     1005 |           4 | 2026-02-15 | Delivered
+     1006 |           2 | 2026-03-05 | Delivered
+     1007 |           5 | 2026-03-08 | Delivered
+     1008 |           1 | 2026-03-20 | Returned
+     1009 |           6 | 2026-03-22 | Delivered
+     1010 |           3 | 2026-04-02 | Delivered
+     1011 |           2 | 2026-04-18 | Delivered
+     1012 |           4 | 2026-05-09 | Delivered
+     1013 |           1 | 2026-05-30 | Delivered
+     1014 |           5 | 2026-06-11 | Shipped
+Tasks
+	Marketing wants a funnel with one row per stage, in this order: 'Signed up' (every customer), 'Ordered' (placed at least one order of any status), 'Delivered' (at least one Delivered order), 'Repeat buyer' (two or more Delivered orders).
+	Show stage, users and pct_of_signups (users as a % of all customers, rounded down to a whole number).
+	Sort the rows in funnel order: Signed up, Ordered, Delivered, Repeat buyer.
+OUTPUT:
++--------------+-------+----------------+
+| stage        | users | pct_of_signups |
++--------------+-------+----------------+
+| Signed up    |     8 |            100 |
+| Ordered      |     6 |             75 |
+| Delivered    |     6 |             75 |
+| Repeat buyer |     3 |             37 |
++--------------+-------+----------------+
+
+=== [66] [Day 9] Orders by status | pgh=5vsijh4hodk5 ===
+ShopKart, an online store, keeps customers, products, orders and order_items (one row per product in an order). The support lead wants to know where orders are getting stuck.
+Sample table: customers
+ customer_id |  name  |   city    | signup_date | referred_by 
+-------------+--------+-----------+-------------+-------------
+           1 | Aditi  | Delhi     | 2026-01-05  |        NULL
+           2 | Bharat | Mumbai    | 2026-01-20  |           1
+           3 | Chitra | Pune      | 2026-02-02  |           1
+           4 | Deepak | Delhi     | 2026-02-14  |        NULL
+           5 | Esha   | Bengaluru | 2026-03-01  |           2
+           6 | Farhan | Mumbai    | 2026-03-10  |        NULL
+           7 | Gita   | Pune      | 2026-04-22  |           4
+           8 | Hari   | Delhi     | 2026-05-05  |        NULL
+Sample table: orders
+ order_id | customer_id | order_date |  status   
+----------+-------------+------------+-----------
+     1001 |           1 | 2026-01-10 | Delivered
+     1002 |           2 | 2026-01-25 | Delivered
+     1003 |           1 | 2026-02-03 | Delivered
+     1004 |           3 | 2026-02-10 | Cancelled
+     1005 |           4 | 2026-02-15 | Delivered
+     1006 |           2 | 2026-03-05 | Delivered
+     1007 |           5 | 2026-03-08 | Delivered
+     1008 |           1 | 2026-03-20 | Returned
+     1009 |           6 | 2026-03-22 | Delivered
+     1010 |           3 | 2026-04-02 | Delivered
+     1011 |           2 | 2026-04-18 | Delivered
+     1012 |           4 | 2026-05-09 | Delivered
+     1013 |           1 | 2026-05-30 | Delivered
+     1014 |           5 | 2026-06-11 | Shipped
+Tasks
+	Show each status with orders (the number of orders) and pct_of_orders (that status's share of all orders as a %, rounded down to a whole number).
+	Sort by orders, highest first, then status.
+OUTPUT:
++-----------+--------+---------------+
+| status    | orders | pct_of_orders |
++-----------+--------+---------------+
+| Delivered |     11 |            78 |
+| Cancelled |      1 |             7 |
+| Returned  |      1 |             7 |
+| Shipped   |      1 |             7 |
++-----------+--------+---------------+
+
+=== [67] [Day 9] Out-earning the manager | pgh=p0d3af88d01y ===
+Nimbus Tech keeps its staff data in employees (each row has the person's manager_id) and departments. HR suspects some pay bands are upside down.
+Sample table: departments
+ dept_id |  dept_name  | location  
+---------+-------------+-----------
+       1 | Engineering | Bengaluru
+       2 | Data        | Gurugram
+       3 | Sales       | Mumbai
+       4 | HR          | Delhi
+       5 | Legal       | Delhi
+Sample table: employees
+ emp_id |     name     | dept_id | manager_id | salary | hire_date  |       email       |   city    
+--------+--------------+---------+------------+--------+------------+-------------------+-----------
+      1 | Asha Rao     |       1 |       NULL | 250000 | 2018-03-12 | asha@nimbus.in    | Bengaluru
+      2 | Vikram Shah  |       1 |          1 | 180000 | 2019-07-01 | vikram@nimbus.in  | Bengaluru
+      3 | Neha Joshi   |       1 |          2 | 120000 | 2021-01-15 | neha@nimbus.in    | Pune
+      4 | Rohan Das    |       1 |          2 | 120000 | 2022-06-20 | rohan@nimbus.in   | Bengaluru
+      5 | Priya Nair   |       2 |          1 | 200000 | 2019-02-11 | priya@nimbus.in   | Gurugram
+      6 | Arjun Mehta  |       2 |          5 | 150000 | 2020-09-01 | arjun@nimbus.in   | Delhi
+      7 | Kavya Menon  |       2 |          5 |  95000 | 2023-12-15 | KAVYA@nimbus.in   | Gurugram
+      8 | Sameer Khan  |       3 |          1 | 140000 | 2018-11-19 | sameer@nimbus.in  | Mumbai
+      9 | Isha Verma   |       3 |          8 |  70000 | 2021-08-23 | isha@nimbus.in    | Mumbai
+     10 | Rahul Iyer   |       3 |          8 |  70000 | 2024-01-08 | NULL              | Pune
+     11 | Meera Pillai |       4 |          1 |  90000 | 2020-05-14 | meera@nimbus.in   | Delhi
+     12 | Tanvi Kapoor |    NULL |         11 |  60000 | 2025-02-01 | tanvi@nimbus.in   | Delhi
+     13 | Karan Gill   |       2 |          6 | 160000 | 2025-06-16 |   Kavya@Nimbus.in | Gurugram
+     14 | Divya Sinha  |       1 |          2 | 185000 | 2023-10-02 | divya@nimbus.in   | Bengaluru
+Tasks
+	Find every employee who earns more than their own manager? Show employee, employee_salary, manager, manager_salary and earns_more_by (employee_salary minus manager_salary).
+	Sort by earns_more_by, highest first, then employee.
+OUTPUT:
++-------------+-----------------+-------------+----------------+---------------+
+| employee    | employee_salary | manager     | manager_salary | earns_more_by |
++-------------+-----------------+-------------+----------------+---------------+
+| Karan Gill  |          160000 | Arjun Mehta |         150000 |         10000 |
+| Divya Sinha |          185000 | Vikram Shah |         180000 |          5000 |
++-------------+-----------------+-------------+----------------+---------------+
+
+=== [68] [Day 9] Reusable department summary | pgh=gh66jmrrarsh ===
+Nimbus Tech keeps its staff data in employees (each row has the person's manager_id) and departments. HR wants a department summary that other reports can reuse.
+Sample table: departments
+ dept_id |  dept_name  | location  
+---------+-------------+-----------
+       1 | Engineering | Bengaluru
+       2 | Data        | Gurugram
+       3 | Sales       | Mumbai
+       4 | HR          | Delhi
+       5 | Legal       | Delhi
+Sample table: employees
+ emp_id |     name     | dept_id | manager_id | salary | hire_date  |       email       |   city    
+--------+--------------+---------+------------+--------+------------+-------------------+-----------
+      1 | Asha Rao     |       1 |       NULL | 250000 | 2018-03-12 | asha@nimbus.in    | Bengaluru
+      2 | Vikram Shah  |       1 |          1 | 180000 | 2019-07-01 | vikram@nimbus.in  | Bengaluru
+      3 | Neha Joshi   |       1 |          2 | 120000 | 2021-01-15 | neha@nimbus.in    | Pune
+      4 | Rohan Das    |       1 |          2 | 120000 | 2022-06-20 | rohan@nimbus.in   | Bengaluru
+      5 | Priya Nair   |       2 |          1 | 200000 | 2019-02-11 | priya@nimbus.in   | Gurugram
+      6 | Arjun Mehta  |       2 |          5 | 150000 | 2020-09-01 | arjun@nimbus.in   | Delhi
+      7 | Kavya Menon  |       2 |          5 |  95000 | 2023-12-15 | KAVYA@nimbus.in   | Gurugram
+      8 | Sameer Khan  |       3 |          1 | 140000 | 2018-11-19 | sameer@nimbus.in  | Mumbai
+      9 | Isha Verma   |       3 |          8 |  70000 | 2021-08-23 | isha@nimbus.in    | Mumbai
+     10 | Rahul Iyer   |       3 |          8 |  70000 | 2024-01-08 | NULL              | Pune
+     11 | Meera Pillai |       4 |          1 |  90000 | 2020-05-14 | meera@nimbus.in   | Delhi
+     12 | Tanvi Kapoor |    NULL |         11 |  60000 | 2025-02-01 | tanvi@nimbus.in   | Delhi
+     13 | Karan Gill   |       2 |          6 | 160000 | 2025-06-16 |   Kavya@Nimbus.in | Gurugram
+     14 | Divya Sinha  |       1 |          2 | 185000 | 2023-10-02 | divya@nimbus.in   | Bengaluru
+Tasks
+(use one SQL statement for each step, in this order)
+	Save the report as a view called dept_summary that other queries can reuse and that always reflects current data. It should have dept_name, headcount (0 for empty departments) and avg_salary (rounded to 0 decimals) for every department.
+	Use dept_summary to show the departments whose avg_salary is above 100000, sorted by avg_salary, highest first.
+OUTPUT:
+CREATE VIEW
++-------------+-----------+------------+
+| dept_name   | headcount | avg_salary |
++-------------+-----------+------------+
+| Engineering |         5 |     171000 |
+| Data        |         4 |     151250 |
++-------------+-----------+------------+
+
+=== [69] [Day 9] Tag Gold customers' orders | pgh=ntsimqfvtyv7 ===
+ShopNest keeps orders in orders (with embedded items, payment and tags) and customer details in customers.
+Sample collection: orders
+{ _id: 1, order_no: "ORD-301", customer_id: "C1", month: 1, status: "Delivered", payment: { mode: "UPI", paid: true }, items: [{ sku: "E-1", category: "Electronics", qty: 1, price: 15000, amount: 15000 }, { sku: "B-1", category: "Books", qty: 2, price: 300, amount: 600 }], tags: ["express"] }
+{ _id: 2, order_no: "ORD-302", customer_id: "C2", month: 1, status: "Delivered", payment: { mode: "Card", paid: true }, items: [{ sku: "H-1", category: "Home", qty: 3, price: 800, amount: 2400 }], tags: [], coupon: "SAVE10" }
+{ _id: 3, order_no: "ORD-303", customer_id: "C3", month: 2, status: "Cancelled", payment: { mode: "UPI", paid: false }, items: [{ sku: "E-2", category: "Electronics", qty: 2, price: 2500, amount: 5000 }], tags: ["express", "gift"] }
+{ _id: 4, order_no: "ORD-304", customer_id: "C1", month: 2, status: "Delivered", payment: { mode: "COD", paid: true }, items: [{ sku: "B-2", category: "Books", qty: 4, price: 250, amount: 1000 }, { sku: "H-2", category: "Home", qty: 1, price: 1200, amount: 1200 }], tags: ["gift"] }
+{ _id: 5, order_no: "ORD-305", customer_id: "C4", month: 3, status: "Shipped", payment: { mode: "Card", paid: true }, items: [{ sku: "E-1", category: "Electronics", qty: 1, price: 15000, amount: 15000 }], tags: ["express", "priority"] }
+{ _id: 6, order_no: "ORD-306", customer_id: "C5", month: 3, status: "Delivered", payment: { mode: "UPI", paid: true }, items: [{ sku: "E-3", category: "Electronics", qty: 1, price: 45000, amount: 45000 }, { sku: "B-1", category: "Books", qty: 1, price: 300, amount: 300 }], tags: ["priority", "express"], coupon: "NEW50" }
+{ _id: 7, order_no: "ORD-307", customer_id: "C3", month: 4, status: "Delivered", payment: { mode: "COD", paid: true }, items: [{ sku: "H-1", category: "Home", qty: 2, price: 800, amount: 1600 }, { sku: "H-3", category: "Home", qty: 1, price: 2200, amount: 2200 }], tags: [] }
+{ _id: 8, order_no: "ORD-308", customer_id: "C2", month: 4, status: "Returned", payment: { mode: "Card", paid: true }, items: [{ sku: "E-2", category: "Electronics", qty: 1, price: 2500, amount: 2500 }], tags: ["express"], coupon: "FEST20" }
+{ _id: 9, order_no: "ORD-309", customer_id: "C5", month: 5, status: "Delivered", payment: { mode: "UPI", paid: true }, items: [{ sku: "B-3", category: "Books", qty: 6, price: 450, amount: 2700 }], tags: ["gift"] }
+{ _id: 10, order_no: "ORD-310", customer_id: "C4", month: 5, status: "Delivered", payment: { mode: "UPI", paid: true }, items: [{ sku: "E-2", category: "Electronics", qty: 3, price: 2500, amount: 7500 }, { sku: "H-2", category: "Home", qty: 1, price: 1200, amount: 1200 }], tags: ["express"] }
+{ _id: 11, order_no: "ORD-311", customer_id: "C1", month: 6, status: "Placed", payment: { mode: "COD", paid: false }, items: [{ sku: "B-1", category: "Books", qty: 1, price: 300, amount: 300 }], tags: [] }
+{ _id: 12, order_no: "ORD-312", customer_id: "C3", month: 6, status: "Delivered", payment: { mode: "Card", paid: true }, items: [{ sku: "E-1", category: "Electronics", qty: 2, price: 15000, amount: 30000 }], tags: ["priority"], coupon: "SAVE10" }
+The code in the editor was written by an AI assistant. It runs, but its result is wrong. Fix it so that it does the following:
+Tasks
+	Add the tag "loyal" to every order from customers C1 and C3 (Gold tier).
+	No order may get the tag twice, even if the update runs again.
+	Then show order_no and tags of all orders with the "loyal" tag (no _id), sorted by order_no.
+OUTPUT:
+[
+  {
+    "order_no": "ORD-301",
+    "tags": [
+      "express",
+      "loyal"
+    ]
+  },
+  {
+    "order_no": "ORD-303",
+    "tags": [
+      "express",
+      "gift",
+      "loyal"
+    ]
+  },
+  {
+    "order_no": "ORD-304",
+    "tags": [
+      "gift",
+      "loyal"
+    ]
+  },
+  {
+    "order_no": "ORD-307",
+    "tags": [
+      "loyal"
+    ]
+  },
+  {
+    "order_no": "ORD-311",
+    "tags": [
+      "loyal"
+    ]
+  },
+  {
+    "order_no": "ORD-312",
+    "tags": [
+      "priority",
+      "loyal"
+    ]
+  }
+]
+
+=== [70] [Day 9] Page 2 of the Hindi screen | pgh=b6ulhyfrk8g1 ===
+CineVerse, a streaming catalogue, keeps its movies in the movies collection. The app is getting a paginated Hindi screen.
+Sample collection: movies
+{ _id: 1, title: "Kalki Rising", year: 2024, genres: ["Sci-Fi", "Action"], languages: ["Telugu", "Hindi"], rating: 7.8, votes: 120000, runtime: 181, cast: [{ name: "Arun Varma", role: "Lead" }, { name: "Meena Rao", role: "Lead" }, { name: "Kiran Dev", role: "Villain" }], awards: { wins: 3, nominations: 9 }, box_office: 1100, status: "released", streaming: ["Prime"] }
+{ _id: 2, title: "Monsoon Letters", year: 2019, genres: ["Drama", "Romance"], languages: ["Hindi"], rating: 8.1, votes: 45000, runtime: 128, cast: [{ name: "Meena Rao", role: "Lead" }, { name: "Sahil Kapoor", role: "Lead" }], awards: { wins: 5, nominations: 12 }, box_office: 85, status: "released", streaming: ["Netflix"] }
+{ _id: 3, title: "Byte Club", year: 2022, genres: ["Thriller", "Drama"], languages: ["English", "Hindi"], rating: 7.2, votes: 30000, runtime: 112, cast: [{ name: "Sahil Kapoor", role: "Lead" }, { name: "Tara Sen", role: "Support" }], awards: { wins: 0, nominations: 2 }, box_office: 40, status: "released", streaming: ["Netflix", "Prime"] }
+{ _id: 4, title: "Laugh Track", year: 2021, genres: ["Comedy"], languages: ["Hindi"], rating: 6.4, votes: 22000, runtime: 98, cast: [{ name: "Ravi Shetty", role: "Lead" }, { name: "Tara Sen", role: "Lead" }], awards: { wins: 0, nominations: 0 }, box_office: 60, status: "released", streaming: ["Hotstar"] }
+{ _id: 5, title: "Deep Orbit", year: 2025, genres: ["Sci-Fi", "Thriller"], languages: ["English"], rating: 8.4, votes: 90000, runtime: 142, cast: [{ name: "Nia Thomas", role: "Lead" }, { name: "Arun Varma", role: "Support" }], awards: { wins: 2, nominations: 7 }, box_office: 300, status: "released", streaming: ["Netflix"] }
+{ _id: 6, title: "Village Cricket", year: 2018, genres: ["Sports", "Drama"], languages: ["Hindi", "Marathi"], rating: 7.9, votes: 60000, runtime: 150, cast: [{ name: "Ravi Shetty", role: "Lead" }, { name: "Kiran Dev", role: "Support" }], awards: { wins: 4, nominations: 6 }, box_office: 210, status: "released", streaming: ["Prime"] }
+{ _id: 7, title: "Ghost Signal", year: 2023, genres: ["Horror"], languages: ["Tamil"], rating: 5.9, votes: 15000, runtime: 105, cast: [{ name: "Nia Thomas", role: "Lead" }], awards: { wins: 0, nominations: 1 }, status: "released", streaming: ["Hotstar"] }
+{ _id: 8, title: "Code Red Kitchen", year: 2020, genres: ["Comedy", "Drama"], languages: ["Malayalam"], rating: 8.0, votes: 38000, runtime: 118, cast: [{ name: "Ravi Shetty", role: "Lead" }, { name: "Meena Rao", role: "Support" }], awards: { wins: 1, nominations: 3 }, box_office: 35, status: "released", streaming: [] }
+{ _id: 9, title: "Iron Monsoon", year: 2026, genres: ["Action"], languages: ["Telugu"], votes: 0, runtime: 165, cast: [{ name: "Arun Varma", role: "Lead" }, { name: "Kiran Dev", role: "Villain" }], awards: { wins: 0, nominations: 0 }, status: "upcoming", streaming: [] }
+{ _id: 10, title: "Paper Planes", year: 2017, genres: ["Drama", "Family"], languages: ["Hindi", "English"], rating: 8.6, votes: 70000, runtime: 128, cast: [{ name: "Tara Sen", role: "Lead" }, { name: "Sahil Kapoor", role: "Support" }], awards: { wins: 6, nominations: 10 }, box_office: 120, status: "released", streaming: ["Netflix", "Prime"] }
+{ _id: 11, title: "Night Shift", year: 2024, genres: ["Thriller"], languages: ["Hindi"], rating: 6.9, votes: 18000, runtime: 124, cast: [{ name: "Kiran Dev", role: "Lead" }, { name: "Nia Thomas", role: "Support" }], awards: { wins: 0, nominations: 1 }, box_office: 25, status: "released", streaming: ["Prime"] }
+{ _id: 12, title: "Star Kids", year: 2023, genres: ["Family", "Comedy"], languages: ["English"], rating: 7.5, votes: 26000, runtime: 101, cast: [{ name: "Ravi Shetty", role: "Lead" }, { name: "Tara Sen", role: "Support" }], awards: { wins: 1, nominations: 2 }, box_office: 55, status: "released", streaming: ["Netflix", "Hotstar"] }
+Tasks
+	The Hindi screen shows released Hindi movies 2 per page, sorted by rating, highest first, then title A to Z.
+	Return page 2: title and rating (no _id).
+OUTPUT:
+[
+  {
+    "title": "Village Cricket",
+    "rating": 7.9
+  },
+  {
+    "title": "Kalki Rising",
+    "rating": 7.8
+  }
+]
+
+=== [71] [Day 9] Purge cancelled orders | pgh=5k7b6az0rdk9 ===
+At ShopNest, an online store, orders live in orders (with embedded items, payment and tags; each item's amount is qty x price) and customer details in customers. Old data is being archived before a migration.
+Sample collection: orders
+{ _id: 1, order_no: "ORD-301", customer_id: "C1", month: 1, status: "Delivered", payment: { mode: "UPI", paid: true }, items: [{ sku: "E-1", category: "Electronics", qty: 1, price: 15000, amount: 15000 }, { sku: "B-1", category: "Books", qty: 2, price: 300, amount: 600 }], tags: ["express"] }
+{ _id: 2, order_no: "ORD-302", customer_id: "C2", month: 1, status: "Delivered", payment: { mode: "Card", paid: true }, items: [{ sku: "H-1", category: "Home", qty: 3, price: 800, amount: 2400 }], tags: [], coupon: "SAVE10" }
+{ _id: 3, order_no: "ORD-303", customer_id: "C3", month: 2, status: "Cancelled", payment: { mode: "UPI", paid: false }, items: [{ sku: "E-2", category: "Electronics", qty: 2, price: 2500, amount: 5000 }], tags: ["express", "gift"] }
+{ _id: 4, order_no: "ORD-304", customer_id: "C1", month: 2, status: "Delivered", payment: { mode: "COD", paid: true }, items: [{ sku: "B-2", category: "Books", qty: 4, price: 250, amount: 1000 }, { sku: "H-2", category: "Home", qty: 1, price: 1200, amount: 1200 }], tags: ["gift"] }
+{ _id: 5, order_no: "ORD-305", customer_id: "C4", month: 3, status: "Shipped", payment: { mode: "Card", paid: true }, items: [{ sku: "E-1", category: "Electronics", qty: 1, price: 15000, amount: 15000 }], tags: ["express", "priority"] }
+{ _id: 6, order_no: "ORD-306", customer_id: "C5", month: 3, status: "Delivered", payment: { mode: "UPI", paid: true }, items: [{ sku: "E-3", category: "Electronics", qty: 1, price: 45000, amount: 45000 }, { sku: "B-1", category: "Books", qty: 1, price: 300, amount: 300 }], tags: ["priority", "express"], coupon: "NEW50" }
+{ _id: 7, order_no: "ORD-307", customer_id: "C3", month: 4, status: "Delivered", payment: { mode: "COD", paid: true }, items: [{ sku: "H-1", category: "Home", qty: 2, price: 800, amount: 1600 }, { sku: "H-3", category: "Home", qty: 1, price: 2200, amount: 2200 }], tags: [] }
+{ _id: 8, order_no: "ORD-308", customer_id: "C2", month: 4, status: "Returned", payment: { mode: "Card", paid: true }, items: [{ sku: "E-2", category: "Electronics", qty: 1, price: 2500, amount: 2500 }], tags: ["express"], coupon: "FEST20" }
+{ _id: 9, order_no: "ORD-309", customer_id: "C5", month: 5, status: "Delivered", payment: { mode: "UPI", paid: true }, items: [{ sku: "B-3", category: "Books", qty: 6, price: 450, amount: 2700 }], tags: ["gift"] }
+{ _id: 10, order_no: "ORD-310", customer_id: "C4", month: 5, status: "Delivered", payment: { mode: "UPI", paid: true }, items: [{ sku: "E-2", category: "Electronics", qty: 3, price: 2500, amount: 7500 }, { sku: "H-2", category: "Home", qty: 1, price: 1200, amount: 1200 }], tags: ["express"] }
+{ _id: 11, order_no: "ORD-311", customer_id: "C1", month: 6, status: "Placed", payment: { mode: "COD", paid: false }, items: [{ sku: "B-1", category: "Books", qty: 1, price: 300, amount: 300 }], tags: [] }
+{ _id: 12, order_no: "ORD-312", customer_id: "C3", month: 6, status: "Delivered", payment: { mode: "Card", paid: true }, items: [{ sku: "E-1", category: "Electronics", qty: 2, price: 15000, amount: 30000 }], tags: ["priority"], coupon: "SAVE10" }
+Tasks
+	Delete every Cancelled order.
+	Then show how the remaining orders split by payment mode: output _id (payment mode) and orders, sorted by orders, highest first, then _id.
+OUTPUT:
+[
+  {
+    "_id": "Card",
+    "orders": 4
+  },
+  {
+    "_id": "UPI",
+    "orders": 4
+  },
+  {
+    "_id": "COD",
+    "orders": 3
+  }
+]
+
+=== [72] [Day 10] Day-1 retention | pgh=8wlcl2kqrad7 ===
+StreakUp, a habit app, stores its users and every login in logins (login_date, login_time). Day-1 retention is the share of users who logged in on the day after they joined.
+Sample table: users
+ user_id | username | country | joined_on  
+---------+----------+---------+------------
+       1 | riya     | IN      | 2026-11-01
+       2 | sam      | US      | 2026-11-01
+       3 | lee      | SG      | 2026-11-02
+       4 | omar     | AE      | 2026-11-03
+       5 | nina     | IN      | 2026-11-05
+Sample table: logins
+ user_id | login_date | login_time 
+---------+------------+------------
+       1 | 2026-11-01 | 09:00:00
+       1 | 2026-11-01 | 21:00:00
+       1 | 2026-11-02 | 08:00:00
+       1 | 2026-11-03 | 10:00:00
+       1 | 2026-11-05 | 09:30:00
+       1 | 2026-11-06 | 11:00:00
+       1 | 2026-11-07 | 07:45:00
+       1 | 2026-11-08 | 22:10:00
+       2 | 2026-11-01 | 12:00:00
+       2 | 2026-11-03 | 13:00:00
+       2 | 2026-11-04 | 13:30:00
+       2 | 2026-11-05 | 14:00:00
+       2 | 2026-11-06 | 09:00:00
+       3 | 2026-11-02 | 18:00:00
+       3 | 2026-11-09 | 18:30:00
+       4 | 2026-11-03 | 08:00:00
+       4 | 2026-11-04 | 08:05:00
+       4 | 2026-11-04 | 20:00:00
+       4 | 2026-11-10 | 08:00:00
+The code in the editor was written by an AI assistant. It runs, but its result is wrong. Fix it so that it does the following:
+Tasks
+	Return total_users, retained_users and retention_pct (1 decimal place).
+	Every user counts in the denominator, including users who never logged in.
+OUTPUT:
++-------------+----------------+---------------+
+| total_users | retained_users | retention_pct |
++-------------+----------------+---------------+
+|           5 |              2 |          40.0 |
++-------------+----------------+---------------+
+
+=== [73] [Day 10] Longest login streak | pgh=swd6r1dmxrii ===
+StreakUp, a habit app, stores its users and every login in logins (login_date, login_time). A streak is a run of consecutive calendar days with at least one login.
+Sample table: users
+ user_id | username | country | joined_on  
+---------+----------+---------+------------
+       1 | riya     | IN      | 2026-11-01
+       2 | sam      | US      | 2026-11-01
+       3 | lee      | SG      | 2026-11-02
+       4 | omar     | AE      | 2026-11-03
+       5 | nina     | IN      | 2026-11-05
+Sample table: logins
+ user_id | login_date | login_time 
+---------+------------+------------
+       1 | 2026-11-01 | 09:00:00
+       1 | 2026-11-01 | 21:00:00
+       1 | 2026-11-02 | 08:00:00
+       1 | 2026-11-03 | 10:00:00
+       1 | 2026-11-05 | 09:30:00
+       1 | 2026-11-06 | 11:00:00
+       1 | 2026-11-07 | 07:45:00
+       1 | 2026-11-08 | 22:10:00
+       2 | 2026-11-01 | 12:00:00
+       2 | 2026-11-03 | 13:00:00
+       2 | 2026-11-04 | 13:30:00
+       2 | 2026-11-05 | 14:00:00
+       2 | 2026-11-06 | 09:00:00
+       3 | 2026-11-02 | 18:00:00
+       3 | 2026-11-09 | 18:30:00
+       4 | 2026-11-03 | 08:00:00
+       4 | 2026-11-04 | 08:05:00
+       4 | 2026-11-04 | 20:00:00
+       4 | 2026-11-10 | 08:00:00
+Tasks
+	Return username and longest_streak (in days) for every user who logged in.
+	Sort by longest_streak (highest first), then username.
+OUTPUT:
++----------+----------------+
+| username | longest_streak |
++----------+----------------+
+| riya     |              4 |
+| sam      |              4 |
+| omar     |              2 |
+| lee      |              1 |
++----------+----------------+
+
+=== [74] [Day 10] Riders who switch drivers | pgh=oue9gsynsuui ===
+ZipRide, a cab app, stores drivers and every ride in rides. The loyalty team wants to know which riders don't stick to one driver. Only completed rides count.
+Sample table: drivers
+ driver_id |  name  |  city  | joined_on  
+-----------+--------+--------+------------
+         1 | Manoj  | Delhi  | 2025-06-01
+         2 | Sunita | Delhi  | 2025-09-15
+         3 | Kabir  | Mumbai | 2025-03-10
+         4 | Lata   | Mumbai | 2026-01-05
+         5 | Yusuf  | Pune   | 2026-08-20
+Sample table: rides
+ ride_id | driver_id | rider_id | ride_date  |  city  | distance_km | fare |  status   | rating 
+---------+-----------+----------+------------+--------+-------------+------+-----------+--------
+       1 |         1 |       11 | 2026-10-01 | Delhi  |        12.5 |  310 | Completed |      5
+       2 |         1 |       12 | 2026-10-01 | Delhi  |         5.0 |  140 | Completed |      4
+       3 |         2 |       11 | 2026-10-02 | Delhi  |         8.0 |  220 | Cancelled |   NULL
+       4 |         2 |       13 | 2026-10-02 | Delhi  |        20.0 |  520 | Completed |      5
+       5 |         3 |       14 | 2026-10-03 | Mumbai |        15.0 |  450 | Completed |      3
+       6 |         3 |       15 | 2026-10-03 | Mumbai |         3.5 |  110 | Completed |      4
+       7 |         4 |       14 | 2026-10-04 | Mumbai |         9.0 |  260 | Completed |   NULL
+       8 |         1 |       11 | 2026-10-05 | Delhi  |         7.0 |  200 | Completed |      5
+       9 |         2 |       12 | 2026-10-06 | Delhi  |        11.0 |  300 | Cancelled |   NULL
+      10 |         4 |       16 | 2026-10-06 | Mumbai |        25.0 |  700 | Completed |      4
+      11 |         3 |       14 | 2026-10-07 | Mumbai |         6.0 |  180 | Completed |      5
+      12 |         1 |       13 | 2026-10-08 | Delhi  |        14.0 |  380 | Completed |      4
+      13 |         2 |       11 | 2026-10-08 | Delhi  |         4.0 |  120 | Completed |      2
+      14 |         4 |       14 | 2026-10-09 | Mumbai |        10.0 |  290 | Completed |      5
+      15 |         1 |       11 | 2026-10-09 | Delhi  |        16.0 |  450 | Completed |      5
+Tasks
+	Find the riders who completed rides with more than one driver.
+	For those riders, show rider_id, the driver's name and rides (completed rides with that driver).
+	Sort by rider_id, then rides, highest first, then name.
+OUTPUT:
++----------+--------+-------+
+| rider_id | name   | rides |
++----------+--------+-------+
+|       11 | Manoj  |     3 |
+|       11 | Sunita |     1 |
+|       13 | Manoj  |     1 |
+|       13 | Sunita |     1 |
+|       14 | Kabir  |     2 |
+|       14 | Lata   |     2 |
++----------+--------+-------+
+
+=== [75] [Day 10] Salary ladder in each department | pgh=w4d9n8o9kgn7 ===
+Nimbus Tech keeps its staff data in employees (each row has the person's manager_id) and departments. The compensation team is reviewing pay bands.
+Sample table: departments
+ dept_id |  dept_name  | location  
+---------+-------------+-----------
+       1 | Engineering | Bengaluru
+       2 | Data        | Gurugram
+       3 | Sales       | Mumbai
+       4 | HR          | Delhi
+       5 | Legal       | Delhi
+Sample table: employees
+ emp_id |     name     | dept_id | manager_id | salary | hire_date  |       email       |   city    
+--------+--------------+---------+------------+--------+------------+-------------------+-----------
+      1 | Asha Rao     |       1 |       NULL | 250000 | 2018-03-12 | asha@nimbus.in    | Bengaluru
+      2 | Vikram Shah  |       1 |          1 | 180000 | 2019-07-01 | vikram@nimbus.in  | Bengaluru
+      3 | Neha Joshi   |       1 |          2 | 120000 | 2021-01-15 | neha@nimbus.in    | Pune
+      4 | Rohan Das    |       1 |          2 | 120000 | 2022-06-20 | rohan@nimbus.in   | Bengaluru
+      5 | Priya Nair   |       2 |          1 | 200000 | 2019-02-11 | priya@nimbus.in   | Gurugram
+      6 | Arjun Mehta  |       2 |          5 | 150000 | 2020-09-01 | arjun@nimbus.in   | Delhi
+      7 | Kavya Menon  |       2 |          5 |  95000 | 2023-12-15 | KAVYA@nimbus.in   | Gurugram
+      8 | Sameer Khan  |       3 |          1 | 140000 | 2018-11-19 | sameer@nimbus.in  | Mumbai
+      9 | Isha Verma   |       3 |          8 |  70000 | 2021-08-23 | isha@nimbus.in    | Mumbai
+     10 | Rahul Iyer   |       3 |          8 |  70000 | 2024-01-08 | NULL              | Pune
+     11 | Meera Pillai |       4 |          1 |  90000 | 2020-05-14 | meera@nimbus.in   | Delhi
+     12 | Tanvi Kapoor |    NULL |         11 |  60000 | 2025-02-01 | tanvi@nimbus.in   | Delhi
+     13 | Karan Gill   |       2 |          6 | 160000 | 2025-06-16 |   Kavya@Nimbus.in | Gurugram
+     14 | Divya Sinha  |       1 |          2 | 185000 | 2023-10-02 | divya@nimbus.in   | Bengaluru
+Tasks
+	For Engineering and Data (dept_id 1 and 2), list employees from highest to lowest salary within each department.
+	Show dept_id, name, salary, pay_rank (tied salaries share a rank and the next rank follows without a gap) and gap_to_next (this salary minus the salary on the next row of the same department, with rows ordered by salary, highest first, then name; NULL for the department's last row).
+	Sort by dept_id, pay_rank, then name.
+OUTPUT:
++---------+-------------+--------+----------+-------------+
+| dept_id | name        | salary | pay_rank | gap_to_next |
++---------+-------------+--------+----------+-------------+
+|       1 | Asha Rao    | 250000 |        1 |       65000 |
+|       1 | Divya Sinha | 185000 |        2 |        5000 |
+|       1 | Vikram Shah | 180000 |        3 |       60000 |
+|       1 | Neha Joshi  | 120000 |        4 |           0 |
+|       1 | Rohan Das   | 120000 |        4 |             |
+|       2 | Priya Nair  | 200000 |        1 |       40000 |
+|       2 | Karan Gill  | 160000 |        2 |       10000 |
+|       2 | Arjun Mehta | 150000 |        3 |       55000 |
+|       2 | Kavya Menon |  95000 |        4 |             |
++---------+-------------+--------+----------+-------------+
+
+=== [76] [Day 10] Salary revision with a correction | pgh=y9oc2x512b5u ===
+Nimbus Tech keeps its staff data in employees (each row has the person's manager_id) and departments. HR is applying this year's raises and wants them applied safely.
+Sample table: departments
+ dept_id |  dept_name  | location  
+---------+-------------+-----------
+       1 | Engineering | Bengaluru
+       2 | Data        | Gurugram
+       3 | Sales       | Mumbai
+       4 | HR          | Delhi
+       5 | Legal       | Delhi
+Sample table: employees
+ emp_id |     name     | dept_id | manager_id | salary | hire_date  |       email       |   city    
+--------+--------------+---------+------------+--------+------------+-------------------+-----------
+      1 | Asha Rao     |       1 |       NULL | 250000 | 2018-03-12 | asha@nimbus.in    | Bengaluru
+      2 | Vikram Shah  |       1 |          1 | 180000 | 2019-07-01 | vikram@nimbus.in  | Bengaluru
+      3 | Neha Joshi   |       1 |          2 | 120000 | 2021-01-15 | neha@nimbus.in    | Pune
+      4 | Rohan Das    |       1 |          2 | 120000 | 2022-06-20 | rohan@nimbus.in   | Bengaluru
+      5 | Priya Nair   |       2 |          1 | 200000 | 2019-02-11 | priya@nimbus.in   | Gurugram
+      6 | Arjun Mehta  |       2 |          5 | 150000 | 2020-09-01 | arjun@nimbus.in   | Delhi
+      7 | Kavya Menon  |       2 |          5 |  95000 | 2023-12-15 | KAVYA@nimbus.in   | Gurugram
+      8 | Sameer Khan  |       3 |          1 | 140000 | 2018-11-19 | sameer@nimbus.in  | Mumbai
+      9 | Isha Verma   |       3 |          8 |  70000 | 2021-08-23 | isha@nimbus.in    | Mumbai
+     10 | Rahul Iyer   |       3 |          8 |  70000 | 2024-01-08 | NULL              | Pune
+     11 | Meera Pillai |       4 |          1 |  90000 | 2020-05-14 | meera@nimbus.in   | Delhi
+     12 | Tanvi Kapoor |    NULL |         11 |  60000 | 2025-02-01 | tanvi@nimbus.in   | Delhi
+     13 | Karan Gill   |       2 |          6 | 160000 | 2025-06-16 |   Kavya@Nimbus.in | Gurugram
+     14 | Divya Sinha  |       1 |          2 | 185000 | 2023-10-02 | divya@nimbus.in   | Bengaluru
+Tasks
+(use one SQL statement for each step, in this order)
+	Start a transaction so that nothing is saved until it is committed.
+	Give everyone in Engineering (dept_id 1) a 10% raise.
+	Mark this point as before_data, so later changes can be undone without losing the Engineering raise.
+	Give everyone in Data (dept_id 2) a 50% raise.
+	That raise was a mistake. Undo everything after before_data.
+	Give everyone in Data a 5% raise instead.
+	Save all the changes permanently.
+	Show dept_id, headcount and total_salary for departments 1 and 2, sorted by dept_id.
+OUTPUT:
+BEGIN
+UPDATE 5
+SAVEPOINT
+UPDATE 4
+ROLLBACK
+UPDATE 4
+COMMIT
++---------+-----------+--------------+
+| dept_id | headcount | total_salary |
++---------+-----------+--------------+
+|       1 |         5 |       940500 |
+|       2 |         4 |       635250 |
++---------+-----------+--------------+
+
+=== [77] [Day 10] Not yet reviewed | pgh=ze0jt6awhmqa ===
+FoodTrail stores restaurant listings in the restaurants collection (with embedded grades and delivery). A restaurant with no grades yet has an empty grades array.
+Sample collection: restaurants
+{ _id: 1, name: "Spice Route", cuisines: ["North Indian", "Mughlai"], city: "Delhi", area: "Connaught Place", rating: 4.4, cost_for_two: 1200, veg_only: false, open_late: true, grades: [{ year: 2024, score: 93, grade: "A" }, { year: 2025, score: 84, grade: "B" }], tags: ["family", "rooftop"], delivery: { available: true, min_order: 300 } }
+{ _id: 2, name: "Dosa Junction", cuisines: ["South Indian"], city: "Bengaluru", area: "Indiranagar", rating: 4.6, cost_for_two: 400, veg_only: true, open_late: false, grades: [{ year: 2024, score: 82, grade: "B" }, { year: 2025, score: 90, grade: "A" }], tags: ["breakfast", "budget"], delivery: { available: true, min_order: 150 } }
+{ _id: 3, name: "Wok Express", cuisines: ["Chinese"], city: "Delhi", area: "Saket", rating: 3.8, cost_for_two: 700, veg_only: false, open_late: true, grades: [{ year: 2024, score: 65, grade: "C" }, { year: 2025, score: 72, grade: "B" }], tags: ["budget", "late-night"], delivery: { available: true, min_order: 200 } }
+{ _id: 4, name: "Coastal Curry", cuisines: ["Seafood", "South Indian"], city: "Mumbai", area: "Bandra", rating: 4.5, cost_for_two: 1500, veg_only: false, open_late: false, grades: [{ year: 2023, score: 79, grade: "B" }, { year: 2025, score: 94, grade: "A" }], tags: ["family"], delivery: { available: false, min_order: 0 } }
+{ _id: 5, name: "Green Bowl", cuisines: ["Healthy", "Continental"], city: "Bengaluru", area: "Koramangala", rating: 4.2, cost_for_two: 900, veg_only: true, open_late: false, grades: [{ year: 2025, score: 85, grade: "A" }], tags: ["vegan", "budget"], delivery: { available: true, min_order: 250 } }
+{ _id: 6, name: "Biryani Bros", cuisines: ["Mughlai", "Biryani"], city: "Mumbai", area: "Andheri", rating: 4.1, cost_for_two: 600, veg_only: false, open_late: true, grades: [{ year: 2024, score: 58, grade: "C" }, { year: 2025, score: 61, grade: "C" }], tags: ["late-night", "budget"], delivery: { available: true, min_order: 100 } }
+{ _id: 7, name: "Pasta Piazza", cuisines: ["Italian", "Continental"], city: "Mumbai", area: "Bandra", rating: 4.7, cost_for_two: 2000, veg_only: false, open_late: false, grades: [{ year: 2024, score: 92, grade: "A" }, { year: 2025, score: 96, grade: "A" }], tags: ["romantic", "rooftop"], delivery: { available: false, min_order: 0 } }
+{ _id: 8, name: "Chaat Corner", cuisines: ["Street Food"], city: "Delhi", area: "Chandni Chowk", rating: 4.3, cost_for_two: 300, veg_only: true, grades: [{ year: 2024, score: 70, grade: "B" }, { year: 2025, score: 55, grade: "C" }], tags: ["budget"], delivery: { available: true, min_order: 100 } }
+{ _id: 9, name: "Tandoor Tales", cuisines: ["North Indian"], city: "Bengaluru", area: "Indiranagar", rating: "3.9", cost_for_two: 1100, veg_only: false, open_late: false, grades: [], tags: ["family"], delivery: { available: true, min_order: 400 } }
+{ _id: 10, name: "Sushi Sora", cuisines: ["Japanese"], city: "Mumbai", area: "Lower Parel", cost_for_two: 2500, veg_only: false, open_late: false, grades: [], tags: [], delivery: { available: false, min_order: 0 } }
+Tasks
+	Find restaurants that have no inspection grades yet (empty grades array) or have no rating field at all.
+	Show name, city and cost_for_two (no _id).
+	Sort by name.
+OUTPUT:
+[
+  {
+    "name": "Sushi Sora",
+    "city": "Mumbai",
+    "cost_for_two": 2500
+  },
+  {
+    "name": "Tandoor Tales",
+    "city": "Bengaluru",
+    "cost_for_two": 1100
+  }
+]
+
+=== [78] [Day 10] Ratings stored as text | pgh=kbpoezvyvnzd ===
+FoodTrail, a restaurant-discovery app, keeps its listings in the restaurants collection (with embedded grades and delivery). The data team found that some ratings were saved as text instead of numbers.
+Sample collection: restaurants
+{ _id: 1, name: "Spice Route", cuisines: ["North Indian", "Mughlai"], city: "Delhi", area: "Connaught Place", rating: 4.4, cost_for_two: 1200, veg_only: false, open_late: true, grades: [{ year: 2024, score: 93, grade: "A" }, { year: 2025, score: 84, grade: "B" }], tags: ["family", "rooftop"], delivery: { available: true, min_order: 300 } }
+{ _id: 2, name: "Dosa Junction", cuisines: ["South Indian"], city: "Bengaluru", area: "Indiranagar", rating: 4.6, cost_for_two: 400, veg_only: true, open_late: false, grades: [{ year: 2024, score: 82, grade: "B" }, { year: 2025, score: 90, grade: "A" }], tags: ["breakfast", "budget"], delivery: { available: true, min_order: 150 } }
+{ _id: 3, name: "Wok Express", cuisines: ["Chinese"], city: "Delhi", area: "Saket", rating: 3.8, cost_for_two: 700, veg_only: false, open_late: true, grades: [{ year: 2024, score: 65, grade: "C" }, { year: 2025, score: 72, grade: "B" }], tags: ["budget", "late-night"], delivery: { available: true, min_order: 200 } }
+{ _id: 4, name: "Coastal Curry", cuisines: ["Seafood", "South Indian"], city: "Mumbai", area: "Bandra", rating: 4.5, cost_for_two: 1500, veg_only: false, open_late: false, grades: [{ year: 2023, score: 79, grade: "B" }, { year: 2025, score: 94, grade: "A" }], tags: ["family"], delivery: { available: false, min_order: 0 } }
+{ _id: 5, name: "Green Bowl", cuisines: ["Healthy", "Continental"], city: "Bengaluru", area: "Koramangala", rating: 4.2, cost_for_two: 900, veg_only: true, open_late: false, grades: [{ year: 2025, score: 85, grade: "A" }], tags: ["vegan", "budget"], delivery: { available: true, min_order: 250 } }
+{ _id: 6, name: "Biryani Bros", cuisines: ["Mughlai", "Biryani"], city: "Mumbai", area: "Andheri", rating: 4.1, cost_for_two: 600, veg_only: false, open_late: true, grades: [{ year: 2024, score: 58, grade: "C" }, { year: 2025, score: 61, grade: "C" }], tags: ["late-night", "budget"], delivery: { available: true, min_order: 100 } }
+{ _id: 7, name: "Pasta Piazza", cuisines: ["Italian", "Continental"], city: "Mumbai", area: "Bandra", rating: 4.7, cost_for_two: 2000, veg_only: false, open_late: false, grades: [{ year: 2024, score: 92, grade: "A" }, { year: 2025, score: 96, grade: "A" }], tags: ["romantic", "rooftop"], delivery: { available: false, min_order: 0 } }
+{ _id: 8, name: "Chaat Corner", cuisines: ["Street Food"], city: "Delhi", area: "Chandni Chowk", rating: 4.3, cost_for_two: 300, veg_only: true, grades: [{ year: 2024, score: 70, grade: "B" }, { year: 2025, score: 55, grade: "C" }], tags: ["budget"], delivery: { available: true, min_order: 100 } }
+{ _id: 9, name: "Tandoor Tales", cuisines: ["North Indian"], city: "Bengaluru", area: "Indiranagar", rating: "3.9", cost_for_two: 1100, veg_only: false, open_late: false, grades: [], tags: ["family"], delivery: { available: true, min_order: 400 } }
+{ _id: 10, name: "Sushi Sora", cuisines: ["Japanese"], city: "Mumbai", area: "Lower Parel", cost_for_two: 2500, veg_only: false, open_late: false, grades: [], tags: [], delivery: { available: false, min_order: 0 } }
+Tasks
+	What's the average rating per city counting only ratings stored as numbers (some are stored as text)?
+	Output _id (city), rated (restaurants counted) and avg_rating (2 decimals), sorted by _id.
+OUTPUT:
+[
+  {
+    "_id": "Bengaluru",
+    "rated": 2,
+    "avg_rating": 4.4
+  },
+  {
+    "_id": "Delhi",
+    "rated": 3,
+    "avg_rating": 4.17
+  },
+  {
+    "_id": "Mumbai",
+    "rated": 3,
+    "avg_rating": 4.43
+  }
+]
+
+=== [79] [Day 10] Top inspection result in 2025 | pgh=erll5r34z4jr ===
+FoodTrail, a restaurant-discovery app, keeps its listings in the restaurants collection (with embedded grades and delivery). The food-safety team publishes yearly hygiene results.
+Sample collection: restaurants
+{ _id: 1, name: "Spice Route", cuisines: ["North Indian", "Mughlai"], city: "Delhi", area: "Connaught Place", rating: 4.4, cost_for_two: 1200, veg_only: false, open_late: true, grades: [{ year: 2024, score: 93, grade: "A" }, { year: 2025, score: 84, grade: "B" }], tags: ["family", "rooftop"], delivery: { available: true, min_order: 300 } }
+{ _id: 2, name: "Dosa Junction", cuisines: ["South Indian"], city: "Bengaluru", area: "Indiranagar", rating: 4.6, cost_for_two: 400, veg_only: true, open_late: false, grades: [{ year: 2024, score: 82, grade: "B" }, { year: 2025, score: 90, grade: "A" }], tags: ["breakfast", "budget"], delivery: { available: true, min_order: 150 } }
+{ _id: 3, name: "Wok Express", cuisines: ["Chinese"], city: "Delhi", area: "Saket", rating: 3.8, cost_for_two: 700, veg_only: false, open_late: true, grades: [{ year: 2024, score: 65, grade: "C" }, { year: 2025, score: 72, grade: "B" }], tags: ["budget", "late-night"], delivery: { available: true, min_order: 200 } }
+{ _id: 4, name: "Coastal Curry", cuisines: ["Seafood", "South Indian"], city: "Mumbai", area: "Bandra", rating: 4.5, cost_for_two: 1500, veg_only: false, open_late: false, grades: [{ year: 2023, score: 79, grade: "B" }, { year: 2025, score: 94, grade: "A" }], tags: ["family"], delivery: { available: false, min_order: 0 } }
+{ _id: 5, name: "Green Bowl", cuisines: ["Healthy", "Continental"], city: "Bengaluru", area: "Koramangala", rating: 4.2, cost_for_two: 900, veg_only: true, open_late: false, grades: [{ year: 2025, score: 85, grade: "A" }], tags: ["vegan", "budget"], delivery: { available: true, min_order: 250 } }
+{ _id: 6, name: "Biryani Bros", cuisines: ["Mughlai", "Biryani"], city: "Mumbai", area: "Andheri", rating: 4.1, cost_for_two: 600, veg_only: false, open_late: true, grades: [{ year: 2024, score: 58, grade: "C" }, { year: 2025, score: 61, grade: "C" }], tags: ["late-night", "budget"], delivery: { available: true, min_order: 100 } }
+{ _id: 7, name: "Pasta Piazza", cuisines: ["Italian", "Continental"], city: "Mumbai", area: "Bandra", rating: 4.7, cost_for_two: 2000, veg_only: false, open_late: false, grades: [{ year: 2024, score: 92, grade: "A" }, { year: 2025, score: 96, grade: "A" }], tags: ["romantic", "rooftop"], delivery: { available: false, min_order: 0 } }
+{ _id: 8, name: "Chaat Corner", cuisines: ["Street Food"], city: "Delhi", area: "Chandni Chowk", rating: 4.3, cost_for_two: 300, veg_only: true, grades: [{ year: 2024, score: 70, grade: "B" }, { year: 2025, score: 55, grade: "C" }], tags: ["budget"], delivery: { available: true, min_order: 100 } }
+{ _id: 9, name: "Tandoor Tales", cuisines: ["North Indian"], city: "Bengaluru", area: "Indiranagar", rating: "3.9", cost_for_two: 1100, veg_only: false, open_late: false, grades: [], tags: ["family"], delivery: { available: true, min_order: 400 } }
+{ _id: 10, name: "Sushi Sora", cuisines: ["Japanese"], city: "Mumbai", area: "Lower Parel", cost_for_two: 2500, veg_only: false, open_late: false, grades: [], tags: [], delivery: { available: false, min_order: 0 } }
+Tasks
+	Which restaurants got grade "A" with a score of 90 or more in their 2025 inspection? The year, grade and score must all belong to the same inspection.
+	Show name, city and grades (no _id), sorted by name.
+OUTPUT:
+[
+  {
+    "name": "Coastal Curry",
+    "city": "Mumbai",
+    "grades": [
+      {
+        "year": 2023,
+        "score": 79,
+        "grade": "B"
+      },
+      {
+        "year": 2025,
+        "score": 94,
+        "grade": "A"
+      }
+    ]
+  },
+  {
+    "name": "Dosa Junction",
+    "city": "Bengaluru",
+    "grades": [
+      {
+        "year": 2024,
+        "score": 82,
+        "grade": "B"
+      },
+      {
+        "year": 2025,
+        "score": 90,
+        "grade": "A"
+      }
+    ]
+  },
+  {
+    "name": "Pasta Piazza",
+    "city": "Mumbai",
+    "grades": [
+      {
+        "year": 2024,
+        "score": 92,
+        "grade": "A"
+      },
+      {
+        "year": 2025,
+        "score": 96,
+        "grade": "A"
+      }
+    ]
+  }
+]
+
+=== [80] [Day 11] Second order within 30 days | pgh=vehkrd4dgtkv ===
+ShopKart, an online store, keeps customers, products, orders and order_items (one row per product in an order).
+Sample table: customers
+ customer_id |  name  |   city    | signup_date | referred_by 
+-------------+--------+-----------+-------------+-------------
+           1 | Aditi  | Delhi     | 2026-01-05  |        NULL
+           2 | Bharat | Mumbai    | 2026-01-20  |           1
+           3 | Chitra | Pune      | 2026-02-02  |           1
+           4 | Deepak | Delhi     | 2026-02-14  |        NULL
+           5 | Esha   | Bengaluru | 2026-03-01  |           2
+           6 | Farhan | Mumbai    | 2026-03-10  |        NULL
+           7 | Gita   | Pune      | 2026-04-22  |           4
+           8 | Hari   | Delhi     | 2026-05-05  |        NULL
+Sample table: orders
+ order_id | customer_id | order_date |  status   
+----------+-------------+------------+-----------
+     1001 |           1 | 2026-01-10 | Delivered
+     1002 |           2 | 2026-01-25 | Delivered
+     1003 |           1 | 2026-02-03 | Delivered
+     1004 |           3 | 2026-02-10 | Cancelled
+     1005 |           4 | 2026-02-15 | Delivered
+     1006 |           2 | 2026-03-05 | Delivered
+     1007 |           5 | 2026-03-08 | Delivered
+     1008 |           1 | 2026-03-20 | Returned
+     1009 |           6 | 2026-03-22 | Delivered
+     1010 |           3 | 2026-04-02 | Delivered
+     1011 |           2 | 2026-04-18 | Delivered
+     1012 |           4 | 2026-05-09 | Delivered
+     1013 |           1 | 2026-05-30 | Delivered
+     1014 |           5 | 2026-06-11 | Shipped
+The code in the editor was written by an AI assistant. It runs, but its result is wrong. Fix it so that it does the following:
+Tasks
+	For customers with at least 2 Delivered orders, return name, first_order and second_order (the order_date of their first and second Delivered orders, earliest first) and within_30_days ('Yes' if the second order came no more than 30 days after the first, otherwise 'No').
+	Sort by second_order, then name.
+OUTPUT:
++--------+-------------+--------------+----------------+
+| name   | first_order | second_order | within_30_days |
++--------+-------------+--------------+----------------+
+| Aditi  | 2026-01-10  | 2026-02-03   | Yes            |
+| Bharat | 2026-01-25  | 2026-03-05   | No             |
+| Deepak | 2026-02-15  | 2026-05-09   | No             |
++--------+-------------+--------------+----------------+
+
+=== [81] [Day 11] Loyal rider-driver pairs | pgh=4mqm3dd3ji6k ===
+ZipRide, a cab app, stores its drivers and every ride in rides.
+Sample table: drivers
+ driver_id |  name  |  city  | joined_on  
+-----------+--------+--------+------------
+         1 | Manoj  | Delhi  | 2025-06-01
+         2 | Sunita | Delhi  | 2025-09-15
+         3 | Kabir  | Mumbai | 2025-03-10
+         4 | Lata   | Mumbai | 2026-01-05
+         5 | Yusuf  | Pune   | 2026-08-20
+Sample table: rides
+ ride_id | driver_id | rider_id | ride_date  |  city  | distance_km | fare |  status   | rating 
+---------+-----------+----------+------------+--------+-------------+------+-----------+--------
+       1 |         1 |       11 | 2026-10-01 | Delhi  |        12.5 |  310 | Completed |      5
+       2 |         1 |       12 | 2026-10-01 | Delhi  |         5.0 |  140 | Completed |      4
+       3 |         2 |       11 | 2026-10-02 | Delhi  |         8.0 |  220 | Cancelled |   NULL
+       4 |         2 |       13 | 2026-10-02 | Delhi  |        20.0 |  520 | Completed |      5
+       5 |         3 |       14 | 2026-10-03 | Mumbai |        15.0 |  450 | Completed |      3
+       6 |         3 |       15 | 2026-10-03 | Mumbai |         3.5 |  110 | Completed |      4
+       7 |         4 |       14 | 2026-10-04 | Mumbai |         9.0 |  260 | Completed |   NULL
+       8 |         1 |       11 | 2026-10-05 | Delhi  |         7.0 |  200 | Completed |      5
+       9 |         2 |       12 | 2026-10-06 | Delhi  |        11.0 |  300 | Cancelled |   NULL
+      10 |         4 |       16 | 2026-10-06 | Mumbai |        25.0 |  700 | Completed |      4
+      11 |         3 |       14 | 2026-10-07 | Mumbai |         6.0 |  180 | Completed |      5
+      12 |         1 |       13 | 2026-10-08 | Delhi  |        14.0 |  380 | Completed |      4
+      13 |         2 |       11 | 2026-10-08 | Delhi  |         4.0 |  120 | Completed |      2
+      14 |         4 |       14 | 2026-10-09 | Mumbai |        10.0 |  290 | Completed |      5
+      15 |         1 |       11 | 2026-10-09 | Delhi  |        16.0 |  450 | Completed |      5
+Tasks
+	Return driver (the driver's name), rider_id and rides_together for every driver-rider pair with at least 2 completed rides together.
+	Keep only pairs where every one of those rides was rated 4 or more (unrated rides do not break the rule).
+	Sort by rides_together (highest first), then driver.
+OUTPUT:
++--------+----------+----------------+
+| driver | rider_id | rides_together |
++--------+----------+----------------+
+| Manoj  |       11 |              3 |
+| Lata   |       14 |              2 |
++--------+----------+----------------+
+
+=== [82] [Day 11] Second highest salary | pgh=xu73y4v610b8 ===
+Nimbus Tech keeps its staff data in employees (each row has the person's manager_id) and departments. Payroll wants a quick salary check.
+Sample table: departments
+ dept_id |  dept_name  | location  
+---------+-------------+-----------
+       1 | Engineering | Bengaluru
+       2 | Data        | Gurugram
+       3 | Sales       | Mumbai
+       4 | HR          | Delhi
+       5 | Legal       | Delhi
+Sample table: employees
+ emp_id |     name     | dept_id | manager_id | salary | hire_date  |       email       |   city    
+--------+--------------+---------+------------+--------+------------+-------------------+-----------
+      1 | Asha Rao     |       1 |       NULL | 250000 | 2018-03-12 | asha@nimbus.in    | Bengaluru
+      2 | Vikram Shah  |       1 |          1 | 180000 | 2019-07-01 | vikram@nimbus.in  | Bengaluru
+      3 | Neha Joshi   |       1 |          2 | 120000 | 2021-01-15 | neha@nimbus.in    | Pune
+      4 | Rohan Das    |       1 |          2 | 120000 | 2022-06-20 | rohan@nimbus.in   | Bengaluru
+      5 | Priya Nair   |       2 |          1 | 200000 | 2019-02-11 | priya@nimbus.in   | Gurugram
+      6 | Arjun Mehta  |       2 |          5 | 150000 | 2020-09-01 | arjun@nimbus.in   | Delhi
+      7 | Kavya Menon  |       2 |          5 |  95000 | 2023-12-15 | KAVYA@nimbus.in   | Gurugram
+      8 | Sameer Khan  |       3 |          1 | 140000 | 2018-11-19 | sameer@nimbus.in  | Mumbai
+      9 | Isha Verma   |       3 |          8 |  70000 | 2021-08-23 | isha@nimbus.in    | Mumbai
+     10 | Rahul Iyer   |       3 |          8 |  70000 | 2024-01-08 | NULL              | Pune
+     11 | Meera Pillai |       4 |          1 |  90000 | 2020-05-14 | meera@nimbus.in   | Delhi
+     12 | Tanvi Kapoor |    NULL |         11 |  60000 | 2025-02-01 | tanvi@nimbus.in   | Delhi
+     13 | Karan Gill   |       2 |          6 | 160000 | 2025-06-16 |   Kavya@Nimbus.in | Gurugram
+     14 | Divya Sinha  |       1 |          2 | 185000 | 2023-10-02 | divya@nimbus.in   | Bengaluru
+Tasks
+	For each department, find the second highest distinct salary: if two people share the top salary, the next lower value is the answer. Leave out departments that have only one distinct salary.
+	Show dept_name and second_highest, sorted by dept_name.
+OUTPUT:
++-------------+----------------+
+| dept_name   | second_highest |
++-------------+----------------+
+| Data        |         160000 |
+| Engineering |         185000 |
+| Sales       |          70000 |
++-------------+----------------+
+
+=== [83] [Day 11] Spend by category, side by side | pgh=ri15ayn9fqyj ===
+ShopKart, an online store, keeps customers, products, orders and order_items (one row per product in an order). The CRM team builds customer spend profiles from Delivered orders. Spend is qty * unit_price.
+Sample table: customers
+ customer_id |  name  |   city    | signup_date | referred_by 
+-------------+--------+-----------+-------------+-------------
+           1 | Aditi  | Delhi     | 2026-01-05  |        NULL
+           2 | Bharat | Mumbai    | 2026-01-20  |           1
+           3 | Chitra | Pune      | 2026-02-02  |           1
+           4 | Deepak | Delhi     | 2026-02-14  |        NULL
+           5 | Esha   | Bengaluru | 2026-03-01  |           2
+           6 | Farhan | Mumbai    | 2026-03-10  |        NULL
+           7 | Gita   | Pune      | 2026-04-22  |           4
+           8 | Hari   | Delhi     | 2026-05-05  |        NULL
+Sample table: products
+ product_id |   product_name    |  category   | price 
+------------+-------------------+-------------+-------
+        101 | Wireless Mouse    | Electronics |   799
+        102 | USB-C Hub         | Electronics |  2499
+        103 | Notebook Pack     | Stationery  |   299
+        104 | Gel Pens          | Stationery  |   149
+        105 | Water Bottle      | Home        |   599
+        106 | Desk Lamp         | Home        |  1299
+        107 | Bluetooth Speaker | Electronics |  3499
+Sample table: orders
+ order_id | customer_id | order_date |  status   
+----------+-------------+------------+-----------
+     1001 |           1 | 2026-01-10 | Delivered
+     1002 |           2 | 2026-01-25 | Delivered
+     1003 |           1 | 2026-02-03 | Delivered
+     1004 |           3 | 2026-02-10 | Cancelled
+     1005 |           4 | 2026-02-15 | Delivered
+     1006 |           2 | 2026-03-05 | Delivered
+     1007 |           5 | 2026-03-08 | Delivered
+     1008 |           1 | 2026-03-20 | Returned
+     1009 |           6 | 2026-03-22 | Delivered
+     1010 |           3 | 2026-04-02 | Delivered
+     1011 |           2 | 2026-04-18 | Delivered
+     1012 |           4 | 2026-05-09 | Delivered
+     1013 |           1 | 2026-05-30 | Delivered
+     1014 |           5 | 2026-06-11 | Shipped
+Sample table: order_items
+ order_id | product_id | qty | unit_price 
+----------+------------+-----+------------
+     1001 |        101 |   2 |        799
+     1001 |        103 |   5 |        299
+     1002 |        102 |   1 |       2499
+     1003 |        104 |  10 |        149
+     1003 |        105 |   1 |        599
+     1004 |        106 |   1 |       1299
+     1005 |        101 |   1 |        749
+     1005 |        102 |   1 |       2399
+     1006 |        105 |   2 |        599
+     1007 |        103 |   3 |        299
+     1007 |        104 |   4 |        149
+     1007 |        106 |   1 |       1299
+     1008 |        102 |   1 |       2499
+     1009 |        101 |   1 |        799
+     1010 |        106 |   2 |       1199
+     1011 |        101 |   3 |        799
+     1011 |        105 |   1 |        599
+     1012 |        102 |   2 |       2499
+     1013 |        103 |   2 |        299
+     1013 |        106 |   1 |       1299
+     1014 |        105 |   4 |        549
+Tasks
+	Produce one row per customer with name, electronics, stationery, home (their Delivered spend in each category; 0 if none) and total.
+	Sort by total, highest first, then name.
+OUTPUT:
++--------+-------------+------------+------+-------+
+| name   | electronics | stationery | home | total |
++--------+-------------+------------+------+-------+
+| Deepak |        8146 |          0 |    0 |  8146 |
+| Aditi  |        1598 |       3583 | 1898 |  7079 |
+| Bharat |        4896 |          0 | 1797 |  6693 |
+| Esha   |           0 |       1493 | 1299 |  2792 |
+| Chitra |           0 |          0 | 2398 |  2398 |
+| Farhan |         799 |          0 |    0 |   799 |
++--------+-------------+------------+------+-------+
+
+=== [84] [Day 11] Failures by section | pgh=mdkvdgkzwwej ===
+An edtech company that manages a university's records keeps students, courses and enrollments (one row per student per course; marks is NULL when the student was absent). The mentors want to reach students who are struggling. A student fails a course with marks below 40; being absent is not a fail.
+Sample table: students
+ student_id |  name  | section |  city  
+------------+--------+---------+--------
+          1 | Aarav  | A       | Delhi
+          2 | Bhavya | A       | Pune
+          3 | Chirag | B       | Delhi
+          4 | Diya   | B       | Mumbai
+          5 | Eshan  | C       | Pune
+          6 | Farah  | C       | Delhi
+          7 | Gaurav | A       | Mumbai
+Sample table: courses
+ course_id | course_name | credits 
+-----------+-------------+---------
+ C1        | DBMS        |       4
+ C2        | DSA         |       4
+ C3        | Web Dev     |       3
+ C4        | Maths       |       3
+Sample table: enrollments
+ student_id | course_id | marks 
+------------+-----------+-------
+          1 | C1        |    88
+          1 | C2        |    92
+          1 | C3        |    75
+          1 | C4        |    64
+          2 | C1        |    76
+          2 | C2        |    81
+          2 | C3        |    90
+          3 | C1        |    88
+          3 | C2        |    58
+          3 | C4        |    35
+          4 | C1        |    95
+          4 | C2        |    92
+          4 | C3        |  NULL
+          4 | C4        |    72
+          5 | C1        |    40
+          5 | C2        |    33
+          5 | C3        |    68
+          6 | C1        |    67
+          6 | C2        |    92
+          6 | C3        |    81
+          6 | C4        |    79
+Tasks
+	A student has failed if they scored below 40 in at least one course.
+	For each section, show students (all students in it) and with_fail (students who failed at least one course).
+	Sort by section.
+OUTPUT:
++---------+----------+-----------+
+| section | students | with_fail |
++---------+----------+-----------+
+| A       |        3 |         0 |
+| B       |        2 |         1 |
+| C       |        2 |         1 |
++---------+----------+-----------+
+
